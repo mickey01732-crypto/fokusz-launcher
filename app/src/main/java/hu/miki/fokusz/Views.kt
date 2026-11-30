@@ -316,6 +316,76 @@ class SeasonParticles(ctx: Context) : View(ctx) {
     }
 }
 
+/** Halvány tintacsepp-gyűrű ott, ahol az üres képernyőt megérinted. */
+class InkRipple(ctx: Context, accent: Int) : View(ctx) {
+    private val d = resources.displayMetrics.density
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; color = accent }
+    private data class R(val x: Float, val y: Float, val t0: Long)
+    private val rs = mutableListOf<R>()
+
+    fun drop(x: Float, y: Float) {
+        rs.add(R(x, y, System.nanoTime()))
+        if (rs.size > 4) rs.removeAt(0)
+        postInvalidateOnAnimation()
+    }
+
+    override fun onDraw(c: Canvas) {
+        super.onDraw(c)
+        val now = System.nanoTime()
+        val it = rs.iterator()
+        while (it.hasNext()) {
+            val r = it.next()
+            val t = (now - r.t0) / 1e9f / 1.4f
+            if (t >= 1f) { it.remove(); continue }
+            val e = 1f - (1f - t) * (1f - t)
+            p.strokeWidth = (2.2f - 1.6f * t) * d
+            p.alpha = ((1f - t) * 110).toInt()
+            c.drawCircle(r.x, r.y, (6 + 70 * e) * d, p)
+            p.alpha = ((1f - t) * 45).toInt()
+            c.drawCircle(r.x, r.y, (3 + 40 * e) * d, p)
+        }
+        if (rs.isNotEmpty()) postInvalidateOnAnimation()
+    }
+}
+
+/** Az aktuális holdfázis halvány rajza. */
+class MoonView(ctx: Context) : View(ctx) {
+    private val lit = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = Color.parseColor("#2A2824") }
+    private val rim = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; color = Color.parseColor("#26241F"); strokeWidth = resources.displayMetrics.density
+    }
+    private val path = android.graphics.Path()
+
+    /** 0 = újhold, 0,5 = telihold, 1 = újhold. */
+    val phase: Double
+        get() {
+            val synodic = 29.530588853
+            val ref = 947182440000.0 // 2000-01-06 18:14 UTC, újhold
+            val days = (System.currentTimeMillis() - ref) / 86_400_000.0
+            return ((days % synodic) + synodic) % synodic / synodic
+        }
+
+    override fun onDraw(c: Canvas) {
+        super.onDraw(c)
+        val r = min(width, height) / 2f * 0.92f
+        val cx = width / 2f
+        val cy = height / 2f
+        c.drawCircle(cx, cy, r, rim)
+        val ph = phase
+        val k = kotlin.math.cos(ph * 2 * Math.PI).toFloat() // 1 újhold … -1 telihold
+        val waxing = ph < 0.5
+        path.reset()
+        // a megvilágított rész: egyik oldalon félkör, a másikon ellipszis-ív
+        val oval = RectF(cx - r, cy - r, cx + r, cy + r)
+        path.arcTo(oval, -90f, if (waxing) 180f else -180f)
+        val term = RectF(cx - r * kotlin.math.abs(k), cy - r, cx + r * kotlin.math.abs(k), cy + r)
+        val sweep = if (waxing) { if (k > 0) -180f else 180f } else { if (k > 0) 180f else -180f }
+        path.arcTo(term, 90f, sweep)
+        path.close()
+        c.drawPath(path, lit)
+    }
+}
+
 /** Gyökér, ami felismeri a húzásokat (fel: összes app, le: értesítések, balra: jegyzet). */
 class SwipeFrame(ctx: Context) : FrameLayout(ctx) {
     var canSwipeUp: () -> Boolean = { false }

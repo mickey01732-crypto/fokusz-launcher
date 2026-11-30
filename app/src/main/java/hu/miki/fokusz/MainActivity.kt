@@ -147,6 +147,7 @@ class MainActivity : Activity() {
     private lateinit var tintLayer: View
     private lateinit var glow: SeamGlow
     private lateinit var particles: SeasonParticles
+    private lateinit var ripple: InkRipple
     private var departure = false
     private var bookShown: BookNote? = null
 
@@ -202,6 +203,8 @@ class MainActivity : Activity() {
         // a fény és a részecskék a kezdőképernyő mögé, a tónus és a halványítás elé kerül
         root.addView(glow, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(particles, 1, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        ripple = InkRipple(this, Color.parseColor("#D6AA50"))
+        root.addView(ripple, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(tintLayer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(dimLayer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(drawer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
@@ -349,6 +352,18 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             isClickable = true
             setOnLongClickListener { showSettings(); true }
+        }
+        // tintacsepp az üres képernyő érintésére (a hosszú nyomás ugyanúgy működik)
+        var tx = 0f; var ty = 0f; var tt = 0L
+        home.setOnTouchListener { _, ev ->
+            when (ev.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> { tx = ev.x; ty = ev.y; tt = ev.eventTime }
+                android.view.MotionEvent.ACTION_UP -> {
+                    val still = kotlin.math.abs(ev.x - tx) < dp(10) && kotlin.math.abs(ev.y - ty) < dp(10)
+                    if (still && ev.eventTime - tt < 400 && shown("ripple")) ripple.drop(ev.x, ev.y)
+                }
+            }
+            false
         }
 
         seasonText = label("", 15f, fItal, MUTED2).apply {
@@ -690,6 +705,12 @@ class MainActivity : Activity() {
         greetLine("${season.jp} · ${season.hu}", 15f, fItal, MUTED2, 0)
         if (!evening) {
             greetLine("Jó reggelt, Miki.", 40f, fItal, INK, 14)
+            val cal = Calendar.getInstance()
+            if (cal.get(Calendar.MONTH) + 1 == season.month && cal.get(Calendar.DAY_OF_MONTH) == season.day) {
+                greetLine("Ma új évszak kezdődik", 13f, fSemi, GOLD, 18)
+                greetLine("${season.jp}  ${season.hu}", 30f, Typeface.create(Typeface.SERIF, Typeface.NORMAL), GOLD, 6)
+                greetLine(season.reading, 16f, fItal, MUTED, 2)
+            }
             Weather.cached(this)?.let { greetLine("Most $it", 20f, fMed, MUTED, 12) }
             greetBox.addView(View(this).apply { setBackgroundColor(GOLD) },
                 LinearLayout.LayoutParams(dp(40), dp(1)).apply { topMargin = dp(28); bottomMargin = dp(24) })
@@ -1239,6 +1260,7 @@ class MainActivity : Activity() {
         "ink" to "Tus-megjelenés",
         "tint" to "Napszak-fény",
         "enso" to "Ensō a fókuszblokk végén",
+        "ripple" to "Tintacsepp érintésre",
     )
 
     private fun shown(key: String) = prefs.getBoolean("show_$key", true)
@@ -1674,8 +1696,11 @@ class MainActivity : Activity() {
         }
         csendTime = label("", 13f, fSemi, NIGHT_MUTED).apply { letterSpacing = 0.23f }
         csend.addView(csendTime, lp())
-        csend.addView(label("静", 160f, Typeface.create(Typeface.SERIF, Typeface.NORMAL), NIGHT_INK),
-            lp().apply { topMargin = dp(64) })
+        val moonBox = FrameLayout(this)
+        moonBox.addView(MoonView(this), FrameLayout.LayoutParams(dp(230), dp(230), Gravity.CENTER))
+        moonBox.addView(label("静", 160f, Typeface.create(Typeface.SERIF, Typeface.NORMAL), NIGHT_INK),
+            FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER))
+        csend.addView(moonBox, LinearLayout.LayoutParams(dp(240), dp(240)).apply { topMargin = dp(40) })
         csend.addView(label("Csend", 34f, fItal, NIGHT_INK), lp().apply { topMargin = dp(24) })
         csend.addView(View(this).apply { setBackgroundColor(Color.parseColor("#4A4A4A")) },
             LinearLayout.LayoutParams(dp(32), dp(1)).apply { topMargin = dp(28); bottomMargin = dp(28) })

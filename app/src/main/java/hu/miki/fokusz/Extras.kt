@@ -24,7 +24,7 @@ import kotlin.math.roundToInt
 // ---------- fókusz-időzítő ----------
 
 object Focus {
-    private const val CHANNEL = "fokusz_vege"
+    private const val CHANNEL = "fokusz_vege_gong"
 
     fun start(ctx: Context, minutes: Int) {
         val now = System.currentTimeMillis()
@@ -64,7 +64,7 @@ object Focus {
                 NotificationChannel(CHANNEL, "Fókuszblokk vége", NotificationManager.IMPORTANCE_HIGH).apply {
                     setSound(null, null)
                     enableVibration(true)
-                    vibrationPattern = longArrayOf(0, 180, 120, 180)
+                    vibrationPattern = longArrayOf(0, 420, 260, 260, 420, 150, 620, 70)
                 }
             )
         }
