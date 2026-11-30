@@ -64,11 +64,39 @@ private data class Slot(val name: String, val packages: List<String>, val labelM
 class MainActivity : Activity() {
 
     companion object {
-        val INK = Color.parseColor("#EDE6D8")
-        val MUTED = Color.parseColor("#A8A193")
-        val MUTED2 = Color.parseColor("#8E887C")
-        val GOLD = Color.parseColor("#B89A5E")
-        val LINE = Color.parseColor("#4A463F")
+        // téma-színek: induláskor a választott téma szerint töltődnek be
+        var LIGHT = false
+        var INK = Color.parseColor("#EDE6D8")
+        var MUTED = Color.parseColor("#A8A193")
+        var MUTED2 = Color.parseColor("#8E887C")
+        var GOLD = Color.parseColor("#B89A5E")
+        var LINE = Color.parseColor("#4A463F")
+        var OVERLAY = Color.parseColor("#F2121214")
+        var DIVIDER = Color.parseColor("#2E2B27")
+        var HINT = Color.parseColor("#6E685E")
+        var BTN_TEXT = Color.parseColor("#CFCAC2")
+        var BTN_STROKE = Color.parseColor("#4A4A4A")
+        var ROSE = Color.parseColor("#B5606B")
+        var RING = Color.parseColor("#3A3631")
+        var TICK = Color.parseColor("#5A554D")
+
+        fun applyTheme(light: Boolean) {
+            LIGHT = light
+            fun c(dark: String, lightC: String) = Color.parseColor(if (light) lightC else dark)
+            INK = c("#EDE6D8", "#1E1C19")
+            MUTED = c("#A8A193", "#574F44")
+            MUTED2 = c("#8E887C", "#6E665A")
+            GOLD = c("#B89A5E", "#86621F")
+            LINE = c("#4A463F", "#B8AE9C")
+            OVERLAY = c("#F2121214", "#F4EFE9DE")
+            DIVIDER = c("#2E2B27", "#D6CDBE")
+            HINT = c("#6E685E", "#9E9585")
+            BTN_TEXT = c("#CFCAC2", "#2C2925")
+            BTN_STROKE = c("#4A4A4A", "#A39A8B")
+            ROSE = c("#B5606B", "#9E3D4A")
+            RING = c("#3A3631", "#CFC5B4")
+            TICK = c("#5A554D", "#A89E8D")
+        }
         val NIGHT = Color.parseColor("#0E0E0E")
         val NIGHT_INK = Color.parseColor("#D8D3CA")
         val NIGHT_MUTED = Color.parseColor("#9A958D")
@@ -148,6 +176,9 @@ class MainActivity : Activity() {
     private lateinit var glow: SeamGlow
     private lateinit var particles: SeasonParticles
     private lateinit var ripple: InkRipple
+    private lateinit var sunArc: SunArcView
+    private lateinit var afterText: TextView
+    private var afterEvent: NextEvent? = null
     private var departure = false
     private var bookShown: BookNote? = null
 
@@ -176,6 +207,7 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = getSharedPreferences("fokusz", MODE_PRIVATE)
+        applyTheme(wantLight())
         fMed = resources.getFont(R.font.cormorant_medium)
         fSemi = resources.getFont(R.font.cormorant_semibold)
         fItal = resources.getFont(R.font.cormorant_italic)
@@ -183,6 +215,9 @@ class MainActivity : Activity() {
         window.setDecorFitsSystemWindows(false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
+        val bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+            android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+        window.insetsController?.setSystemBarsAppearance(if (LIGHT) bars else 0, bars)
 
         root = SwipeFrame(this)
         buildHome()
@@ -248,6 +283,8 @@ class MainActivity : Activity() {
             addAction(Intent.ACTION_TIME_TICK)
             addAction(Intent.ACTION_TIME_CHANGED)
             addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            addAction(Intent.ACTION_POWER_CONNECTED)
+            addAction(Intent.ACTION_POWER_DISCONNECTED)
         }
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(tick, filter, Context.RECEIVER_NOT_EXPORTED)
         else registerReceiver(tick, filter)
@@ -271,7 +308,9 @@ class MainActivity : Activity() {
 
     private fun playEntrance() {
         if (shown("glow")) glow.pulse()
-        particles.setSeasonByMonth(Calendar.getInstance().get(Calendar.MONTH) + 1)
+        val (rise, set) = Weather.sun(this)
+        val nowMs = System.currentTimeMillis()
+        particles.configure(Calendar.getInstance().get(Calendar.MONTH) + 1, Weather.code(this), nowMs < rise || nowMs > set)
         if (shown("particles")) particles.start() else particles.stop()
         particles.visibility = if (shown("particles")) View.VISIBLE else View.GONE
         if (shown("ink") && homeIdle()) {
@@ -291,6 +330,91 @@ class MainActivity : Activity() {
     }
 
     /** Napszak-fény: reggel hűvösebb, délután meleg arany tónus a kezdőképernyőn. */
+    private fun refreshSun() {
+        sunArc.visibility = if (shown("sun")) View.VISIBLE else View.GONE
+        val (rise, set) = Weather.sun(this)
+        sunArc.rise = rise
+        sunArc.set = set
+        sunArc.invalidate()
+    }
+
+    // ---------- „Hogy ment?” ----------
+
+    private fun refreshAfter() {
+        val ok = checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
+        val e = if (ok && shown("after")) Agenda.recentlyEnded(this, 90 * 60_000L) else null
+        val done = prefs.getStringSet("after_done", emptySet()) ?: emptySet()
+        afterEvent = e?.takeIf { "${it.id}:${it.end}" !in done }
+        val a = afterEvent
+        if (a == null) { afterText.visibility = View.GONE; return }
+        val who = if (prefs.getBoolean("cal_discreet", false)) (a.location?.substringBefore(',') ?: "találkozó") else a.title
+        afterText.text = "Hogy ment? · $who"
+        afterText.visibility = View.VISIBLE
+    }
+
+    private fun markAfterDone(e: NextEvent) {
+        val done = (prefs.getStringSet("after_done", emptySet()) ?: emptySet()).toMutableSet()
+        done.add("${e.id}:${e.end}")
+        prefs.edit().putStringSet("after_done", done.toList().takeLast(40).toSet()).apply()
+        afterText.visibility = View.GONE
+    }
+
+    // ---------- téma ----------
+
+    /** Világos téma kell-e most (a választás, illetve automatikus módban a napfény szerint). */
+    private fun wantLight(): Boolean = when (prefs.getString("theme", "dark")) {
+        "light" -> true
+        "auto" -> {
+            val (rise, set) = Weather.sun(this)
+            val now = System.currentTimeMillis()
+            now in (rise + 60 * 60_000L)..(set - 60 * 60_000L)
+        }
+        else -> false
+    }
+
+    private fun pickTheme() {
+        val keys = arrayOf("dark", "light", "auto")
+        val labels = arrayOf("Sötét (tus)", "Világos (washi papír)", "Automatikus (napközben világos)")
+        val cur = keys.indexOf(prefs.getString("theme", "dark")).coerceAtLeast(0)
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Téma")
+            .setSingleChoiceItems(labels, cur) { dlg, w ->
+                prefs.edit().putString("theme", keys[w]).apply()
+                dlg.dismiss()
+                switchThemeIfNeeded(force = true)
+            }
+            .show()
+    }
+
+    /** Ha a kívánt téma eltér a mostanitól: háttérkép csere és újraépítés. */
+    private fun switchThemeIfNeeded(force: Boolean = false) {
+        val light = wantLight()
+        if (light == LIGHT && !force) return
+        val res = if (light) R.drawable.wall_light else R.drawable.wall_dark
+        val changed = light != LIGHT
+        Thread {
+            try {
+                if (changed || force) {
+                    android.app.WallpaperManager.getInstance(this)
+                        .setResource(res, android.app.WallpaperManager.FLAG_SYSTEM)
+                }
+            } catch (_: Exception) {}
+            runOnUiThread { if (changed) recreate() }
+        }.start()
+    }
+
+    private fun pickFace() {
+        val labels = arrayOf("Klasszikus", "Ecsetvonás", "Pontok", "Szöveges („negyed tíz”)")
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Számlap")
+            .setSingleChoiceItems(labels, prefs.getInt("clock_face", 0)) { dlg, w ->
+                prefs.edit().putInt("clock_face", w).apply()
+                clock.face = w
+                dlg.dismiss()
+            }
+            .show()
+    }
+
     private fun refreshTint() {
         if (!shown("tint")) { tintLayer.setBackgroundColor(Color.TRANSPARENT); return }
         val c = Calendar.getInstance()
@@ -393,6 +517,8 @@ class MainActivity : Activity() {
         home.addView(topRow, lp(MATCH_PARENT).apply { bottomMargin = dp(4) })
 
         clock = ClockView(this, GOLD).apply {
+            face = prefs.getInt("clock_face", 0)
+            textTypeface = fItal
             setOnClickListener { openClockApp() }
             setOnLongClickListener { showSettings(); true }
         }
@@ -402,7 +528,11 @@ class MainActivity : Activity() {
             contentDescription = "Fókusz-lánc a héten"
             setOnClickListener { showChain() }
         }
-        home.addView(dots, LinearLayout.LayoutParams(dp(104), dp(20)).apply { topMargin = dp(14) })
+        val dotsRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        dotsRow.addView(dots, LinearLayout.LayoutParams(dp(104), dp(20)))
+        sunArc = SunArcView(this).apply { contentDescription = "A nap útja ma" }
+        dotsRow.addView(sunArc, LinearLayout.LayoutParams(dp(64), dp(22)).apply { leftMargin = dp(18) })
+        home.addView(dotsRow, lp().apply { topMargin = dp(14) })
 
         dateText = label("", 19f, fItal, MUTED).apply { letterSpacing = 0.02f }
         home.addView(dateText, lp().apply { topMargin = dp(10) })
@@ -418,7 +548,18 @@ class MainActivity : Activity() {
         }
         home.addView(eventText, lp(MATCH_PARENT).apply { topMargin = dp(2) })
 
-        batteryText = label("", 16f, fItal, Color.parseColor("#B5606B")).apply { visibility = View.GONE }
+        afterText = label("", 17f, fItal, GOLD).apply {
+            isSingleLine = true
+            ellipsize = TextUtils.TruncateAt.END
+            minHeight = dp(32)
+            gravity = Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+            setOnClickListener { afterEvent?.let { e -> openNote("${e.title}: "); markAfterDone(e) } }
+            setOnLongClickListener { afterEvent?.let { markAfterDone(it) }; refreshAfter(); true }
+        }
+        home.addView(afterText, lp(MATCH_PARENT))
+
+        batteryText = label("", 16f, fItal, ROSE).apply { visibility = View.GONE }
         home.addView(batteryText, lp().apply { topMargin = dp(2) })
 
         home.addView(View(this).apply { setBackgroundColor(GOLD) },
@@ -663,7 +804,7 @@ class MainActivity : Activity() {
     private fun buildGreet() {
         greet = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F50E0E0E"))
+            setBackgroundColor(OVERLAY)
             visibility = View.GONE
             isClickable = true
             setOnClickListener { hideGreet() }
@@ -730,6 +871,18 @@ class MainActivity : Activity() {
             val first = if (calOk) Agenda.between(this, start, end) else null
             greetLine(first?.let { "Holnap első: ${Agenda.short(it, discreet)}" } ?: "Holnapra nincs naptárbejegyzés.", 21f, fMed, INK, 0)
             Weather.tomorrow(this)?.let { greetLine("Holnap: $it", 20f, fMed, MUTED, 10) }
+            val alarm = getSystemService(android.app.AlarmManager::class.java)?.nextAlarmClock?.triggerTime
+            val alarmText = if (alarm != null && alarm - System.currentTimeMillis() < 24 * 60 * 60_000L)
+                "Ébresztő: " + SimpleDateFormat("H:mm", Locale("hu")).format(Date(alarm))
+            else "Nincs ébresztő beállítva · koppints ide"
+            greetBox.addView(label(alarmText, 20f, fMed, if (alarm != null) INK else GOLD).apply {
+                minHeight = dp(40)
+                gravity = Gravity.CENTER_VERTICAL
+                setOnClickListener {
+                    hideGreet()
+                    safeStart(Intent(android.provider.AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }, lp(MATCH_PARENT).apply { topMargin = dp(10) })
             if (Calendar.getInstance().get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY && calOk) weekPreview()
         }
         greetLine(saying.jp, 18f, Typeface.create(Typeface.SERIF, Typeface.NORMAL), GOLD, 36)
@@ -752,7 +905,7 @@ class MainActivity : Activity() {
         }
         val total = counts.sum()
         val gold = Chain.week(this).first.count { it }
-        greetBox.addView(View(this).apply { setBackgroundColor(Color.parseColor("#2E2B27")) },
+        greetBox.addView(View(this).apply { setBackgroundColor(DIVIDER) },
             LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(24); bottomMargin = dp(16) })
         greetLine("JÖVŐ HÉT", 13f, fSemi, GOLD, 0)
         if (total == 0) {
@@ -839,7 +992,7 @@ class MainActivity : Activity() {
     private fun buildPanel() {
         panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = ColorDrawable(Color.parseColor("#F2121214"))
+            background = ColorDrawable(OVERLAY)
             visibility = View.GONE
             isClickable = true
         }
@@ -861,7 +1014,7 @@ class MainActivity : Activity() {
         }
         panel.addView(marketStamp, lp(MATCH_PARENT).apply { topMargin = dp(4) })
 
-        panel.addView(View(this).apply { setBackgroundColor(Color.parseColor("#2E2B27")) },
+        panel.addView(View(this).apply { setBackgroundColor(DIVIDER) },
             LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(20); bottomMargin = dp(24) })
 
         panel.addView(label("OLVASMÁNY", 13f, fSemi, GOLD).apply { letterSpacing = 0.23f }, lp())
@@ -923,7 +1076,7 @@ class MainActivity : Activity() {
             row.addView(label(Market.fmt(q), 23f, fMed, INK), lp())
             val ch = Market.fmtChange(q)
             val up = (q.changePct ?: 0.0) >= 0
-            row.addView(label(ch ?: "", 16f, fItal, if (up) GOLD else Color.parseColor("#B5606B")).apply {
+            row.addView(label(ch ?: "", 16f, fItal, if (up) GOLD else ROSE).apply {
                 gravity = Gravity.END
             }, LinearLayout.LayoutParams(dp(64), WRAP_CONTENT))
             marketBox.addView(row, lp(MATCH_PARENT))
@@ -1078,7 +1231,7 @@ class MainActivity : Activity() {
     private fun buildNote() {
         note = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = ColorDrawable(Color.parseColor("#F2121214"))
+            background = ColorDrawable(OVERLAY)
             visibility = View.GONE
             isClickable = true
         }
@@ -1097,7 +1250,7 @@ class MainActivity : Activity() {
             textSize = 24f
             typeface = fItal
             setTextColor(INK)
-            setHintTextColor(Color.parseColor("#6E685E"))
+            setHintTextColor(HINT)
             hint = "Mit ne felejts el?"
             gravity = Gravity.TOP or Gravity.START
             minLines = 2
@@ -1156,7 +1309,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun openNote() {
+    private fun openNote(prefill: String = "") {
+        if (prefill.isNotEmpty()) { noteInput.setText(prefill); noteInput.setSelection(prefill.length) }
         note.alpha = 0f
         note.translationX = dp(32).toFloat()
         note.visibility = View.VISIBLE
@@ -1241,6 +1395,9 @@ class MainActivity : Activity() {
         applyVisibility()
         refreshDim()
         refreshTint()
+        refreshSun()
+        refreshAfter()
+        if (prefs.getString("theme", "dark") == "auto" && homeIdle()) switchThemeIfNeeded()
         updateCsend()
         updateCar()
     }
@@ -1261,6 +1418,9 @@ class MainActivity : Activity() {
         "tint" to "Napszak-fény",
         "enso" to "Ensō a fókuszblokk végén",
         "ripple" to "Tintacsepp érintésre",
+        "sun" to "A nap íve",
+        "charge" to "Töltés: arany varrat",
+        "after" to "„Hogy ment?” esemény után",
     )
 
     private fun shown(key: String) = prefs.getBoolean("show_$key", true)
@@ -1308,7 +1468,8 @@ class MainActivity : Activity() {
         val (cur, next) = Season.now()
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("${cur.jp}  ·  ${cur.reading}")
-            .setMessage("${cur.hu}\n\nA japán naptár 24 évszakának egyike, nagyjából két hétig tart.\n\n" +
+            .setMessage("${cur.hu}\n\n" + (Season.HAIKU[cur.jp]?.let { "$it\n\n" } ?: "") +
+                "A japán naptár 24 évszakának egyike, nagyjából két hétig tart.\n\n" +
                 "Következik (${next.month}. ${next.day}.): ${next.jp} · ${next.hu}")
             .setPositiveButton("Rendben", null)
             .show()
@@ -1337,6 +1498,8 @@ class MainActivity : Activity() {
 
     // ---------- akku ----------
 
+    private var lastCharge = -2
+
     private fun refreshBattery() {
         val b = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         val level = b?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
@@ -1347,6 +1510,11 @@ class MainActivity : Activity() {
             batteryText.text = "akku $pct%"
             batteryText.visibility = View.VISIBLE
         } else batteryText.visibility = View.GONE
+        val chargeKey = if (plugged && shown("charge")) pct else -1
+        if (chargeKey != lastCharge) {
+            lastCharge = chargeKey
+            glow.setCharging(if (chargeKey >= 0) chargeKey else null)
+        }
     }
 
     // ---------- autós mód ----------
@@ -1354,7 +1522,7 @@ class MainActivity : Activity() {
     private fun buildCar() {
         car = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F00E0E0E"))
+            setBackgroundColor(OVERLAY)
             visibility = View.GONE
             isClickable = true
         }
@@ -1365,7 +1533,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             setOnClickListener { launchSlotOrPkg(4, "com.waze") }
         }, lp(MATCH_PARENT))
-        car.addView(View(this).apply { setBackgroundColor(Color.parseColor("#2E2B27")) },
+        car.addView(View(this).apply { setBackgroundColor(DIVIDER) },
             LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(8); bottomMargin = dp(8) })
         car.addView(label("Telefon", 64f, fMed, INK).apply {
             minHeight = dp(110)
@@ -1477,7 +1645,7 @@ class MainActivity : Activity() {
     private fun buildDrawer() {
         drawer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = ColorDrawable(Color.parseColor("#F2121214"))
+            background = ColorDrawable(OVERLAY)
             visibility = View.GONE
             isClickable = true
         }
@@ -1489,7 +1657,7 @@ class MainActivity : Activity() {
             textSize = 26f
             typeface = fItal
             setTextColor(INK)
-            setHintTextColor(Color.parseColor("#6E685E"))
+            setHintTextColor(HINT)
             hint = "Írd be, mit keresel…"
             isSingleLine = true
             imeOptions = EditorInfo.IME_ACTION_GO
@@ -1548,7 +1716,7 @@ class MainActivity : Activity() {
         val r = restricted()
         val limited = apps.filter { it.pkg in r && (q.isEmpty() || it.label.lowercase().contains(q)) }
         if (limited.isNotEmpty()) {
-            drawerList.addView(View(this).apply { setBackgroundColor(Color.parseColor("#2E2B27")) },
+            drawerList.addView(View(this).apply { setBackgroundColor(DIVIDER) },
                 LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(28); bottomMargin = dp(18) })
             drawerList.addView(label("KORLÁTOZVA", 13f, fSemi, MUTED2).apply { letterSpacing = 0.23f },
                 lp().apply { bottomMargin = dp(4) })
@@ -1635,7 +1803,7 @@ class MainActivity : Activity() {
         pause.addView(pauseCount, lp().apply { topMargin = dp(40) })
         pause.addView(View(this), LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
 
-        pauseOpen = outlineButton("Megnyitás").apply {
+        pauseOpen = outlineButton("Megnyitás", night = true).apply {
             setOnClickListener {
                 if (pauseLeft <= 0) {
                     val t = pauseTarget
@@ -1715,7 +1883,7 @@ class MainActivity : Activity() {
             setPadding(dp(24), 0, dp(24), 0)
             setOnClickListener { launchSlot(0) }
         }, lp().apply { bottomMargin = dp(12) })
-        csend.addView(outlineButton("Feloldás 10 percre").apply {
+        csend.addView(outlineButton("Feloldás 10 percre", night = true).apply {
             setOnClickListener {
                 prefs.edit().putLong("unlock_until", System.currentTimeMillis() + 10 * 60 * 1000).apply()
                 updateCsend()
@@ -1757,6 +1925,8 @@ class MainActivity : Activity() {
             "Naptár hozzáférés",
             "Autós mód: ${prefs.getString("car_name", null) ?: "nincs beállítva"}",
             "Mi látszódjon?",
+            "Téma: ${mapOf("dark" to "sötét", "light" to "világos", "auto" to "automatikus")[prefs.getString("theme", "dark")]}",
+            "Számlap",
             "Háttérkép beállítása",
             "Kezdőképernyő-app választása",
         )
@@ -1776,8 +1946,10 @@ class MainActivity : Activity() {
                     else requestPermissions(arrayOf(Manifest.permission.READ_CALENDAR), 1)
                     5 -> pickCar()
                     6 -> pickVisible()
-                    7 -> safeStart(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), "Háttérkép"))
-                    8 -> safeStart(Intent(Settings.ACTION_HOME_SETTINGS))
+                    7 -> pickTheme()
+                    8 -> pickFace()
+                    9 -> safeStart(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), "Háttérkép"))
+                    10 -> safeStart(Intent(Settings.ACTION_HOME_SETTINGS))
                 }
             }
             .show()
@@ -1833,14 +2005,15 @@ class MainActivity : Activity() {
         imm.hideSoftInputFromWindow(root.windowToken, 0)
     }
 
-    private fun outlineButton(text: String) = label(text, 18f, fMed, Color.parseColor("#CFCAC2")).apply {
+    private fun outlineButton(text: String, night: Boolean = false) =
+        label(text, 18f, fMed, if (night) Color.parseColor("#CFCAC2") else BTN_TEXT).apply {
         minHeight = dp(48)
         gravity = Gravity.CENTER
         letterSpacing = 0.03f
         setPadding(dp(28), 0, dp(28), 0)
         background = GradientDrawable().apply {
             cornerRadius = dp(24).toFloat()
-            setStroke(dp(1), Color.parseColor("#4A4A4A"))
+            setStroke(dp(1), if (night) Color.parseColor("#4A4A4A") else BTN_STROKE)
             setColor(Color.TRANSPARENT)
         }
     }

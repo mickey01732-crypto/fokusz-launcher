@@ -17,24 +17,34 @@ import kotlin.math.sin
 /** Letisztult analóg óra; fókuszblokk alatt arany ív mutatja a hátralévő időt. */
 class ClockView(ctx: Context, private val accent: Int) : View(ctx) {
 
+    /** Számlap: 0 klasszikus, 1 ecset, 2 pontok, 3 szöveges. */
+    var face = 0
+        set(v) { field = v; invalidate() }
+    var textTypeface: android.graphics.Typeface? = null
+
+    private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = MainActivity.INK }
+    private val faint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = MainActivity.TICK }
+    private val textPaint = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = MainActivity.INK }
+    private val brushPath = android.graphics.Path()
+
     /** A fókuszblokk vége (ms), 0 ha nincs aktív blokk. */
     var focusEnd: Long = 0L
         set(v) { field = v; invalidate() }
 
     private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; color = Color.parseColor("#3A3631"); strokeWidth = 1f
+        style = Paint.Style.STROKE; color = MainActivity.RING; strokeWidth = 1f
     }
     private val tickGold = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; color = accent; strokeWidth = 1.5f; strokeCap = Paint.Cap.ROUND
     }
     private val tick = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; color = Color.parseColor("#5A554D"); strokeWidth = 1f; strokeCap = Paint.Cap.ROUND
+        style = Paint.Style.STROKE; color = MainActivity.TICK; strokeWidth = 1f; strokeCap = Paint.Cap.ROUND
     }
     private val hourHand = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; color = Color.parseColor("#EDE6D8"); strokeWidth = 3f; strokeCap = Paint.Cap.ROUND
+        style = Paint.Style.STROKE; color = MainActivity.INK; strokeWidth = 3f; strokeCap = Paint.Cap.ROUND
     }
     private val minuteHand = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; color = Color.parseColor("#EDE6D8"); strokeWidth = 1.5f; strokeCap = Paint.Cap.ROUND
+        style = Paint.Style.STROKE; color = MainActivity.INK; strokeWidth = 1.5f; strokeCap = Paint.Cap.ROUND
     }
     private val arc = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; color = accent; strokeWidth = 3f; strokeCap = Paint.Cap.ROUND
@@ -70,7 +80,7 @@ class ClockView(ctx: Context, private val accent: Int) : View(ctx) {
         val s = min(width, height) / 200f
         c.save()
         c.scale(s, s)
-        c.drawCircle(100f, 100f, 96f, ring)
+        if (face != 3) c.drawCircle(100f, 100f, 96f, ring)
 
         val cal = Calendar.getInstance()
         val m = cal.get(Calendar.MINUTE) + cal.get(Calendar.SECOND) / 60f
@@ -83,14 +93,40 @@ class ClockView(ctx: Context, private val accent: Int) : View(ctx) {
             c.drawArc(arcBox, startDeg, (leftMin.coerceAtMost(59.9f)) * 6f, false, arc)
         }
 
-        c.drawLine(100f, 10f, 100f, 24f, tickGold)
-        c.drawLine(176f, 100f, 190f, 100f, tick)
-        c.drawLine(100f, 176f, 100f, 190f, tick)
-        c.drawLine(10f, 100f, 24f, 100f, tick)
-
-        hand(c, h * 30f, 50f, hourHand)
-        hand(c, m * 6f, 78f, minuteHand)
-        c.drawCircle(100f, 100f, 4f, dot)
+        when (face) {
+            1 -> { // ecset: kúposodó, tusvonás-szerű mutatók
+                c.drawLine(100f, 10f, 100f, 24f, tickGold)
+                brushHand(c, h * 30f, 52f, 7f)
+                brushHand(c, m * 6f, 80f, 4f)
+                c.drawCircle(100f, 100f, 4.5f, dot)
+            }
+            2 -> { // pontok: 12 pont a peremen, a perc arany pont, az óra belső pont
+                for (i in 0 until 12) {
+                    val a = Math.toRadians(i * 30.0)
+                    val r = if (i % 3 == 0) 3.2f else 2f
+                    c.drawCircle((100 + 84 * sin(a)).toFloat(), (100 - 84 * cos(a)).toFloat(), r, faint)
+                }
+                val am = Math.toRadians(m * 6.0)
+                c.drawCircle((100 + 84 * sin(am)).toFloat(), (100 - 84 * cos(am)).toFloat(), 6f, dot)
+                val ah = Math.toRadians(h * 30.0)
+                c.drawCircle((100 + 52 * sin(ah)).toFloat(), (100 - 52 * cos(ah)).toFloat(), 7f, fill)
+            }
+            3 -> { // szöveges: „háromnegyed tíz”
+                c.restore()
+                drawWords(c, cal)
+                c.save()
+                c.scale(s, s)
+            }
+            else -> {
+                c.drawLine(100f, 10f, 100f, 24f, tickGold)
+                c.drawLine(176f, 100f, 190f, 100f, tick)
+                c.drawLine(100f, 176f, 100f, 190f, tick)
+                c.drawLine(10f, 100f, 24f, 100f, tick)
+                hand(c, h * 30f, 50f, hourHand)
+                hand(c, m * 6f, 78f, minuteHand)
+                c.drawCircle(100f, 100f, 4f, dot)
+            }
+        }
         if (ensoA > 0f && ensoP > 0f) {
             val sweep = 335f * ensoP
             brush.alpha = (ensoA * 230).toInt()
@@ -105,6 +141,31 @@ class ClockView(ctx: Context, private val accent: Int) : View(ctx) {
         contentDescription = String.format(
             "Óra: %d óra %d perc", cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE)
         )
+    }
+
+    private fun brushHand(c: Canvas, deg: Float, len: Float, w: Float) {
+        c.save()
+        c.rotate(deg, 100f, 100f)
+        brushPath.reset()
+        brushPath.moveTo(100f - w / 2, 108f)
+        brushPath.quadTo(100f - w * 0.7f, 100f - len * 0.4f, 100f - 0.4f, 100f - len)
+        brushPath.lineTo(100f + 0.4f, 100f - len)
+        brushPath.quadTo(100f + w * 0.6f, 100f - len * 0.45f, 100f + w / 2, 108f)
+        brushPath.close()
+        c.drawPath(brushPath, fill)
+        c.restore()
+    }
+
+    private fun drawWords(c: Canvas, cal: Calendar) {
+        val text = HungarianTime.words(cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE))
+        textPaint.typeface = textTypeface
+        textPaint.textSize = width * 0.18f
+        val layout = android.text.StaticLayout.Builder.obtain(text, 0, text.length, textPaint, width)
+            .setLineSpacing(0f, 0.95f).build()
+        c.save()
+        c.translate(0f, (height - layout.height) / 2f)
+        layout.draw(c)
+        c.restore()
     }
 
     private fun hand(c: Canvas, deg: Float, len: Float, p: Paint) {
@@ -123,10 +184,10 @@ class DotsView(ctx: Context, private val accent: Int) : View(ctx) {
     private val d = resources.displayMetrics.density
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = accent }
     private val empty = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; color = Color.parseColor("#5A554D"); strokeWidth = 1f * d
+        style = Paint.Style.STROKE; color = MainActivity.TICK; strokeWidth = 1f * d
     }
     private val today = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; color = Color.parseColor("#A8A193"); strokeWidth = 1f * d
+        style = Paint.Style.STROKE; color = MainActivity.MUTED; strokeWidth = 1f * d
     }
 
     override fun onDraw(c: Canvas) {
@@ -212,9 +273,11 @@ class MediaButton(ctx: Context, var kind: Int, private val tint: Int) : View(ctx
     }
 }
 
-/** Finom arany fény a kintsugi varrat irányában (jobb fentről bal lefelé). */
+/** Arany fény a kintsugi varrat irányában; töltés közben alulról „megtelik” az akku szerint. */
 class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
     private var a = 0f
+    private var charge = -1f      // 0..1 töltés közben, -1 ha nem tölt
+    private var shownCharge = 0f
     private val d = resources.displayMetrics.density
     private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; color = accent
@@ -229,14 +292,39 @@ class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
         }
     }
 
+    /** [pct] 0–100 töltés közben, null ha nincs töltőn. */
+    fun setCharging(pct: Int?) {
+        val target = if (pct == null) -1f else pct / 100f
+        if (target < 0f) { charge = -1f; invalidate(); return }
+        val from = if (charge < 0f) 0f else shownCharge
+        val full = pct!! >= 100 && charge in 0f..0.99f
+        charge = target
+        android.animation.ValueAnimator.ofFloat(from, target).apply {
+            duration = 1500
+            addUpdateListener { shownCharge = it.animatedValue as Float; invalidate() }
+            start()
+        }
+        if (full) pulse()
+    }
+
     override fun onDraw(c: Canvas) {
         super.onDraw(c)
-        if (a <= 0f) return
         // a háttérkép varratának hozzávetőleges vonala (1080×2400-as képen: 870,0 → 0,1960)
         val x0 = width * 0.805f
         val y0 = 0f
         val x1 = 0f
         val y1 = height * 0.817f
+        if (charge >= 0f && shownCharge > 0f) {
+            // alulról (bal lent) fölfelé telik
+            val ex = x1 + (x0 - x1) * shownCharge
+            val ey = y1 + (y0 - y1) * shownCharge
+            for ((w, alpha) in listOf(30f to 14, 12f to 26, 4f to 60)) {
+                p.strokeWidth = w * d
+                p.alpha = alpha
+                c.drawLine(x1, y1, ex, ey, p)
+            }
+        }
+        if (a <= 0f) return
         for ((w, alpha) in listOf(46f to 18, 22f to 30, 8f to 55)) {
             p.strokeWidth = w * d
             p.alpha = (alpha * a).toInt()
@@ -245,41 +333,100 @@ class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
     }
 }
 
-/** Néhány nagyon lassan hulló/szálló elem a mikroévszakhoz igazítva. */
+/** Vékony ív a napkelte és napnyugta között, rajta egy arany pont a nap mostani helyén. */
+class SunArcView(ctx: Context) : View(ctx) {
+    private val d = resources.displayMetrics.density
+    private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; strokeWidth = 1f * d; color = MainActivity.TICK; strokeCap = Paint.Cap.ROUND
+    }
+    private val sun = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = MainActivity.GOLD }
+    private val box = RectF()
+    var rise = 0L
+    var set = 0L
+
+    override fun onDraw(c: Canvas) {
+        super.onDraw(c)
+        if (rise <= 0 || set <= rise) return
+        val pad = 4 * d
+        box.set(pad, pad, width - pad, (height - pad) * 2 - pad)
+        line.alpha = 160
+        c.drawArc(box, 180f, 180f, false, line)
+        c.drawLine(0f, height - pad, width.toFloat(), height - pad, line.apply { alpha = 70 })
+        val now = System.currentTimeMillis()
+        val f = (now - rise).toFloat() / (set - rise)
+        if (f in 0f..1f) {
+            val ang = Math.toRadians((180 + 180 * f).toDouble())
+            val cx = box.centerX() + box.width() / 2 * kotlin.math.cos(ang).toFloat()
+            val cy = box.centerY() + box.height() / 2 * kotlin.math.sin(ang).toFloat()
+            c.drawCircle(cx, cy, 3.2f * d, sun)
+        }
+    }
+}
+
+/** Néhány nagyon lassan mozgó elem: évszak, vagy az aktuális időjárás szerint. */
 class SeasonParticles(ctx: Context) : View(ctx) {
     private val d = resources.displayMetrics.density
-    private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; strokeCap = Paint.Cap.ROUND }
     private val rnd = java.util.Random()
-    private var kind = 0 // 0 hó, 1 szirom, 2 szentjánosbogár, 3 levél
-    private val xs = FloatArray(4); private val ys = FloatArray(4)
-    private val vx = FloatArray(4); private val vy = FloatArray(4)
-    private val rot = FloatArray(4); private val sz = FloatArray(4)
+    // 0 hó, 1 szirom, 2 szentjánosbogár, 3 levél, 4 eső, 5 köd, 6 csillag
+    private var kind = 0
+    private val n = 8
+    private val xs = FloatArray(n); private val ys = FloatArray(n)
+    private val vx = FloatArray(n); private val vy = FloatArray(n)
+    private val rot = FloatArray(n); private val sz = FloatArray(n)
     private var running = false
     private var last = 0L
 
-    fun setSeasonByMonth(month: Int) {
-        kind = when (month) { 12, 1, 2 -> 0; 3, 4, 5 -> 1; 6, 7, 8 -> 2; else -> 3 }
+    private val count get() = when (kind) { 4 -> 8; 5 -> 3; 6 -> 7; else -> 4 }
+
+    /** Az évszak (hónap) alapján, de ha az időjárás esős, ködös vagy havas, vagy derült éjszaka van, az elsőbbséget kap. */
+    fun configure(month: Int, weatherCode: Int, night: Boolean) {
+        val old = kind
+        kind = when (weatherCode) {
+            in 51..67, in 80..82, in 95..99 -> 4
+            45, 48 -> 5
+            in 71..77, 85, 86 -> 0
+            0, 1 -> if (night) 6 else season(month)
+            else -> season(month)
+        }
+        val light = MainActivity.LIGHT
         p.color = when (kind) {
-            0 -> Color.parseColor("#E8E4DC")
+            0 -> Color.parseColor(if (light) "#9A948A" else "#E8E4DC")
             1 -> Color.parseColor("#E3B5BE")
             2 -> Color.parseColor("#D9C27A")
+            4 -> Color.parseColor(if (light) "#8E99A6" else "#9FB0C2")
+            5 -> Color.parseColor(if (light) "#FFFFFF" else "#C9C4BA")
+            6 -> Color.parseColor("#EDE6D8")
             else -> Color.parseColor("#B5793E")
         }
+        if (old != kind && width > 0) for (i in 0 until n) spawn(i, true)
     }
+
+    private fun season(month: Int) = when (month) { 12, 1, 2 -> 0; 3, 4, 5 -> 1; 6, 7, 8 -> 2; else -> 3 }
 
     private fun spawn(i: Int, anywhere: Boolean) {
         xs[i] = rnd.nextFloat() * width
-        ys[i] = if (anywhere) rnd.nextFloat() * height else if (kind == 2) height + 10 * d else -10 * d
-        sz[i] = (if (kind == 0) 2.2f else if (kind == 2) 1.8f else 4.5f) * d * (0.8f + rnd.nextFloat() * 0.5f)
-        vx[i] = (rnd.nextFloat() - 0.5f) * 6 * d
-        vy[i] = (if (kind == 2) -1 else 1) * (10 + rnd.nextFloat() * 10) * d // képpont / mp
+        val up = kind == 2
+        ys[i] = if (anywhere || kind == 6 || kind == 5) rnd.nextFloat() * height
+            else if (up) height + 10 * d else -20 * d
         rot[i] = rnd.nextFloat() * 360
+        when (kind) {
+            4 -> { sz[i] = (10 + rnd.nextFloat() * 8) * d; vx[i] = -40 * d; vy[i] = (220 + rnd.nextFloat() * 80) * d }
+            5 -> { sz[i] = (90 + rnd.nextFloat() * 70) * d; vx[i] = (rnd.nextFloat() - 0.5f) * 8 * d; vy[i] = 0f }
+            6 -> { sz[i] = (0.9f + rnd.nextFloat() * 0.8f) * d; vx[i] = 0f; vy[i] = 0f }
+            else -> {
+                sz[i] = (if (kind == 0) 2.2f else if (kind == 2) 1.8f else 4.5f) * d * (0.8f + rnd.nextFloat() * 0.5f)
+                vx[i] = (rnd.nextFloat() - 0.5f) * 6 * d
+                vy[i] = (if (up) -1 else 1) * (10 + rnd.nextFloat() * 10) * d
+            }
+        }
     }
 
     fun start() {
-        if (running || width == 0) { running = true; return }
+        if (running) return
         running = true
-        for (i in 0 until 4) spawn(i, true)
+        if (width == 0) return
+        for (i in 0 until n) spawn(i, true)
         last = System.nanoTime()
         postInvalidateOnAnimation()
     }
@@ -288,7 +435,7 @@ class SeasonParticles(ctx: Context) : View(ctx) {
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
         super.onSizeChanged(w, h, ow, oh)
-        for (i in 0 until 4) spawn(i, true)
+        for (i in 0 until n) spawn(i, true)
         if (running) { last = System.nanoTime(); postInvalidateOnAnimation() }
     }
 
@@ -299,18 +446,39 @@ class SeasonParticles(ctx: Context) : View(ctx) {
         val dt = ((now - last) / 1e9f).coerceAtMost(0.1f)
         last = now
         val t = now / 1e9f
-        for (i in 0 until 4) {
-            xs[i] += (vx[i] + kotlin.math.sin(t * 0.7f + i) * 5 * d) * dt
-            ys[i] += vy[i] * dt
-            rot[i] += 20 * dt
-            if (ys[i] > height + 20 * d || ys[i] < -20 * d) spawn(i, false)
-            p.alpha = if (kind == 2) (60 + 50 * kotlin.math.sin(t * 2 + i)).toInt() else 90
-            c.save()
-            c.translate(xs[i], ys[i])
-            c.rotate(rot[i])
-            if (kind == 0 || kind == 2) c.drawCircle(0f, 0f, sz[i], p)
-            else c.drawOval(-sz[i], -sz[i] * 0.55f, sz[i], sz[i] * 0.55f, p)
-            c.restore()
+        for (i in 0 until count) {
+            when (kind) {
+                4 -> { // eső: ferde, halvány csíkok
+                    xs[i] += vx[i] * dt; ys[i] += vy[i] * dt
+                    if (ys[i] > height + 20 * d || xs[i] < -20 * d) { spawn(i, false); xs[i] = rnd.nextFloat() * (width + 60 * d) }
+                    p.alpha = 55
+                    p.strokeWidth = 1f * d
+                    c.drawLine(xs[i], ys[i], xs[i] + sz[i] * 0.18f, ys[i] - sz[i], p)
+                }
+                5 -> { // köd: nagy, szinte átlátszó foltok
+                    xs[i] += vx[i] * dt
+                    if (xs[i] < -sz[i]) xs[i] = width + sz[i] else if (xs[i] > width + sz[i]) xs[i] = -sz[i]
+                    p.alpha = if (MainActivity.LIGHT) 60 else 16
+                    c.drawCircle(xs[i], ys[i], sz[i], p)
+                }
+                6 -> { // csillagok: halványan pislákolnak
+                    p.alpha = (70 + 60 * kotlin.math.sin(t * (0.6f + i * 0.13f) + i * 2f)).toInt().coerceIn(10, 140)
+                    c.drawCircle(xs[i], ys[i] * 0.55f, sz[i], p)
+                }
+                else -> {
+                    xs[i] += (vx[i] + kotlin.math.sin(t * 0.7f + i) * 5 * d) * dt
+                    ys[i] += vy[i] * dt
+                    rot[i] += 20 * dt
+                    if (ys[i] > height + 20 * d || ys[i] < -20 * d) spawn(i, false)
+                    p.alpha = if (kind == 2) (60 + 50 * kotlin.math.sin(t * 2 + i)).toInt() else 90
+                    c.save()
+                    c.translate(xs[i], ys[i])
+                    c.rotate(rot[i])
+                    if (kind == 0 || kind == 2) c.drawCircle(0f, 0f, sz[i], p)
+                    else c.drawOval(-sz[i], -sz[i] * 0.55f, sz[i], sz[i] * 0.55f, p)
+                    c.restore()
+                }
+            }
         }
         postInvalidateOnAnimation()
     }
@@ -428,5 +596,33 @@ class SwipeFrame(ctx: Context) : FrameLayout(ctx) {
     override fun onTouchEvent(ev: MotionEvent): Boolean {
         track(ev)
         return true
+    }
+}
+
+/** Az idő magyarul, ahogy mondjuk: „negyed tíz”, „öt perc múlva fél kettő”. */
+object HungarianTime {
+    private val NAMES = arrayOf("tizenkettő", "egy", "kettő", "három", "négy", "öt", "hat",
+        "hét", "nyolc", "kilenc", "tíz", "tizenegy", "tizenkettő")
+
+    fun words(hour24: Int, minute: Int): String {
+        var m5 = ((minute + 2) / 5) * 5
+        var h = hour24 % 12
+        if (m5 == 60) { m5 = 0; h = (h + 1) % 12 }
+        val cur = NAMES[if (h == 0) 12 else h]
+        val next = NAMES[((h + 1) % 12).let { if (it == 0) 12 else it }]
+        return when (m5) {
+            0 -> "$cur óra"
+            5 -> "öt perccel múlt $cur"
+            10 -> "tíz perccel múlt $cur"
+            15 -> "negyed $next"
+            20 -> "öt perccel múlt negyed $next"
+            25 -> "öt perc múlva fél $next"
+            30 -> "fél $next"
+            35 -> "öt perccel múlt fél $next"
+            40 -> "öt perc múlva háromnegyed $next"
+            45 -> "háromnegyed $next"
+            50 -> "tíz perc múlva $next"
+            else -> "öt perc múlva $next"
+        }
     }
 }

@@ -152,13 +152,47 @@ object Weather {
     private const val URL_STR =
         "https://api.open-meteo.com/v1/forecast?latitude=46.68&longitude=21.09" +
             "&current=temperature_2m,weather_code" +
-            "&daily=temperature_2m_max,temperature_2m_min,weather_code&forecast_days=2" +
+            "&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset&forecast_days=2" +
             "&timezone=Europe%2FBudapest"
 
     fun cached(ctx: Context): String? {
         val p = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
         val age = System.currentTimeMillis() - p.getLong("wx_time", 0)
         return if (age < 3 * 60 * 60_000L) p.getString("wx_text", null) else null
+    }
+
+    /** Az aktuális időjárás WMO-kódja, ha friss (különben -1). */
+    fun code(ctx: Context): Int {
+        val p = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
+        val age = System.currentTimeMillis() - p.getLong("wx_time", 0)
+        return if (age < 3 * 60 * 60_000L) p.getInt("wx_code", -1) else -1
+    }
+
+    /** A mai napkelte és napnyugta (ms). Ha nincs adat, téli/nyári közelítés. */
+    fun sun(ctx: Context): Pair<Long, Long> {
+        val p = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
+        val rise = p.getLong("sun_rise", 0)
+        val set = p.getLong("sun_set", 0)
+        val c = Calendar.getInstance()
+        fun today(ms: Long): Long {
+            val k = Calendar.getInstance().apply { timeInMillis = ms }
+            val t = c.clone() as Calendar
+            t.set(Calendar.HOUR_OF_DAY, k.get(Calendar.HOUR_OF_DAY)); t.set(Calendar.MINUTE, k.get(Calendar.MINUTE))
+            t.set(Calendar.SECOND, 0); t.set(Calendar.MILLISECOND, 0)
+            return t.timeInMillis
+        }
+        if (rise > 0 && set > 0) return today(rise) to today(set)
+        // nincs adat: közelítés a hónap alapján (Békéscsaba)
+        val m = c.get(Calendar.MONTH) // 0..11
+        val riseH = floatArrayOf(7.4f, 6.9f, 6.0f, 6.0f, 5.2f, 4.8f, 5.0f, 5.6f, 6.3f, 7.0f, 6.7f, 7.3f)[m]
+        val setH = floatArrayOf(16.3f, 17.0f, 17.7f, 19.4f, 20.1f, 20.6f, 20.5f, 19.8f, 18.8f, 17.8f, 16.2f, 15.9f)[m]
+        fun at(h: Float): Long {
+            val t = c.clone() as Calendar
+            t.set(Calendar.HOUR_OF_DAY, h.toInt()); t.set(Calendar.MINUTE, ((h % 1) * 60).toInt())
+            t.set(Calendar.SECOND, 0); t.set(Calendar.MILLISECOND, 0)
+            return t.timeInMillis
+        }
+        return at(riseH) to at(setH)
     }
 
     fun tomorrow(ctx: Context): String? {
@@ -182,7 +216,15 @@ object Weather {
                 val t = cur.getDouble("temperature_2m").roundToInt()
                 val text = "$t° ${describe(cur.getInt("weather_code"))}"
                 var tomorrow: String? = null
+                var rise = 0L
+                var set = 0L
                 json.optJSONObject("daily")?.let { d ->
+                    try {
+                        val f = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US)
+                        f.timeZone = java.util.TimeZone.getTimeZone("Europe/Budapest")
+                        rise = f.parse(d.getJSONArray("sunrise").getString(0))?.time ?: 0L
+                        set = f.parse(d.getJSONArray("sunset").getString(0))?.time ?: 0L
+                    } catch (_: Exception) {}
                     val mx = d.getJSONArray("temperature_2m_max")
                     val mn = d.getJSONArray("temperature_2m_min")
                     val wc = d.getJSONArray("weather_code")
@@ -191,6 +233,8 @@ object Weather {
                     }
                 }
                 p.edit().putString("wx_text", text).putString("wx_tomorrow", tomorrow)
+                    .putInt("wx_code", cur.getInt("weather_code"))
+                    .also { e -> if (rise > 0 && set > 0) e.putLong("sun_rise", rise).putLong("sun_set", set) }
                     .putLong("wx_time", System.currentTimeMillis()).apply()
                 done(text)
             } catch (_: Exception) {
@@ -223,6 +267,35 @@ object Weather {
 data class NextEvent(val id: Long, val begin: Long, val end: Long, val title: String, val location: String?)
 
 object Agenda {
+    /** Az utoljára véget ért (nem egész napos) esemény az elmúlt [window] ms-ban. */
+    fun recentlyEnded(ctx: Context, window: Long): NextEvent? {
+        val now = System.currentTimeMillis()
+        val b = CalendarContract.Instances.CONTENT_URI.buildUpon()
+        ContentUris.appendId(b, now - window - 12 * 60 * 60_000L)
+        ContentUris.appendId(b, now)
+        val proj = arrayOf(
+            CalendarContract.Instances.EVENT_ID, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END,
+            CalendarContract.Instances.TITLE, CalendarContract.Instances.EVENT_LOCATION,
+        )
+        val sel = "${CalendarContract.Instances.ALL_DAY} = 0 AND " +
+            "${CalendarContract.Instances.VISIBLE} = 1 AND " +
+            "${CalendarContract.Instances.END} > ? AND ${CalendarContract.Instances.END} <= ? AND " +
+            "${CalendarContract.Instances.SELF_ATTENDEE_STATUS} != ${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}"
+        return try {
+            ctx.contentResolver.query(
+                b.build(), proj, sel, arrayOf((now - window).toString(), now.toString()),
+                "${CalendarContract.Instances.END} DESC",
+            )?.use { c ->
+                if (!c.moveToFirst()) null
+                else NextEvent(
+                    c.getLong(0), c.getLong(1), c.getLong(2),
+                    c.getString(3)?.trim().orEmpty().ifEmpty { "Találkozó" },
+                    c.getString(4)?.trim()?.takeIf { it.isNotEmpty() },
+                )
+            }
+        } catch (_: Exception) { null }
+    }
+
     /** A [from]–[to] között kezdődő (nem egész napos) események kezdőidőpontjai. */
     fun begins(ctx: Context, from: Long, to: Long): List<Long> {
         val b = CalendarContract.Instances.CONTENT_URI.buildUpon()
