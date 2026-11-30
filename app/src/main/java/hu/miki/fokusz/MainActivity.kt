@@ -583,7 +583,7 @@ class MainActivity : Activity() {
             setOnClickListener { openClockApp() }
             setOnLongClickListener { showSettings(); true }
         }
-        home.addView(clock, LinearLayout.LayoutParams(dp(168), dp(168)).apply { leftMargin = -dp(4) })
+        home.addView(clock, LinearLayout.LayoutParams(dp(148), dp(148)).apply { leftMargin = -dp(4) })
 
         dots = DotsView(this, GOLD).apply {
             contentDescription = "Fókusz-lánc a héten"
@@ -593,15 +593,15 @@ class MainActivity : Activity() {
         dotsRow.addView(dots, LinearLayout.LayoutParams(dp(104), dp(20)))
         sunArc = SunArcView(this).apply { contentDescription = "A nap útja ma" }
         dotsRow.addView(sunArc, LinearLayout.LayoutParams(dp(64), dp(22)).apply { leftMargin = dp(18) })
-        home.addView(dotsRow, lp().apply { topMargin = dp(14) })
+        home.addView(dotsRow, lp().apply { topMargin = dp(8) })
 
         dateText = label("", 19f, fItal, MUTED).apply { letterSpacing = 0.02f }
-        home.addView(dateText, lp().apply { topMargin = dp(10) })
+        home.addView(dateText, lp().apply { topMargin = dp(6) })
 
         eventText = label("", 17f, fItal, MUTED2).apply {
             isSingleLine = true
             ellipsize = TextUtils.TruncateAt.END
-            minHeight = dp(32)
+            minHeight = dp(28)
             gravity = Gravity.CENTER_VERTICAL
             visibility = View.GONE
             setOnClickListener { openEvent() }
@@ -612,7 +612,7 @@ class MainActivity : Activity() {
         afterText = label("", 17f, fItal, GOLD).apply {
             isSingleLine = true
             ellipsize = TextUtils.TruncateAt.END
-            minHeight = dp(32)
+            minHeight = dp(28)
             gravity = Gravity.CENTER_VERTICAL
             visibility = View.GONE
             setOnClickListener { afterEvent?.let { e -> openNote("${e.title}: "); markAfterDone(e) } }
@@ -624,11 +624,11 @@ class MainActivity : Activity() {
         home.addView(batteryText, lp().apply { topMargin = dp(2) })
 
         home.addView(View(this).apply { setBackgroundColor(GOLD) },
-            LinearLayout.LayoutParams(dp(40), dp(1)).apply { topMargin = dp(24); bottomMargin = dp(18) })
+            LinearLayout.LayoutParams(dp(40), dp(1)).apply { topMargin = dp(16); bottomMargin = dp(10) })
 
         slotViews = SLOTS.indices.map { i ->
-            label("", 31f, fMed, INK).apply {
-                minHeight = dp(48)
+            label("", 29f, fMed, INK).apply {
+                minHeight = dp(44)
                 gravity = Gravity.CENTER_VERTICAL
                 setOnClickListener { launchSlot(i) }
                 setOnLongClickListener { if (i == 0) showFavorites() else pickForSlot(i); true }
@@ -640,7 +640,7 @@ class MainActivity : Activity() {
 
         focusLabel = label("FÓKUSZ · BE", 13f, fSemi, GOLD).apply {
             letterSpacing = 0.23f
-            minHeight = dp(40)
+            minHeight = dp(34)
             gravity = Gravity.CENTER_VERTICAL
             setOnClickListener { focusMenu() }
         }
@@ -657,6 +657,18 @@ class MainActivity : Activity() {
         saying.addView(sayingJp, lp())
         saying.addView(sayingHu, lp().apply { topMargin = dp(4) })
         home.addView(saying, lp(MATCH_PARENT).apply { topMargin = dp(2) })
+
+        // ha kis képernyőn így sem fér ki, a kevésbé fontos sorok kimaradnak
+        home.viewTreeObserver.addOnGlobalLayoutListener {
+            val limit = home.height - home.paddingBottom
+            val last = (home.childCount - 1 downTo 0).map { home.getChildAt(it) }.firstOrNull { it.visibility == View.VISIBLE }
+            if (last != null && last.bottom > limit) {
+                when {
+                    sayingBox.visibility == View.VISIBLE -> sayingBox.visibility = View.GONE
+                    seasonText.visibility == View.VISIBLE -> seasonText.visibility = View.INVISIBLE
+                }
+            }
+        }
 
     }
 
