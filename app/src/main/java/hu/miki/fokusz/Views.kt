@@ -273,6 +273,40 @@ class MediaButton(ctx: Context, var kind: Int, private val tint: Int) : View(ctx
     }
 }
 
+/** A launcher saját kintsugi háttere: ugyanazzal a kivágással, mint a varrat-effektek. */
+object Backdrop {
+    const val W = 1080f
+    const val H = 2400f
+
+    fun centerCrop(w: Int, h: Int, out: RectF) {
+        if (w == 0 || h == 0) { out.set(0f, 0f, 0f, 0f); return }
+        val sc = maxOf(w / W, h / H)
+        val dw = W * sc
+        val dh = H * sc
+        out.set((w - dw) / 2f, (h - dh) / 2f, (w + dw) / 2f, (h + dh) / 2f)
+    }
+}
+
+class BackdropView(ctx: Context, light: Boolean) : View(ctx) {
+    private val bmp: android.graphics.Bitmap? = try {
+        android.graphics.BitmapFactory.decodeResource(resources,
+            if (light) R.drawable.wall_light else R.drawable.wall_dark,
+            android.graphics.BitmapFactory.Options().apply {
+                inScaled = false
+                inPreferredConfig = android.graphics.Bitmap.Config.RGB_565
+            })
+    } catch (_: Throwable) { null }
+    private val p = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val dst = RectF()
+
+    override fun onDraw(c: Canvas) {
+        super.onDraw(c)
+        val b = bmp ?: return
+        Backdrop.centerCrop(width, height, dst)
+        c.drawBitmap(b, null, dst, p)
+    }
+}
+
 /**
  * A kintsugi varrat a háttérképből kivágott pontos formájával:
  * feloldáskor felizzik, töltés közben alulról megtelik, és időnként finom csillogás fut végig rajta.
@@ -355,12 +389,12 @@ class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
 
     override fun onDraw(c: Canvas) {
         super.onDraw(c)
-        dst.set(0f, 0f, width.toFloat(), height.toFloat())
+        Backdrop.centerCrop(width, height, dst)
         val bright = Color.parseColor("#FFE3A0")
 
         // töltés: alulról fölfelé telik meg a varrat
         if (charge >= 0f && shownCharge > 0f) {
-            val top = height * 0.817f * (1f - shownCharge)
+            val top = dst.top + dst.height() * 0.817f * (1f - shownCharge)
             c.save()
             c.clipRect(0f, top, width.toFloat(), height.toFloat())
             drawMask(c, accent, 0.55f)

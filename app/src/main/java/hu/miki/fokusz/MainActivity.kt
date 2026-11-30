@@ -243,8 +243,9 @@ class MainActivity : Activity() {
         tintLayer = View(this)
         dimLayer = View(this).apply { setBackgroundColor(Color.BLACK); alpha = 0f }
         // a fény és a részecskék a kezdőképernyő mögé, a tónus és a halványítás elé kerül
-        root.addView(glow, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        root.addView(particles, 1, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        root.addView(BackdropView(this, LIGHT), 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        root.addView(glow, 1, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        root.addView(particles, 2, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         ripple = InkRipple(this, Color.parseColor("#D6AA50"))
         root.addView(ripple, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(tintLayer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
