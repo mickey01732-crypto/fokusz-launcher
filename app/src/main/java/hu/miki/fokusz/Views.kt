@@ -42,6 +42,29 @@ class ClockView(ctx: Context, private val accent: Int) : View(ctx) {
     private val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL; color = accent }
     private val arcBox = RectF(8f, 8f, 192f, 192f)
 
+    // ensō: egyetlen ecsetvonásnyi kör a fókuszblokk végén
+    private var ensoP = 0f
+    private var ensoA = 0f
+    private val ensoBox = RectF(30f, 30f, 170f, 170f)
+    private val ensoBox2 = RectF(33f, 31f, 168f, 171f)
+    private val brush = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; color = accent; strokeCap = Paint.Cap.ROUND
+    }
+
+    fun playEnso() {
+        val a = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 1600
+            interpolator = android.view.animation.DecelerateInterpolator(1.4f)
+            addUpdateListener { ensoP = it.animatedValue as Float; ensoA = 1f; invalidate() }
+        }
+        val fade = android.animation.ValueAnimator.ofFloat(1f, 0f).apply {
+            startDelay = 2800
+            duration = 1400
+            addUpdateListener { ensoA = it.animatedValue as Float; invalidate() }
+        }
+        android.animation.AnimatorSet().apply { playSequentially(a, fade); start() }
+    }
+
     override fun onDraw(c: Canvas) {
         super.onDraw(c)
         val s = min(width, height) / 200f
@@ -68,6 +91,15 @@ class ClockView(ctx: Context, private val accent: Int) : View(ctx) {
         hand(c, h * 30f, 50f, hourHand)
         hand(c, m * 6f, 78f, minuteHand)
         c.drawCircle(100f, 100f, 4f, dot)
+        if (ensoA > 0f && ensoP > 0f) {
+            val sweep = 335f * ensoP
+            brush.alpha = (ensoA * 230).toInt()
+            brush.strokeWidth = 7f
+            c.drawArc(ensoBox, -115f, sweep, false, brush)
+            brush.alpha = (ensoA * 110).toInt()
+            brush.strokeWidth = 3f
+            c.drawArc(ensoBox2, -112f, sweep * 0.97f, false, brush)
+        }
         c.restore()
 
         contentDescription = String.format(
@@ -177,6 +209,110 @@ class MediaButton(ctx: Context, var kind: Int, private val tint: Int) : View(ctx
             }
         }
         c.drawPath(path, p)
+    }
+}
+
+/** Finom arany fény a kintsugi varrat irányában (jobb fentről bal lefelé). */
+class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
+    private var a = 0f
+    private val d = resources.displayMetrics.density
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; color = accent
+    }
+
+    fun pulse() {
+        android.animation.ValueAnimator.ofFloat(0f, 1f, 0f).apply {
+            duration = 2600
+            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+            addUpdateListener { a = it.animatedValue as Float; invalidate() }
+            start()
+        }
+    }
+
+    override fun onDraw(c: Canvas) {
+        super.onDraw(c)
+        if (a <= 0f) return
+        // a háttérkép varratának hozzávetőleges vonala (1080×2400-as képen: 870,0 → 0,1960)
+        val x0 = width * 0.805f
+        val y0 = 0f
+        val x1 = 0f
+        val y1 = height * 0.817f
+        for ((w, alpha) in listOf(46f to 18, 22f to 30, 8f to 55)) {
+            p.strokeWidth = w * d
+            p.alpha = (alpha * a).toInt()
+            c.drawLine(x0, y0, x1, y1, p)
+        }
+    }
+}
+
+/** Néhány nagyon lassan hulló/szálló elem a mikroévszakhoz igazítva. */
+class SeasonParticles(ctx: Context) : View(ctx) {
+    private val d = resources.displayMetrics.density
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+    private val rnd = java.util.Random()
+    private var kind = 0 // 0 hó, 1 szirom, 2 szentjánosbogár, 3 levél
+    private val xs = FloatArray(4); private val ys = FloatArray(4)
+    private val vx = FloatArray(4); private val vy = FloatArray(4)
+    private val rot = FloatArray(4); private val sz = FloatArray(4)
+    private var running = false
+    private var last = 0L
+
+    fun setSeasonByMonth(month: Int) {
+        kind = when (month) { 12, 1, 2 -> 0; 3, 4, 5 -> 1; 6, 7, 8 -> 2; else -> 3 }
+        p.color = when (kind) {
+            0 -> Color.parseColor("#E8E4DC")
+            1 -> Color.parseColor("#E3B5BE")
+            2 -> Color.parseColor("#D9C27A")
+            else -> Color.parseColor("#B5793E")
+        }
+    }
+
+    private fun spawn(i: Int, anywhere: Boolean) {
+        xs[i] = rnd.nextFloat() * width
+        ys[i] = if (anywhere) rnd.nextFloat() * height else if (kind == 2) height + 10 * d else -10 * d
+        sz[i] = (if (kind == 0) 2.2f else if (kind == 2) 1.8f else 4.5f) * d * (0.8f + rnd.nextFloat() * 0.5f)
+        vx[i] = (rnd.nextFloat() - 0.5f) * 6 * d
+        vy[i] = (if (kind == 2) -1 else 1) * (10 + rnd.nextFloat() * 10) * d // képpont / mp
+        rot[i] = rnd.nextFloat() * 360
+    }
+
+    fun start() {
+        if (running || width == 0) { running = true; return }
+        running = true
+        for (i in 0 until 4) spawn(i, true)
+        last = System.nanoTime()
+        postInvalidateOnAnimation()
+    }
+
+    fun stop() { running = false }
+
+    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
+        super.onSizeChanged(w, h, ow, oh)
+        for (i in 0 until 4) spawn(i, true)
+        if (running) { last = System.nanoTime(); postInvalidateOnAnimation() }
+    }
+
+    override fun onDraw(c: Canvas) {
+        super.onDraw(c)
+        if (!running || width == 0) return
+        val now = System.nanoTime()
+        val dt = ((now - last) / 1e9f).coerceAtMost(0.1f)
+        last = now
+        val t = now / 1e9f
+        for (i in 0 until 4) {
+            xs[i] += (vx[i] + kotlin.math.sin(t * 0.7f + i) * 5 * d) * dt
+            ys[i] += vy[i] * dt
+            rot[i] += 20 * dt
+            if (ys[i] > height + 20 * d || ys[i] < -20 * d) spawn(i, false)
+            p.alpha = if (kind == 2) (60 + 50 * kotlin.math.sin(t * 2 + i)).toInt() else 90
+            c.save()
+            c.translate(xs[i], ys[i])
+            c.rotate(rot[i])
+            if (kind == 0 || kind == 2) c.drawCircle(0f, 0f, sz[i], p)
+            else c.drawOval(-sz[i], -sz[i] * 0.55f, sz[i], sz[i] * 0.55f, p)
+            c.restore()
+        }
+        postInvalidateOnAnimation()
     }
 }
 

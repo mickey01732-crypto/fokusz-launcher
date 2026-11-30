@@ -144,6 +144,9 @@ class MainActivity : Activity() {
     private lateinit var mediaRow: LinearLayout
     private lateinit var sayingBox: LinearLayout
     private lateinit var dimLayer: View
+    private lateinit var tintLayer: View
+    private lateinit var glow: SeamGlow
+    private lateinit var particles: SeasonParticles
     private var departure = false
     private var bookShown: BookNote? = null
 
@@ -192,7 +195,14 @@ class MainActivity : Activity() {
         buildPanel()
         val full = FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
         root.addView(home, full)
+        glow = SeamGlow(this, Color.parseColor("#D6AA50"))
+        particles = SeasonParticles(this)
+        tintLayer = View(this)
         dimLayer = View(this).apply { setBackgroundColor(Color.BLACK); alpha = 0f }
+        // a fény és a részecskék a kezdőképernyő mögé, a tónus és a halványítás elé kerül
+        root.addView(glow, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        root.addView(particles, 1, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        root.addView(tintLayer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(dimLayer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(drawer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(csend, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
@@ -251,9 +261,50 @@ class MainActivity : Activity() {
         handler.removeCallbacks(focusTick)
         handler.post(focusTick)
         maybeGreet()
+        playEntrance()
+    }
+
+    // ---------- vizuális effektek ----------
+
+    private fun playEntrance() {
+        if (shown("glow")) glow.pulse()
+        particles.setSeasonByMonth(Calendar.getInstance().get(Calendar.MONTH) + 1)
+        if (shown("particles")) particles.start() else particles.stop()
+        particles.visibility = if (shown("particles")) View.VISIBLE else View.GONE
+        if (shown("ink") && homeIdle()) {
+            for (i in 0 until home.childCount) {
+                val v = home.getChildAt(i)
+                v.animate().cancel()
+                v.alpha = 0f
+                v.translationY = dp(6).toFloat()
+                v.animate().alpha(1f).translationY(0f).setStartDelay(i * 35L).setDuration(380)
+                    .setInterpolator(android.view.animation.DecelerateInterpolator()).start()
+            }
+        }
+        if (prefs.getBoolean("enso_pending", false)) {
+            prefs.edit().putBoolean("enso_pending", false).apply()
+            if (shown("enso")) handler.postDelayed({ clock.playEnso() }, 500)
+        }
+    }
+
+    /** Napszak-fény: reggel hűvösebb, délután meleg arany tónus a kezdőképernyőn. */
+    private fun refreshTint() {
+        if (!shown("tint")) { tintLayer.setBackgroundColor(Color.TRANSPARENT); return }
+        val c = Calendar.getInstance()
+        val h = c.get(Calendar.HOUR_OF_DAY) + c.get(Calendar.MINUTE) / 60f
+        fun bell(center: Float, width: Float) = (1f - kotlin.math.abs(h - center) / width).coerceIn(0f, 1f)
+        val cool = bell(7.5f, 3f)   // 4:30–10:30
+        val warm = bell(17f, 3f)    // 14:00–20:00
+        val color = when {
+            cool > 0f -> Color.argb((cool * 26).toInt(), 70, 95, 140)
+            warm > 0f -> Color.argb((warm * 30).toInt(), 200, 150, 70)
+            else -> Color.TRANSPARENT
+        }
+        tintLayer.setBackgroundColor(color)
     }
 
     override fun onPause() {
+        particles.stop()
         super.onPause()
         try { unregisterReceiver(tick) } catch (_: Exception) {}
         try { unregisterReceiver(carChanged) } catch (_: Exception) {}
@@ -479,6 +530,10 @@ class MainActivity : Activity() {
     private fun refreshFocus() {
         val end = Focus.end(this)
         clock.focusEnd = end
+        if (end == 0L && prefs.getBoolean("enso_pending", false) && homeIdle()) {
+            prefs.edit().putBoolean("enso_pending", false).apply()
+            if (shown("enso")) clock.playEnso()
+        }
         focusLabel.text = if (end > 0) {
             val left = ((end - System.currentTimeMillis() + 59_999) / 60_000).toInt()
             "FÓKUSZ · $left PERC"
@@ -1164,6 +1219,7 @@ class MainActivity : Activity() {
         refreshMedia()
         applyVisibility()
         refreshDim()
+        refreshTint()
         updateCsend()
         updateCar()
     }
@@ -1178,6 +1234,11 @@ class MainActivity : Activity() {
         "event" to "Következő esemény",
         "saying" to "Japán gondolat",
         "dim" to "Esti halványítás",
+        "glow" to "Arany varrat felizzása",
+        "particles" to "Évszakos részecskék",
+        "ink" to "Tus-megjelenés",
+        "tint" to "Napszak-fény",
+        "enso" to "Ensō a fókuszblokk végén",
     )
 
     private fun shown(key: String) = prefs.getBoolean("show_$key", true)

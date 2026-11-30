@@ -91,7 +91,7 @@ class FocusReceiver : BroadcastReceiver() {
         days.add(today)
         // csak az utolsó ~40 napot őrizzük
         val keep = days.sorted().takeLast(40).toSet()
-        p.edit().remove("focus_start").remove("focus_end").putStringSet("focus_days", keep).apply()
+        p.edit().remove("focus_start").remove("focus_end").putStringSet("focus_days", keep).putBoolean("enso_pending", true).apply()
         Focus.notifyDone(ctx)
     }
 }
