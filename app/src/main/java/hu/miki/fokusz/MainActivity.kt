@@ -207,6 +207,14 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         prefs = getSharedPreferences("fokusz", MODE_PRIVATE)
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { th, ex ->
+            try {
+                prefs.edit().putString("crash_trace", android.util.Log.getStackTraceString(ex)).commit()
+            } catch (_: Throwable) {}
+            previous?.uncaughtException(th, ex)
+        }
+        prefs.getString("crash_trace", null)?.let { if (showCrashScreen(it)) return }
         applyTheme(wantLight())
         fMed = resources.getFont(R.font.cormorant_medium)
         fSemi = resources.getFont(R.font.cormorant_semibold)
@@ -277,8 +285,11 @@ class MainActivity : Activity() {
         setContentView(root)
     }
 
+    private var crashMode = false
+
     override fun onResume() {
         super.onResume()
+        if (crashMode) return
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_TIME_TICK)
             addAction(Intent.ACTION_TIME_CHANGED)
@@ -300,8 +311,45 @@ class MainActivity : Activity() {
         askCalendarOnce()
         handler.removeCallbacks(focusTick)
         handler.post(focusTick)
-        maybeGreet()
-        playEntrance()
+        safe("greet") { maybeGreet() }
+        safe("entrance") { playEntrance() }
+    }
+
+    /** Egy funkció hibája ne állítsa le a launchert: elkapjuk és megjegyezzük. */
+    private inline fun safe(where: String, block: () -> Unit) {
+        try { block() } catch (t: Throwable) {
+            prefs.edit().putString("last_error", "$where: ${android.util.Log.getStackTraceString(t)}").apply()
+        }
+    }
+
+    /** Ha az előző futás összeomlott, a hiba szövegét mutatjuk a felület helyett. */
+    private fun showCrashScreen(trace: String): Boolean {
+        val tv = TextView(this).apply {
+            text = "A Fókusz legutóbb leállt.\nKüldj erről képernyőképet, és javítom.\n\n" + trace.take(3500)
+            textSize = 12f
+            setTextColor(Color.parseColor("#EDE6D8"))
+            setPadding(dp(20), dp(8), dp(20), dp(20))
+            setTextIsSelectable(true)
+        }
+        val retry = TextView(this).apply {
+            text = "Újraindítás"
+            textSize = 18f
+            setTextColor(Color.parseColor("#B89A5E"))
+            setPadding(dp(20), dp(60), dp(20), dp(16))
+            setOnClickListener {
+                prefs.edit().remove("crash_trace").commit()
+                recreate()
+            }
+        }
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.parseColor("#121214"))
+            addView(retry)
+            addView(ScrollView(this@MainActivity).apply { addView(tv) })
+        }
+        setContentView(box)
+        crashMode = true
+        return true
     }
 
     // ---------- vizuális effektek ----------
@@ -431,6 +479,7 @@ class MainActivity : Activity() {
     }
 
     override fun onPause() {
+        if (crashMode) { super.onPause(); return }
         particles.stop()
         super.onPause()
         try { unregisterReceiver(tick) } catch (_: Exception) {}
@@ -440,6 +489,7 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (crashMode) return
         refreshEvent()
         if (requestCode == 3 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) pickCar()
         if (requestCode == 4 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) showFavorites()
@@ -448,6 +498,7 @@ class MainActivity : Activity() {
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
         // Home gomb: vissza a tiszta kezdőképernyőre
+        if (crashMode) return
         hidePause()
         hideNote()
         hidePanel()
@@ -457,6 +508,7 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
+        if (crashMode) return
         when {
             greet.visibility == View.VISIBLE -> hideGreet()
             breath.visibility == View.VISIBLE -> stopBreath(startFocus = false)
@@ -1385,21 +1437,21 @@ class MainActivity : Activity() {
         clock.invalidate()
         val date = SimpleDateFormat("EEEE · MMMM d.", Locale("hu")).format(Date())
         dateText.text = (if (shown("weather")) Weather.cached(this) else null)?.let { "$date · $it" } ?: date
-        refreshEvent()
-        refreshFocus()
-        refreshSaying()
-        refreshSeason()
-        refreshChain()
-        refreshBattery()
-        refreshMedia()
-        applyVisibility()
-        refreshDim()
-        refreshTint()
-        refreshSun()
-        refreshAfter()
-        if (prefs.getString("theme", "dark") == "auto" && homeIdle()) switchThemeIfNeeded()
-        updateCsend()
-        updateCar()
+        safe("refreshEvent") { refreshEvent() }
+        safe("refreshFocus") { refreshFocus() }
+        safe("refreshSaying") { refreshSaying() }
+        safe("refreshSeason") { refreshSeason() }
+        safe("refreshChain") { refreshChain() }
+        safe("refreshBattery") { refreshBattery() }
+        safe("refreshMedia") { refreshMedia() }
+        safe("applyVisibility") { applyVisibility() }
+        safe("refreshDim") { refreshDim() }
+        safe("refreshTint") { refreshTint() }
+        safe("refreshSun") { refreshSun() }
+        safe("refreshAfter") { refreshAfter() }
+        safe("theme") { if (prefs.getString("theme", "dark") == "auto" && homeIdle()) switchThemeIfNeeded() }
+        safe("updateCsend") { updateCsend() }
+        safe("updateCar") { updateCar() }
     }
 
     // ---------- mi látszódjon ----------
