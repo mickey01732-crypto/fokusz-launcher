@@ -210,10 +210,12 @@ class MainActivity : Activity() {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { th, ex ->
             try {
-                prefs.edit().putString("crash_trace", android.util.Log.getStackTraceString(ex)).commit()
+                prefs.edit().putString("crash_trace", android.util.Log.getStackTraceString(ex))
+                    .putLong("crash_ver", appVersion()).commit()
             } catch (_: Throwable) {}
             previous?.uncaughtException(th, ex)
         }
+        if (prefs.getLong("crash_ver", -1) != appVersion()) prefs.edit().remove("crash_trace").apply()
         prefs.getString("crash_trace", null)?.let { if (showCrashScreen(it)) return }
         applyTheme(wantLight())
         fMed = resources.getFont(R.font.cormorant_medium)
@@ -223,9 +225,6 @@ class MainActivity : Activity() {
         window.setDecorFitsSystemWindows(false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
-        val bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
-            android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(if (LIGHT) bars else 0, bars)
 
         root = SwipeFrame(this)
         buildHome()
@@ -283,9 +282,19 @@ class MainActivity : Activity() {
             insets
         }
         setContentView(root)
+        // a rendszersáv ikonjainak színe csak a felület elkészülte után állítható
+        try {
+            val bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            window.insetsController?.setSystemBarsAppearance(if (LIGHT) bars else 0, bars)
+        } catch (_: Throwable) {}
     }
 
     private var crashMode = false
+
+    private fun appVersion(): Long = try {
+        packageManager.getPackageInfo(packageName, 0).longVersionCode
+    } catch (_: Throwable) { 0L }
 
     override fun onResume() {
         super.onResume()
