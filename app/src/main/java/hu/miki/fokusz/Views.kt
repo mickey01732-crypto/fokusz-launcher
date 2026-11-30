@@ -273,14 +273,33 @@ class MediaButton(ctx: Context, var kind: Int, private val tint: Int) : View(ctx
     }
 }
 
-/** Arany fény a kintsugi varrat irányában; töltés közben alulról „megtelik” az akku szerint. */
+/**
+ * A kintsugi varrat a háttérképből kivágott pontos formájával:
+ * feloldáskor felizzik, töltés közben alulról megtelik, és időnként finom csillogás fut végig rajta.
+ */
 class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
     private var a = 0f
     private var charge = -1f      // 0..1 töltés közben, -1 ha nem tölt
     private var shownCharge = 0f
-    private val d = resources.displayMetrics.density
-    private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; color = accent
+    private var shine = -1f       // a csillogó sáv helye 0..1, -1 ha épp nincs
+    private val mask: android.graphics.Bitmap? = try {
+        android.graphics.BitmapFactory.decodeResource(resources, R.drawable.seam_mask,
+            android.graphics.BitmapFactory.Options().apply { inScaled = false })
+    } catch (_: Throwable) { null }
+    private val dst = RectF()
+    private val tint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val band = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.DST_IN)
+    }
+    private var shimmerOn = false
+    private var shimmerAnim: android.animation.ValueAnimator? = null
+    private val loop = Runnable { sweep() }
+
+    private fun drawMask(c: Canvas, color: Int, alpha: Float) {
+        val m = mask ?: return
+        tint.colorFilter = android.graphics.PorterDuffColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN)
+        tint.alpha = (alpha * 255).toInt().coerceIn(0, 255)
+        c.drawBitmap(m, null, dst, tint)
     }
 
     fun pulse() {
@@ -288,6 +307,33 @@ class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
             duration = 2600
             interpolator = android.view.animation.AccelerateDecelerateInterpolator()
             addUpdateListener { a = it.animatedValue as Float; invalidate() }
+            start()
+        }
+    }
+
+    /** Lassú, ismétlődő csillogás a varraton (kb. 10 mp-enként egy végigfutás). */
+    fun setShimmer(on: Boolean) {
+        if (on == shimmerOn) return
+        shimmerOn = on
+        removeCallbacks(loop)
+        shimmerAnim?.cancel()
+        shine = -1f
+        if (on) postDelayed(loop, 1800) else invalidate()
+    }
+
+    private fun sweep() {
+        if (!shimmerOn) return
+        shimmerAnim = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 3400
+            interpolator = android.view.animation.AccelerateDecelerateInterpolator()
+            addUpdateListener { shine = it.animatedValue as Float; invalidate() }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) {
+                    shine = -1f
+                    invalidate()
+                    if (shimmerOn) postDelayed(loop, 6500L + (Math.random() * 4000).toLong())
+                }
+            })
             start()
         }
     }
@@ -309,27 +355,44 @@ class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
 
     override fun onDraw(c: Canvas) {
         super.onDraw(c)
-        // a háttérkép varratának hozzávetőleges vonala (1080×2400-as képen: 870,0 → 0,1960)
-        val x0 = width * 0.805f
-        val y0 = 0f
-        val x1 = 0f
-        val y1 = height * 0.817f
+        dst.set(0f, 0f, width.toFloat(), height.toFloat())
+        val bright = Color.parseColor("#FFE3A0")
+
+        // töltés: alulról fölfelé telik meg a varrat
         if (charge >= 0f && shownCharge > 0f) {
-            // alulról (bal lent) fölfelé telik
-            val ex = x1 + (x0 - x1) * shownCharge
-            val ey = y1 + (y0 - y1) * shownCharge
-            for ((w, alpha) in listOf(30f to 14, 12f to 26, 4f to 60)) {
-                p.strokeWidth = w * d
-                p.alpha = alpha
-                c.drawLine(x1, y1, ex, ey, p)
-            }
+            val top = height * 0.817f * (1f - shownCharge)
+            c.save()
+            c.clipRect(0f, top, width.toFloat(), height.toFloat())
+            drawMask(c, accent, 0.55f)
+            c.restore()
         }
-        if (a <= 0f) return
-        for ((w, alpha) in listOf(46f to 18, 22f to 30, 8f to 55)) {
-            p.strokeWidth = w * d
-            p.alpha = (alpha * a).toInt()
-            c.drawLine(x0, y0, x1, y1, p)
+
+        // csillogás: egy ferde fénysáv fut végig jobb fentről bal lefelé
+        if (shine >= 0f && mask != null) {
+            val cx = width * (0.95f - 1.1f * shine)
+            val cy = height * (-0.1f + 1.0f * shine)
+            val w = width * 0.22f
+            val layer = c.saveLayer(0f, 0f, width.toFloat(), height.toFloat(), null)
+            drawMask(c, bright, 0.75f)
+            band.shader = android.graphics.RadialGradient(
+                cx, cy, w * 2.2f,
+                intArrayOf(Color.WHITE, Color.argb(90, 255, 255, 255), Color.TRANSPARENT),
+                floatArrayOf(0f, 0.35f, 1f), android.graphics.Shader.TileMode.CLAMP,
+            )
+            c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), band)
+            c.restoreToCount(layer)
         }
+
+        // feloldáskori felizzás
+        if (a > 0f) {
+            drawMask(c, bright, 0.65f * a)
+            drawMask(c, accent, 0.35f * a)
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        setShimmer(false)
     }
 }
 

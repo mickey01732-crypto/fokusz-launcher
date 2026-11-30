@@ -367,6 +367,7 @@ class MainActivity : Activity() {
 
     private fun playEntrance() {
         if (shown("glow")) glow.pulse()
+        glow.setShimmer(shown("shimmer"))
         val (rise, set) = Weather.sun(this)
         val nowMs = System.currentTimeMillis()
         particles.configure(Calendar.getInstance().get(Calendar.MONTH) + 1, Weather.code(this), nowMs < rise || nowMs > set)
@@ -492,6 +493,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         if (crashMode) { super.onPause(); return }
         particles.stop()
+        glow.setShimmer(false)
         super.onPause()
         try { unregisterReceiver(tick) } catch (_: Exception) {}
         try { unregisterReceiver(carChanged) } catch (_: Exception) {}
@@ -1488,6 +1490,7 @@ class MainActivity : Activity() {
         "saying" to "Japán gondolat",
         "dim" to "Esti halványítás",
         "glow" to "Arany varrat felizzása",
+        "shimmer" to "Arany csillogás a varraton",
         "particles" to "Évszakos részecskék",
         "ink" to "Tus-megjelenés",
         "tint" to "Napszak-fény",
