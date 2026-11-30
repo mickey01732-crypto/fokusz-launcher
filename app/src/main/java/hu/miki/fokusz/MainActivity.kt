@@ -291,6 +291,8 @@ class MainActivity : Activity() {
     }
 
     private var crashMode = false
+    private var squeezeSaying = false
+    private var squeezeSeason = false
 
     private fun appVersion(): Long = try {
         packageManager.getPackageInfo(packageName, 0).longVersionCode
@@ -664,8 +666,8 @@ class MainActivity : Activity() {
             val last = (home.childCount - 1 downTo 0).map { home.getChildAt(it) }.firstOrNull { it.visibility == View.VISIBLE }
             if (last != null && last.bottom > limit) {
                 when {
-                    sayingBox.visibility == View.VISIBLE -> sayingBox.visibility = View.GONE
-                    seasonText.visibility == View.VISIBLE -> seasonText.visibility = View.INVISIBLE
+                    sayingBox.visibility == View.VISIBLE -> { squeezeSaying = true; sayingBox.visibility = View.GONE }
+                    seasonText.visibility == View.VISIBLE -> { squeezeSeason = true; seasonText.visibility = View.INVISIBLE }
                 }
             }
         }
@@ -1499,10 +1501,10 @@ class MainActivity : Activity() {
     private fun shown(key: String) = prefs.getBoolean("show_$key", true)
 
     private fun applyVisibility() {
-        seasonText.visibility = if (shown("season")) View.VISIBLE else View.INVISIBLE
+        seasonText.visibility = if (shown("season") && !squeezeSeason) View.VISIBLE else View.INVISIBLE
         mediaRow.visibility = if (shown("media")) View.VISIBLE else View.GONE
         dots.visibility = if (shown("chain")) View.VISIBLE else View.GONE
-        sayingBox.visibility = if (shown("saying")) View.VISIBLE else View.GONE
+        sayingBox.visibility = if (shown("saying") && !squeezeSaying) View.VISIBLE else View.GONE
     }
 
     private fun pickVisible() {
