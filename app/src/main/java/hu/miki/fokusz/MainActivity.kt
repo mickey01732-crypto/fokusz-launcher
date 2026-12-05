@@ -239,7 +239,7 @@ class MainActivity : Activity() {
         val full = FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
         root.addView(home, full)
         glow = SeamGlow(this, Color.parseColor("#D6AA50"))
-        particles = SeasonParticles(this)
+        particles = SeasonParticles(this).apply { active = { homeIdle() } }
         tintLayer = View(this)
         dimLayer = View(this).apply { setBackgroundColor(Color.BLACK); alpha = 0f }
         // a fény és a részecskék a kezdőképernyő mögé, a tónus és a halványítás elé kerül
@@ -292,6 +292,9 @@ class MainActivity : Activity() {
     }
 
     private var crashMode = false
+    private val bg = java.util.concurrent.Executors.newSingleThreadExecutor()
+    private var lastPauseAt = 0L
+    private var drawerKey = ""
     private var squeezeSaying = false
     private var squeezeSeason = false
 
@@ -314,7 +317,7 @@ class MainActivity : Activity() {
         val carFilter = IntentFilter("hu.miki.fokusz.CAR_CHANGED")
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(carChanged, carFilter, Context.RECEIVER_NOT_EXPORTED)
         else registerReceiver(carChanged, carFilter)
-        loadApps()
+        if (apps.isEmpty()) loadApps() else loadAppsAsync()
         refreshSlots()
         refreshTime()
         refreshSaying()
@@ -367,14 +370,15 @@ class MainActivity : Activity() {
     // ---------- vizuális effektek ----------
 
     private fun playEntrance() {
-        if (shown("glow")) glow.pulse()
+        val returning = lastPauseAt == 0L || System.currentTimeMillis() - lastPauseAt > 30_000L
+        if (returning && shown("glow")) glow.pulse()
         glow.setShimmer(shown("shimmer"))
         val (rise, set) = Weather.sun(this)
         val nowMs = System.currentTimeMillis()
         particles.configure(Calendar.getInstance().get(Calendar.MONTH) + 1, Weather.code(this), nowMs < rise || nowMs > set)
         if (shown("particles")) particles.start() else particles.stop()
         particles.visibility = if (shown("particles")) View.VISIBLE else View.GONE
-        if (shown("ink") && homeIdle()) {
+        if (returning && shown("ink") && homeIdle()) {
             for (i in 0 until home.childCount) {
                 val v = home.getChildAt(i)
                 v.animate().cancel()
@@ -403,7 +407,14 @@ class MainActivity : Activity() {
 
     private fun refreshAfter() {
         val ok = checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
-        val e = if (ok && shown("after")) Agenda.recentlyEnded(this, 90 * 60_000L) else null
+        if (!(ok && shown("after"))) { applyAfter(null); return }
+        bg.execute {
+            val e = try { Agenda.recentlyEnded(this, 90 * 60_000L) } catch (_: Throwable) { null }
+            runOnUiThread { safe("applyAfter") { applyAfter(e) } }
+        }
+    }
+
+    private fun applyAfter(e: NextEvent?) {
         val done = prefs.getStringSet("after_done", emptySet()) ?: emptySet()
         afterEvent = e?.takeIf { "${it.id}:${it.end}" !in done }
         val a = afterEvent
@@ -491,8 +502,14 @@ class MainActivity : Activity() {
         tintLayer.setBackgroundColor(color)
     }
 
+    override fun onDestroy() {
+        bg.shutdownNow()
+        super.onDestroy()
+    }
+
     override fun onPause() {
         if (crashMode) { super.onPause(); return }
+        lastPauseAt = System.currentTimeMillis()
         particles.stop()
         glow.setShimmer(false)
         super.onPause()
@@ -692,7 +709,14 @@ class MainActivity : Activity() {
 
     private fun refreshEvent() {
         val ok = checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
-        nextEvent = if (ok && shown("event")) Agenda.next(this) else null
+        if (!(ok && shown("event"))) { nextEvent = null; applyEvent(); return }
+        bg.execute {
+            val e = try { Agenda.next(this) } catch (_: Throwable) { null }
+            runOnUiThread { nextEvent = e; safe("applyEvent") { applyEvent() } }
+        }
+    }
+
+    private fun applyEvent() {
         val e = nextEvent
         departure = false
         if (e == null) {
@@ -968,7 +992,7 @@ class MainActivity : Activity() {
 
         greet.alpha = 0f
         greet.visibility = View.VISIBLE
-        greet.animate().alpha(1f).setDuration(300).start()
+        greet.animate().alpha(1f).setDuration(300).withLayer().start()
         handler.removeCallbacks(autoHideGreet)
         handler.postDelayed(autoHideGreet, 25_000)
     }
@@ -1000,7 +1024,7 @@ class MainActivity : Activity() {
     private fun hideGreet() {
         handler.removeCallbacks(autoHideGreet)
         if (greet.visibility != View.VISIBLE) return
-        greet.animate().alpha(0f).setDuration(400).withEndAction { greet.visibility = View.GONE }.start()
+        greet.animate().alpha(0f).setDuration(400).withLayer().withEndAction { greet.visibility = View.GONE }.start()
     }
 
     // ---------- kedvenc hívások ----------
@@ -1129,12 +1153,12 @@ class MainActivity : Activity() {
         panel.alpha = 0f
         panel.translationX = -dp(32).toFloat()
         panel.visibility = View.VISIBLE
-        panel.animate().alpha(1f).translationX(0f).setDuration(180).start()
+        panel.animate().alpha(1f).translationX(0f).setDuration(180).withLayer().start()
     }
 
     private fun hidePanel() {
         if (panel.visibility != View.VISIBLE) return
-        panel.animate().alpha(0f).translationX(-dp(24).toFloat()).setDuration(150)
+        panel.animate().alpha(0f).translationX(-dp(24).toFloat()).setDuration(150).withLayer()
             .withEndAction { panel.visibility = View.GONE; panel.translationX = 0f }.start()
     }
 
@@ -1392,7 +1416,7 @@ class MainActivity : Activity() {
         note.alpha = 0f
         note.translationX = dp(32).toFloat()
         note.visibility = View.VISIBLE
-        note.animate().alpha(1f).translationX(0f).setDuration(180).start()
+        note.animate().alpha(1f).translationX(0f).setDuration(180).withLayer().start()
         renderNotes()
         noteInput.requestFocus()
         handler.postDelayed({
@@ -1772,6 +1796,9 @@ class MainActivity : Activity() {
     }
 
     private fun renderDrawer() {
+        val key = "${query()}|${apps.hashCode()}|${restricted().hashCode()}"
+        if (key == drawerKey && drawerList.childCount > 0) return
+        drawerKey = key
         drawerList.removeAllViews()
         val q = query()
         var last = ""
@@ -1824,8 +1851,8 @@ class MainActivity : Activity() {
         drawer.alpha = 0f
         drawer.translationY = dp(24).toFloat()
         drawer.visibility = View.VISIBLE
-        drawer.animate().alpha(1f).translationY(0f).setDuration(180).start()
-        home.animate().alpha(0f).setDuration(150).start()
+        drawer.animate().alpha(1f).translationY(0f).setDuration(180).withLayer().start()
+        home.animate().alpha(0f).setDuration(150).withLayer().start()
     }
 
     private fun closeDrawer() {
@@ -1833,8 +1860,8 @@ class MainActivity : Activity() {
         drawerOpen = false
         hideKeyboard()
         search.clearFocus()
-        drawer.animate().alpha(0f).setDuration(150).withEndAction { drawer.visibility = View.GONE }.start()
-        home.animate().alpha(1f).setDuration(180).start()
+        drawer.animate().alpha(0f).setDuration(150).withLayer().withEndAction { drawer.visibility = View.GONE }.start()
+        home.animate().alpha(1f).setDuration(180).withLayer().start()
     }
 
     private fun appMenu(a: AppEntry) {
@@ -2041,10 +2068,26 @@ class MainActivity : Activity() {
 
     // ---------- segédek ----------
 
-    private fun loadApps() {
+    /** Az appok listája háttérszálon frissül, hogy a visszatérés ne akadjon. */
+    private fun loadAppsAsync() {
+        bg.execute {
+            val list = try { queryApps() } catch (_: Throwable) { return@execute }
+            runOnUiThread {
+                if (list != apps) {
+                    apps = list
+                    refreshSlots()
+                    if (drawerOpen) renderDrawer()
+                }
+            }
+        }
+    }
+
+    private fun loadApps() { apps = queryApps() }
+
+    private fun queryApps(): List<AppEntry> {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val coll = Collator.getInstance(Locale("hu"))
-        apps = packageManager.queryIntentActivities(intent, 0)
+        return packageManager.queryIntentActivities(intent, 0)
             .filter { it.activityInfo.packageName != packageName }
             .map {
                 AppEntry(

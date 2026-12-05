@@ -329,9 +329,16 @@ class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
     private var shimmerAnim: android.animation.ValueAnimator? = null
     private val loop = Runnable { sweep() }
 
+    private val filters = HashMap<Int, android.graphics.ColorFilter>()
+    private var shader: android.graphics.RadialGradient? = null
+    private var shaderR = 0f
+    private val shaderM = android.graphics.Matrix()
+
     private fun drawMask(c: Canvas, color: Int, alpha: Float) {
         val m = mask ?: return
-        tint.colorFilter = android.graphics.PorterDuffColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN)
+        tint.colorFilter = filters.getOrPut(color) {
+            android.graphics.PorterDuffColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN)
+        }
         tint.alpha = (alpha * 255).toInt().coerceIn(0, 255)
         c.drawBitmap(m, null, dst, tint)
     }
@@ -405,16 +412,28 @@ class SeamGlow(ctx: Context, private val accent: Int) : View(ctx) {
         if (shine >= 0f && mask != null) {
             val cx = width * (0.95f - 1.1f * shine)
             val cy = height * (-0.1f + 1.0f * shine)
-            val w = width * 0.22f
-            val layer = c.saveLayer(0f, 0f, width.toFloat(), height.toFloat(), null)
-            drawMask(c, bright, 0.75f)
-            band.shader = android.graphics.RadialGradient(
-                cx, cy, w * 2.2f,
-                intArrayOf(Color.WHITE, Color.argb(90, 255, 255, 255), Color.TRANSPARENT),
-                floatArrayOf(0f, 0.35f, 1f), android.graphics.Shader.TileMode.CLAMP,
-            )
-            c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), band)
-            c.restoreToCount(layer)
+            val r = width * 0.22f * 2.2f
+            if (shader == null || shaderR != r) {
+                shaderR = r
+                shader = android.graphics.RadialGradient(
+                    0f, 0f, r,
+                    intArrayOf(Color.WHITE, Color.argb(90, 255, 255, 255), Color.TRANSPARENT),
+                    floatArrayOf(0f, 0.35f, 1f), android.graphics.Shader.TileMode.CLAMP,
+                )
+            }
+            shaderM.setTranslate(cx, cy)
+            shader!!.setLocalMatrix(shaderM)
+            band.shader = shader
+            // csak a fénysáv körüli téglalapot rajzoljuk külön rétegbe, nem az egész képernyőt
+            val l = maxOf(0f, cx - r); val t = maxOf(0f, cy - r)
+            val rr = minOf(width.toFloat(), cx + r); val b = minOf(height.toFloat(), cy + r)
+            if (rr > l && b > t) {
+                val layer = c.saveLayer(l, t, rr, b, null)
+                c.clipRect(l, t, rr, b)
+                drawMask(c, bright, 0.75f)
+                c.drawRect(l, t, rr, b, band)
+                c.restoreToCount(layer)
+            }
         }
 
         // feloldáskori felizzás
@@ -473,6 +492,8 @@ class SeasonParticles(ctx: Context) : View(ctx) {
     private val rot = FloatArray(n); private val sz = FloatArray(n)
     private var running = false
     private var last = 0L
+    /** Csak akkor mozog, ha a kezdőképernyő látszik (nincs fölötte fiók, panel stb.). */
+    var active: () -> Boolean = { true }
 
     private val count get() = when (kind) { 4 -> 8; 5 -> 3; 6 -> 7; else -> 4 }
 
@@ -540,6 +561,7 @@ class SeasonParticles(ctx: Context) : View(ctx) {
         super.onDraw(c)
         if (!running || width == 0) return
         val now = System.nanoTime()
+        if (!active()) { last = now; postInvalidateDelayed(500); return }
         val dt = ((now - last) / 1e9f).coerceAtMost(0.1f)
         last = now
         val t = now / 1e9f
@@ -577,7 +599,7 @@ class SeasonParticles(ctx: Context) : View(ctx) {
                 }
             }
         }
-        postInvalidateOnAnimation()
+        postInvalidateDelayed(33) // kb. 30 kép/mp elég a lassú mozgáshoz
     }
 }
 
