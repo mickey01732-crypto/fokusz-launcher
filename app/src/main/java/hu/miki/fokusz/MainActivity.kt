@@ -283,6 +283,7 @@ class MainActivity : Activity() {
             insets
         }
         setContentView(root)
+        safe("panelWidget") { panelWidget.attach(); panelWidget.start() }
         // a rendszersáv ikonjainak színe csak a felület elkészülte után állítható
         try {
             val bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
@@ -1098,14 +1099,46 @@ class MainActivity : Activity() {
             visibility = View.GONE
             isClickable = true
         }
-        panel.addView(label("PIAC", 13f, fSemi, GOLD).apply {
+        // a panel tartalma görgethető; a gombsor lent marad
+        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val scroll = ScrollView(this).apply {
+            isVerticalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+            addView(body, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+        }
+        panel.addView(scroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+
+        // widget-hely legfelül (pl. Claude „Reggeli hírek”)
+        widgetLabel = label("+ WIDGET", 13f, fSemi, MUTED2).apply {
+            letterSpacing = 0.23f
+            minHeight = dp(32)
+            gravity = Gravity.CENTER_VERTICAL
+            setOnClickListener { if (panelWidget.currentId < 0) panelWidget.pick() }
+            setOnLongClickListener { widgetMenu(); true }
+        }
+        body.addView(widgetLabel, lp())
+        val slot = FrameLayout(this).apply { visibility = View.GONE }
+        body.addView(slot, lp(MATCH_PARENT).apply { topMargin = dp(8) })
+        widgetDivider = View(this).apply { setBackgroundColor(DIVIDER) }
+        body.addView(widgetDivider, LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(20); bottomMargin = dp(24) })
+        panelWidget = PanelWidget(this, slot, 250) { name ->
+            if (name == null) {
+                widgetLabel.text = "+ WIDGET"
+                widgetLabel.setTextColor(MUTED2)
+            } else {
+                widgetLabel.text = name.uppercase()
+                widgetLabel.setTextColor(GOLD)
+            }
+        }
+
+        body.addView(label("PIAC", 13f, fSemi, GOLD).apply {
             letterSpacing = 0.23f
             minHeight = dp(32)
             gravity = Gravity.CENTER_VERTICAL
             setOnLongClickListener { editTickers(); true }
         }, lp())
         marketBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        panel.addView(marketBox, lp(MATCH_PARENT).apply { topMargin = dp(8) })
+        body.addView(marketBox, lp(MATCH_PARENT).apply { topMargin = dp(8) })
         marketStamp = label("", 14f, fItal, MUTED2).apply {
             minHeight = dp(40)
             gravity = Gravity.CENTER_VERTICAL
@@ -1114,22 +1147,21 @@ class MainActivity : Activity() {
                 Market.refresh(this@MainActivity, force = true) { runOnUiThread { renderMarket() } }
             }
         }
-        panel.addView(marketStamp, lp(MATCH_PARENT).apply { topMargin = dp(4) })
+        body.addView(marketStamp, lp(MATCH_PARENT).apply { topMargin = dp(4) })
 
-        panel.addView(View(this).apply { setBackgroundColor(DIVIDER) },
+        body.addView(View(this).apply { setBackgroundColor(DIVIDER) },
             LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(20); bottomMargin = dp(24) })
 
-        panel.addView(label("OLVASMÁNY", 13f, fSemi, GOLD).apply { letterSpacing = 0.23f }, lp())
+        body.addView(label("OLVASMÁNY", 13f, fSemi, GOLD).apply { letterSpacing = 0.23f }, lp())
         bookText = label("", 23f, fItal, INK).apply {
             setLineSpacing(0f, 1.2f)
             setOnClickListener { bookOffset++; renderBook() }
             setOnLongClickListener { bookShown?.let { removeBookNote(it) }; true }
         }
-        panel.addView(bookText, lp(MATCH_PARENT).apply { topMargin = dp(16) })
+        body.addView(bookText, lp(MATCH_PARENT).apply { topMargin = dp(16) })
         bookSource = label("", 16f, fMed, MUTED)
-        panel.addView(bookSource, lp(MATCH_PARENT).apply { topMargin = dp(12) })
+        body.addView(bookSource, lp(MATCH_PARENT).apply { topMargin = dp(12) })
 
-        panel.addView(View(this), LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         actions.addView(label("+ Új gondolat", 18f, fMed, INK).apply {
             minHeight = dp(48)
@@ -1144,6 +1176,35 @@ class MainActivity : Activity() {
         }
         actions.addView(bookAll, lp())
         panel.addView(actions, lp(MATCH_PARENT))
+    }
+
+    private lateinit var panelWidget: PanelWidget
+    private lateinit var widgetLabel: TextView
+    private lateinit var widgetDivider: View
+
+    private fun widgetMenu() {
+        if (panelWidget.currentId < 0) { panelWidget.pick(); return }
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Panel-widget")
+            .setItems(arrayOf("Csere másikra", "Eltávolítás")) { _, i -> if (i == 0) panelWidget.pick() else panelWidget.remove() }
+            .setNegativeButton("Mégse", null)
+            .show()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (::panelWidget.isInitialized && panelWidget.onResult(requestCode, resultCode, data)) return
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::panelWidget.isInitialized) panelWidget.start()
+    }
+
+    override fun onStop() {
+        if (::panelWidget.isInitialized) panelWidget.stop()
+        super.onStop()
     }
 
     private fun openPanel() {
