@@ -283,7 +283,7 @@ class MainActivity : Activity() {
             insets
         }
         setContentView(root)
-        safe("panelWidget") { panelWidget.attach(); panelWidget.start() }
+        safe("panelWidget") { panelWidget.attach() }
         // a rendszersáv ikonjainak színe csak a felület elkészülte után állítható
         try {
             val bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
@@ -419,10 +419,11 @@ class MainActivity : Activity() {
         val done = prefs.getStringSet("after_done", emptySet()) ?: emptySet()
         afterEvent = e?.takeIf { "${it.id}:${it.end}" !in done }
         val a = afterEvent
-        if (a == null) { afterText.visibility = View.GONE; return }
+        if (a == null) { afterText.visibility = View.GONE; rowsChanged(); return }
         val who = if (prefs.getBoolean("cal_discreet", false)) (a.location?.substringBefore(',') ?: "találkozó") else a.title
         afterText.text = "Hogy ment? · $who"
         afterText.visibility = View.VISIBLE
+        rowsChanged()
     }
 
     private fun markAfterDone(e: NextEvent) {
@@ -430,6 +431,7 @@ class MainActivity : Activity() {
         done.add("${e.id}:${e.end}")
         prefs.edit().putStringSet("after_done", done.toList().takeLast(40).toSet()).apply()
         afterText.visibility = View.GONE
+        rowsChanged()
     }
 
     // ---------- téma ----------
@@ -722,6 +724,7 @@ class MainActivity : Activity() {
         departure = false
         if (e == null) {
             eventText.visibility = View.GONE
+            rowsChanged()
             return
         }
         val now = System.currentTimeMillis()
@@ -736,6 +739,7 @@ class MainActivity : Activity() {
             eventText.setTextColor(MUTED2)
         }
         eventText.visibility = View.VISIBLE
+        rowsChanged()
     }
 
     /** Navigáció a következő esemény helyszínére (Waze, ha van). */
@@ -1113,7 +1117,7 @@ class MainActivity : Activity() {
             letterSpacing = 0.23f
             minHeight = dp(32)
             gravity = Gravity.CENTER_VERTICAL
-            setOnClickListener { if (panelWidget.currentId < 0) panelWidget.pick() }
+            setOnClickListener { if (!panelWidget.attached) panelWidget.pick() }
             setOnLongClickListener { widgetMenu(); true }
         }
         body.addView(widgetLabel, lp())
@@ -1199,7 +1203,7 @@ class MainActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
-        if (::panelWidget.isInitialized) panelWidget.start()
+        if (::panelWidget.isInitialized) safe("panelWidget") { panelWidget.start() }
     }
 
     override fun onStop() {
@@ -1596,6 +1600,18 @@ class MainActivity : Activity() {
         sayingBox.visibility = if (shown("saying") && !squeezeSaying) View.VISIBLE else View.GONE
     }
 
+    private var rowsKey = ""
+
+    /** Ha egy sor megjelent vagy eltűnt, a helyszűke miatt elrejtett sorok újra esélyt kapnak. */
+    private fun rowsChanged() {
+        val k = "${eventText.visibility}|${afterText.visibility}|${batteryText.visibility}"
+        if (k == rowsKey) return
+        rowsKey = k
+        squeezeSaying = false
+        squeezeSeason = false
+        applyVisibility()
+    }
+
     private fun pickVisible() {
         val labels = toggles.map { it.second }.toTypedArray()
         val checked = toggles.map { shown(it.first) }.toBooleanArray()
@@ -1674,6 +1690,7 @@ class MainActivity : Activity() {
             batteryText.text = "akku $pct%"
             batteryText.visibility = View.VISIBLE
         } else batteryText.visibility = View.GONE
+        rowsChanged()
         val chargeKey = if (plugged && shown("charge")) pct else -1
         if (chargeKey != lastCharge) {
             lastCharge = chargeKey
@@ -1723,7 +1740,7 @@ class MainActivity : Activity() {
     private fun updateCar() {
         val on = Car.isOn(this)
         if (on && car.visibility != View.VISIBLE) {
-            closeDrawer(); hidePause(); hideNote(); hideKeyboard()
+            closeDrawer(); hidePause(); hideNote(); hidePanel(); hideGreet(); stopBreath(startFocus = false); hideKeyboard()
         }
         car.visibility = if (on) View.VISIBLE else View.GONE
     }
@@ -2073,6 +2090,7 @@ class MainActivity : Activity() {
             closeDrawer()
             hidePause()
             hideNote()
+            hidePanel()
             hideKeyboard()
         }
         csend.visibility = if (show) View.VISIBLE else View.GONE

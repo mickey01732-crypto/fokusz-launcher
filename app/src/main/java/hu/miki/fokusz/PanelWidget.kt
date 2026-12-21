@@ -27,9 +27,35 @@ class PanelWidget(private val act: Activity, private val slot: FrameLayout, priv
 
     /** A widget saját görgetése elsőbbséget kap a panel görgetésével szemben. */
     private class GrabView(c: Context) : AppWidgetHostView(c) {
-        override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
-            if (ev.actionMasked == MotionEvent.ACTION_DOWN) parent?.requestDisallowInterceptTouchEvent(true)
-            return super.onInterceptTouchEvent(ev)
+        private val slop = android.view.ViewConfiguration.get(c).scaledTouchSlop
+        private var x0 = 0f
+        private var y0 = 0f
+        private var decided = false
+
+        override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+            when (ev.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    x0 = ev.x; y0 = ev.y; decided = false
+                    parent?.requestDisallowInterceptTouchEvent(true)
+                }
+                MotionEvent.ACTION_MOVE -> if (!decided) {
+                    val dx = ev.x - x0
+                    val dy = ev.y - y0
+                    if (kotlin.math.abs(dx) > slop || kotlin.math.abs(dy) > slop) {
+                        decided = true
+                        // oldalra húzás (panel bezárása), vagy nincs mit görgetni a widgetben: a panelé
+                        val own = kotlin.math.abs(dy) >= kotlin.math.abs(dx) && canScroll(this, if (dy < 0) 1 else -1)
+                        if (!own) parent?.requestDisallowInterceptTouchEvent(false)
+                    }
+                }
+            }
+            return super.dispatchTouchEvent(ev)
+        }
+
+        private fun canScroll(v: View, dir: Int): Boolean {
+            if (v !== this && v.canScrollVertically(dir)) return true
+            if (v is android.view.ViewGroup) for (i in 0 until v.childCount) if (canScroll(v.getChildAt(i), dir)) return true
+            return false
         }
     }
 
@@ -42,16 +68,23 @@ class PanelWidget(private val act: Activity, private val slot: FrameLayout, priv
 
     val currentId: Int get() = prefs.getInt(KEY, -1)
 
-    fun start() { try { host.startListening() } catch (_: Throwable) {} }
+    /** Tényleg látszik-e most widget (a mentett azonosító önmagában nem elég). */
+    var attached = false
+        private set
+
+    fun start() {
+        try { host.startListening() } catch (_: Throwable) {}
+        if (!attached && currentId >= 0) attach()
+    }
     fun stop() { try { host.stopListening() } catch (_: Throwable) {} }
 
-    /** A mentett widget felrajzolása; ha eltűnt (az app törölte), üres hely. */
+    /** A mentett widget felrajzolása; ha most nem elérhető (pl. épp frissül az appja), üres hely, és később újra próbáljuk. */
     fun attach() {
         slot.removeAllViews()
+        attached = false
         val id = currentId
         val info = if (id >= 0) mgr.getAppWidgetInfo(id) else null
         if (info == null) {
-            if (id >= 0) { prefs.edit().remove(KEY).apply() }
             slot.visibility = View.GONE
             onChange(null)
             return
@@ -63,6 +96,7 @@ class PanelWidget(private val act: Activity, private val slot: FrameLayout, priv
         try { v.updateAppWidgetSize(Bundle(), listOf(SizeF(wDp, heightDp.toFloat()))) } catch (_: Throwable) {}
         slot.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (heightDp * dm.density).toInt()))
         slot.visibility = View.VISIBLE
+        attached = true
         onChange(info.loadLabel(act.packageManager))
     }
 

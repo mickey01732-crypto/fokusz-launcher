@@ -730,7 +730,8 @@ object HungarianTime {
         val cur = NAMES[if (h == 0) 12 else h]
         val next = NAMES[((h + 1) % 12).let { if (it == 0) 12 else it }]
         return when (m5) {
-            0 -> "$cur óra"
+            // „két óra”, de „fél kettő”
+            0 -> cur.replace("kettő", "két") + " óra"
             5 -> "öt perccel múlt $cur"
             10 -> "tíz perccel múlt $cur"
             15 -> "negyed $next"

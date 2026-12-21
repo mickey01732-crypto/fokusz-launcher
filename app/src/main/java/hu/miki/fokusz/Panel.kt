@@ -37,7 +37,9 @@ object Market {
                 if (o.has("c")) o.getDouble("c") else null, o.getInt("d"),
             )
         }
-        return out to p.getLong("mkt_time", 0)
+        // a listából törölt érték ne maradjon kint a következő frissítésig
+        val keep = tickers(ctx).map { it.label }.toSet()
+        return out.filter { it.label in keep } to p.getLong("mkt_time", 0)
     }
 
     /** Naponta egyszer frissít (vagy ha [force]). */
@@ -75,11 +77,10 @@ object Market {
                 if (c.responseCode != 200) { c.disconnect(); continue }
                 val body = c.inputStream.bufferedReader().use { it.readText() }
                 c.disconnect()
-                val meta = JSONObject(body).getJSONObject("chart").getJSONArray("result")
-                    .getJSONObject(0).getJSONObject("meta")
+                val res = JSONObject(body).getJSONObject("chart").getJSONArray("result").getJSONObject(0)
+                val meta = res.getJSONObject("meta")
                 val price = meta.getDouble("regularMarketPrice")
-                val prev = meta.optDouble("chartPreviousClose", Double.NaN)
-                    .takeIf { !it.isNaN() } ?: meta.optDouble("previousClose", Double.NaN)
+                val prev = previousClose(res, meta)
                 val chg = if (!prev.isNaN() && prev != 0.0) (price - prev) / prev * 100 else null
                 val dec = if (price >= 1000) 0 else 2
                 return Quote(t.label, price, chg, dec)
@@ -87,6 +88,25 @@ object Market {
             }
         }
         return null
+    }
+
+    /**
+     * Az előző kereskedési nap záróára. A chartPreviousClose nem jó erre: az az 5 napos ablak
+     * előtti záró, vagyis heti változást adna napi helyett.
+     */
+    internal fun previousClose(res: JSONObject, meta: JSONObject): Double {
+        val ts = res.optJSONArray("timestamp")
+        val cl = res.optJSONObject("indicators")?.optJSONArray("quote")?.optJSONObject(0)?.optJSONArray("close")
+        val off = meta.optLong("gmtoffset", 0)
+        val market = meta.optLong("regularMarketTime", 0)
+        if (ts != null && cl != null && market > 0) {
+            val day = Math.floorDiv(market + off, 86_400L)
+            for (i in minOf(ts.length(), cl.length()) - 1 downTo 0) {
+                if (cl.isNull(i)) continue
+                if (Math.floorDiv(ts.getLong(i) + off, 86_400L) < day) return cl.getDouble(i)
+            }
+        }
+        return meta.optDouble("previousClose", Double.NaN)
     }
 
     fun fmt(q: Quote): String {
@@ -249,7 +269,8 @@ object NoteTime {
 
     /** Ha a szövegben nap és/vagy időpont van, visszaadja a kezdést (ms), különben null. */
     fun parse(text: String, now: Calendar = Calendar.getInstance()): Long? {
-        val t = text.lowercase()
+        // Szombathely nem szombat
+        val t = text.lowercase().replace("szombathely", "")
         var hour = -1
         var minute = 0
         TIME.find(t)?.let { hour = it.groupValues[1].toInt(); minute = it.groupValues[2].toInt() }
