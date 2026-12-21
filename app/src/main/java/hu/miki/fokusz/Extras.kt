@@ -31,6 +31,34 @@ object Focus {
         val end = now + minutes * 60_000L
         ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE).edit()
             .putLong("focus_start", now).putLong("focus_end", end).apply()
+        arm(ctx, end)
+    }
+
+    /**
+     * Újraindítás törli az ébresztőket: a futó blokkét újra beállítjuk, a közben lejártat lezárjuk.
+     * A launcher indulásakor fut, így nem kell hozzá külön engedély.
+     */
+    fun recover(ctx: Context) {
+        val end = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE).getLong("focus_end", 0L)
+        if (end <= 0L) return
+        val late = System.currentTimeMillis() - end
+        if (late < 0) arm(ctx, end)
+        else if (late > 60_000L) finish(ctx, end, notify = late < 30 * 60_000L)
+    }
+
+    /** Lezárja a blokkot: arany pötty arra a napra, amikor véget ért. */
+    fun finish(ctx: Context, end: Long, notify: Boolean) {
+        val p = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
+        val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(end))
+        val days = (p.getStringSet("focus_days", emptySet()) ?: emptySet()) + day
+        // csak az utolsó ~40 napot őrizzük
+        val keep = days.sorted().takeLast(40).toSet()
+        p.edit().remove("focus_start").remove("focus_end").putStringSet("focus_days", keep)
+            .putBoolean("enso_pending", true).apply()
+        if (notify) notifyDone(ctx)
+    }
+
+    private fun arm(ctx: Context, end: Long) {
         val am = ctx.getSystemService(AlarmManager::class.java)
         val pi = pending(ctx)
         try {
@@ -85,14 +113,7 @@ object Focus {
 
 class FocusReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent?) {
-        val p = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
-        val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-        val days = (p.getStringSet("focus_days", emptySet()) ?: emptySet()).toMutableSet()
-        days.add(today)
-        // csak az utolsó ~40 napot őrizzük
-        val keep = days.sorted().takeLast(40).toSet()
-        p.edit().remove("focus_start").remove("focus_end").putStringSet("focus_days", keep).putBoolean("enso_pending", true).apply()
-        Focus.notifyDone(ctx)
+        Focus.finish(ctx, System.currentTimeMillis(), notify = true)
     }
 }
 

@@ -23,6 +23,7 @@ class PanelWidget(private val act: Activity, private val slot: FrameLayout, priv
         const val REQ_CONF = 7102
         private const val HOST_ID = 2026
         private const val KEY = "panel_widget_id"
+        private const val LABEL = "panel_widget_label"
     }
 
     /** A widget saját görgetése elsőbbséget kap a panel görgetésével szemben. */
@@ -97,7 +98,19 @@ class PanelWidget(private val act: Activity, private val slot: FrameLayout, priv
         slot.addView(v, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, (heightDp * dm.density).toInt()))
         slot.visibility = View.VISIBLE
         attached = true
-        onChange(info.loadLabel(act.packageManager))
+        title = prefs.getString(LABEL, null) ?: info.loadLabel(act.packageManager) ?: "Widget"
+        onChange(title)
+    }
+
+    /** A widget fölötti felirat. */
+    var title = ""
+        private set
+
+    /** Saját felirat; üresen a widget eredeti neve jön vissza. */
+    fun rename(name: String) {
+        if (name.isBlank()) prefs.edit().remove(LABEL).apply()
+        else prefs.edit().putString(LABEL, name.trim()).apply()
+        attach()
     }
 
     /** Saját választó: az összes telepített widget, a Claude-éi elöl. */
@@ -137,7 +150,7 @@ class PanelWidget(private val act: Activity, private val slot: FrameLayout, priv
     private fun commit(id: Int) {
         val old = currentId
         if (old >= 0 && old != id) try { host.deleteAppWidgetId(old) } catch (_: Throwable) {}
-        prefs.edit().putInt(KEY, id).apply()
+        prefs.edit().putInt(KEY, id).remove(LABEL).apply()
         pending = -1
         attach()
     }
@@ -155,7 +168,7 @@ class PanelWidget(private val act: Activity, private val slot: FrameLayout, priv
     fun remove() {
         val id = currentId
         if (id >= 0) try { host.deleteAppWidgetId(id) } catch (_: Throwable) {}
-        prefs.edit().remove(KEY).apply()
+        prefs.edit().remove(KEY).remove(LABEL).apply()
         attach()
     }
 }

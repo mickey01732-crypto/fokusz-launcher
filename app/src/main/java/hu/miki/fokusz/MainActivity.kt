@@ -117,6 +117,8 @@ class MainActivity : Activity() {
             "com.zhiliaoapp.musically",
         )
         private const val PAUSE_SECONDS = 10
+        private const val REQ_SAVE = 7201
+        private const val REQ_LOAD = 7202
     }
 
     private lateinit var prefs: SharedPreferences
@@ -284,6 +286,7 @@ class MainActivity : Activity() {
         }
         setContentView(root)
         safe("panelWidget") { panelWidget.attach() }
+        safe("focusRecover") { Focus.recover(this) }
         // a rendszersáv ikonjainak színe csak a felület elkészülte után állítható
         try {
             val bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
@@ -324,6 +327,7 @@ class MainActivity : Activity() {
         refreshSaying()
         if (drawerOpen) renderDrawer()
         Weather.refreshIfStale(this) { runOnUiThread { refreshTime() } }
+        checkUpdateDaily()
         askCalendarOnce()
         handler.removeCallbacks(focusTick)
         handler.post(focusTick)
@@ -1190,13 +1194,109 @@ class MainActivity : Activity() {
         if (panelWidget.currentId < 0) { panelWidget.pick(); return }
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("Panel-widget")
-            .setItems(arrayOf("Csere másikra", "Eltávolítás")) { _, i -> if (i == 0) panelWidget.pick() else panelWidget.remove() }
+            .setItems(arrayOf("Felirat átnevezése", "Csere másikra", "Eltávolítás")) { _, i ->
+                when (i) { 0 -> renameWidget(); 1 -> panelWidget.pick(); else -> panelWidget.remove() }
+            }
             .setNegativeButton("Mégse", null)
             .show()
     }
 
+    private fun renameWidget() {
+        val input = EditText(this).apply { setText(panelWidget.title); isSingleLine = true; setSelection(text.length) }
+        val box = FrameLayout(this).apply { setPadding(dp(24), dp(8), dp(24), 0); addView(input) }
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Felirat")
+            .setView(box)
+            .setPositiveButton("Mentés") { _, _ -> panelWidget.rename(input.text.toString()) }
+            .setNegativeButton("Mégse", null)
+            .show()
+    }
+
+    // ---------- mentés, visszaállítás, frissítés ----------
+
+    private fun backupMenu() {
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Mentés és visszaállítás")
+            .setItems(arrayOf("Mentés fájlba", "Visszaállítás fájlból")) { _, i ->
+                val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+                val intent = if (i == 0) Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json")
+                    .putExtra(Intent.EXTRA_TITLE, "fokusz-mentes-$day.json")
+                else Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
+                try { startActivityForResult(intent.addCategory(Intent.CATEGORY_OPENABLE), if (i == 0) REQ_SAVE else REQ_LOAD) }
+                catch (_: Exception) { toast("Nem nyílt meg a fájlválasztó") }
+            }
+            .setNegativeButton("Mégse", null)
+            .show()
+    }
+
+    private fun toast(s: String) = Toast.makeText(this, s, Toast.LENGTH_LONG).show()
+
+    private fun saveBackup(uri: Uri) = try {
+        contentResolver.openOutputStream(uri, "wt")!!.use { it.write(Backup.export(prefs).toByteArray()) }
+        toast("Mentés kész")
+    } catch (_: Exception) { toast("Nem sikerült a mentés") }
+
+    private fun loadBackup(uri: Uri) {
+        val text = try { contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }.also { Backup.decode(it) } }
+        catch (_: Exception) { toast("Ez nem Fókusz-mentés, semmi nem változott"); return }
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Visszaállítod?")
+            .setMessage("A mostani jegyzeteid, gondolataid és beállításaid helyére a fájlban lévők kerülnek.")
+            .setPositiveButton("Visszaállítás") { _, _ ->
+                try { Backup.import(prefs, text); toast("Visszaállítva"); recreate() }
+                catch (_: Exception) { toast("Nem sikerült a visszaállítás") }
+            }
+            .setNegativeButton("Mégse", null)
+            .show()
+    }
+
+    private fun versionName(): String = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "" } catch (_: Exception) { "" }
+
+    /** A már ismert újabb verzió, ha van. */
+    private fun knownUpdate(): String? =
+        prefs.getString("update_latest", null)?.takeIf { Update.build(it) > Update.build(versionName()) }
+
+    /** Naponta egyszer, csendben; csak a beállításokban jelzi, ha van új. */
+    private fun checkUpdateDaily() {
+        if (System.currentTimeMillis() - prefs.getLong("update_checked", 0) < 24 * 60 * 60_000L) return
+        Thread {
+            Update.latest()?.let {
+                prefs.edit().putString("update_latest", it).putLong("update_checked", System.currentTimeMillis()).apply()
+            }
+        }.start()
+    }
+
+    private fun checkUpdateNow() {
+        toast("Keresem…")
+        Thread {
+            val v = Update.latest()
+            if (v != null) prefs.edit().putString("update_latest", v).putLong("update_checked", System.currentTimeMillis()).apply()
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val new = knownUpdate()
+                when {
+                    v == null -> toast("Most nem érem el a kiadásokat, próbáld később")
+                    new == null -> toast("A legfrissebb fut: ${versionName()}")
+                    else -> AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setTitle("Új verzió: $new")
+                        .setMessage("Most a ${versionName()} fut. A letöltés után nyisd meg a fájlt, és válaszd a Frissítést. A beállításaid megmaradnak.")
+                        .setPositiveButton("Letöltés") { _, _ ->
+                            safeStart(Intent(Intent.ACTION_VIEW, Uri.parse(Update.APK_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        .setNegativeButton("Később", null)
+                        .show()
+                }
+            }
+        }.start()
+    }
+
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == REQ_SAVE || requestCode == REQ_LOAD) {
+            val uri = data?.data
+            if (!crashMode && resultCode == RESULT_OK && uri != null) { if (requestCode == REQ_SAVE) saveBackup(uri) else loadBackup(uri) }
+            return
+        }
         if (::panelWidget.isInitialized && panelWidget.onResult(requestCode, resultCode, data)) return
         super.onActivityResult(requestCode, resultCode, data)
     }
@@ -1865,12 +1965,12 @@ class MainActivity : Activity() {
         drawer.addView(drawerScroll, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
     }
 
-    private fun query() = search.text.toString().trim().lowercase()
+    private fun query() = fold(search.text.toString().trim())
 
     private fun visibleApps(): List<AppEntry> {
         val q = query()
         val r = restricted()
-        return apps.filter { it.pkg !in r && (q.isEmpty() || it.label.lowercase().contains(q)) }
+        return apps.filter { it.pkg !in r && (q.isEmpty() || fold(it.label).contains(q)) }
     }
 
     private fun renderDrawer() {
@@ -1898,7 +1998,7 @@ class MainActivity : Activity() {
         }
 
         val r = restricted()
-        val limited = apps.filter { it.pkg in r && (q.isEmpty() || it.label.lowercase().contains(q)) }
+        val limited = apps.filter { it.pkg in r && (q.isEmpty() || fold(it.label).contains(q)) }
         if (limited.isNotEmpty()) {
             drawerList.addView(View(this).apply { setBackgroundColor(DIVIDER) },
                 LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(28); bottomMargin = dp(18) })
@@ -2114,6 +2214,8 @@ class MainActivity : Activity() {
             "Számlap",
             "Háttérkép beállítása",
             "Kezdőképernyő-app választása",
+            "Mentés és visszaállítás",
+            knownUpdate()?.let { "Új verzió letölthető: $it" } ?: "Verzió: ${versionName()} · frissítés keresése",
         )
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("Fókusz")
@@ -2135,6 +2237,8 @@ class MainActivity : Activity() {
                     8 -> pickFace()
                     9 -> safeStart(Intent.createChooser(Intent(Intent.ACTION_SET_WALLPAPER), "Háttérkép"))
                     10 -> safeStart(Intent(Settings.ACTION_HOME_SETTINGS))
+                    11 -> backupMenu()
+                    12 -> checkUpdateNow()
                 }
             }
             .show()
