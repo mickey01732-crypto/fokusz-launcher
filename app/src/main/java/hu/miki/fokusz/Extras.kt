@@ -149,14 +149,27 @@ object Car {
 
     fun dismissed(ctx: Context): Boolean = prefs(ctx).getBoolean("car_dismissed", false)
 
-    fun dismiss(ctx: Context) = prefs(ctx).edit().putBoolean("car_dismissed", true).remove("car_lost_at").apply()
+    /** Elrejti a kis sort is a következő útig. */
+    fun dismiss(ctx: Context) = prefs(ctx).edit().putBoolean("car_dismissed", true)
+        .remove("car_active_at").remove("car_lost_at").apply()
+
+    /** Az autós felület csak kézzel nyílik, és legfeljebb 6 óráig marad érvényben. */
+    fun activate(ctx: Context, now: Long) = prefs(ctx).edit().putLong("car_active_at", now).remove("car_lost_at").apply()
+
+    fun deactivate(ctx: Context) = prefs(ctx).edit().remove("car_active_at").apply()
+
+    fun active(ctx: Context, now: Long): Boolean {
+        val p = prefs(ctx)
+        val at = p.getLong("car_active_at", 0L)
+        return at > 0L && now - at in 0 until 6 * 60 * 60_000L && !isNewTrip(p.getLong("car_lost_at", 0L), now)
+    }
 
     fun lost(ctx: Context, now: Long) = prefs(ctx).edit().putLong("car_lost_at", now).apply()
 
-    /** Új kapcsolódáskor: elég hosszú szünet után a „Nem vezetek” lejár. */
+    /** Új kapcsolódáskor: elég hosszú szünet után új út kezdődik, a korábbi döntések lejárnak. */
     fun back(ctx: Context, now: Long) {
-        if (dismissed(ctx) && isNewTrip(prefs(ctx).getLong("car_lost_at", 0L), now))
-            prefs(ctx).edit().remove("car_dismissed").remove("car_lost_at").apply()
+        if (isNewTrip(prefs(ctx).getLong("car_lost_at", 0L), now))
+            prefs(ctx).edit().remove("car_dismissed").remove("car_active_at").remove("car_lost_at").apply()
     }
 
     fun isNewTrip(lostAt: Long, now: Long) = lostAt > 0L && now - lostAt >= NEW_TRIP_MS

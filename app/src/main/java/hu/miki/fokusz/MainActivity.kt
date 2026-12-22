@@ -153,6 +153,7 @@ class MainActivity : Activity() {
     private lateinit var seasonText: TextView
     private lateinit var dots: DotsView
     private lateinit var batteryText: TextView
+    private lateinit var carChip: TextView
     private lateinit var car: LinearLayout
     private lateinit var greet: LinearLayout
     private lateinit var greetBox: LinearLayout
@@ -657,6 +658,18 @@ class MainActivity : Activity() {
 
         batteryText = label("", 16f, fItal, ROSE).apply { visibility = View.GONE }
         home.addView(batteryText, lp().apply { topMargin = dp(2) })
+
+        // csak jelzi, hogy itt az autó; a felület koppintásra nyílik, magától soha
+        carChip = label("", 17f, fMed, GOLD).apply {
+            isSingleLine = true
+            ellipsize = TextUtils.TruncateAt.END
+            minHeight = dp(40)
+            gravity = Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+            setOnClickListener { Car.activate(this@MainActivity, System.currentTimeMillis()); updateCar() }
+            setOnLongClickListener { carMenu(); true }
+        }
+        home.addView(carChip, lp(MATCH_PARENT))
 
         home.addView(View(this).apply { setBackgroundColor(GOLD) },
             LinearLayout.LayoutParams(dp(40), dp(1)).apply { topMargin = dp(16); bottomMargin = dp(10) })
@@ -1710,7 +1723,7 @@ class MainActivity : Activity() {
 
     /** Ha egy sor megjelent vagy eltűnt, a helyszűke miatt elrejtett sorok újra esélyt kapnak. */
     private fun rowsChanged() {
-        val k = "${eventText.visibility}|${afterText.visibility}|${batteryText.visibility}"
+        val k = "${eventText.visibility}|${afterText.visibility}|${batteryText.visibility}|${carChip.visibility}"
         if (k == rowsKey) return
         rowsKey = k
         squeezeSaying = false
@@ -1833,7 +1846,7 @@ class MainActivity : Activity() {
             minHeight = dp(48)
             gravity = Gravity.CENTER_VERTICAL
             setOnClickListener {
-                Car.dismiss(this@MainActivity)
+                Car.deactivate(this@MainActivity)
                 updateCar()
             }
         }, lp())
@@ -1852,10 +1865,24 @@ class MainActivity : Activity() {
         if (entry != null) launch(entry, bypassPause = true) else launchSlot(slot)
     }
 
+    private fun carMenu() {
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(prefs.getString("car_name", "") ?: "")
+            .setItems(arrayOf("Elrejtés a következő útig", "Másik eszköz vagy kikapcsolás")) { _, i ->
+                if (i == 0) { Car.dismiss(this); updateCar() } else pickCar()
+            }
+            .setNegativeButton("Mégse", null)
+            .show()
+    }
+
     private fun updateCar() {
         val addr = Car.address(this)
         if (addr != null) carLink.open()
-        val on = addr != null && !Car.dismissed(this) && carLink.connected(addr)
+        val here = addr != null && carLink.connected(addr)
+        val on = here && Car.active(this, System.currentTimeMillis())
+        carChip.text = "Autós mód ›  ${prefs.getString("car_name", "")}"
+        carChip.visibility = if (here && !on && !Car.dismissed(this)) View.VISIBLE else View.GONE
+        rowsChanged()
         if (on) carTitle.text = "AUTÓ · ${prefs.getString("car_name", "")?.uppercase()}"
         if (on && car.visibility != View.VISIBLE) {
             closeDrawer(); hidePause(); hideNote(); hidePanel(); hideGreet(); stopBreath(startFocus = false); hideKeyboard()
@@ -1878,7 +1905,7 @@ class MainActivity : Activity() {
             .setItems(items) { _, which ->
                 if (which < bonded.size) {
                     prefs.edit().putString("car_addr", bonded[which].address)
-                        .putString("car_name", names[which]).remove("car_dismissed").remove("car_lost_at").apply()
+                        .putString("car_name", names[which]).remove("car_dismissed").remove("car_active_at").remove("car_lost_at").apply()
                 } else {
                     prefs.edit().remove("car_addr").remove("car_name").putBoolean("car_connected", false).apply()
                 }
