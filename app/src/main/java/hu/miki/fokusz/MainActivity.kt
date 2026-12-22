@@ -318,8 +318,13 @@ class MainActivity : Activity() {
         }
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(tick, filter, Context.RECEIVER_NOT_EXPORTED)
         else registerReceiver(tick, filter)
-        val carFilter = IntentFilter("hu.miki.fokusz.CAR_CHANGED")
-        if (Build.VERSION.SDK_INT >= 33) registerReceiver(carChanged, carFilter, Context.RECEIVER_NOT_EXPORTED)
+        val carFilter = IntentFilter("hu.miki.fokusz.CAR_CHANGED").apply {
+            addAction(android.bluetooth.BluetoothHeadset.ACTION_CONNECTION_STATE_CHANGED)
+            addAction(android.bluetooth.BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED)
+            addAction(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED)
+        }
+        // exportált, mert a Bluetooth külön folyamatból küldi; csak újraellenőrzést indít
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(carChanged, carFilter, Context.RECEIVER_EXPORTED)
         else registerReceiver(carChanged, carFilter)
         if (apps.isEmpty()) loadApps() else loadAppsAsync()
         refreshSlots()
@@ -511,6 +516,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         bg.shutdownNow()
+        carLink.close()
         super.onDestroy()
     }
 
@@ -1807,7 +1813,8 @@ class MainActivity : Activity() {
             visibility = View.GONE
             isClickable = true
         }
-        car.addView(label("AUTÓ", 13f, fSemi, GOLD).apply { letterSpacing = 0.23f }, lp())
+        carTitle = label("AUTÓ", 13f, fSemi, GOLD).apply { letterSpacing = 0.23f }
+        car.addView(carTitle, lp())
         car.addView(View(this), LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         car.addView(label("Waze", 64f, fMed, INK).apply {
             minHeight = dp(110)
@@ -1826,11 +1833,19 @@ class MainActivity : Activity() {
             minHeight = dp(48)
             gravity = Gravity.CENTER_VERTICAL
             setOnClickListener {
-                prefs.edit().putLong("car_snooze_until", System.currentTimeMillis() + 2 * 60 * 60_000L).apply()
+                Car.dismiss(this@MainActivity)
                 updateCar()
             }
         }, lp())
+        car.addView(label("Autós mód beállítása", 15f, fMed, MUTED2).apply {
+            minHeight = dp(48)
+            gravity = Gravity.CENTER_VERTICAL
+            setOnClickListener { pickCar() }
+        }, lp())
     }
+
+    private val carLink by lazy { CarLink(this) { runOnUiThread { if (!isDestroyed && !crashMode) updateCar() } } }
+    private lateinit var carTitle: TextView
 
     private fun launchSlotOrPkg(slot: Int, pkg: String) {
         val entry = apps.firstOrNull { it.pkg == pkg }
@@ -1838,7 +1853,10 @@ class MainActivity : Activity() {
     }
 
     private fun updateCar() {
-        val on = Car.isOn(this)
+        val addr = Car.address(this)
+        if (addr != null) carLink.open()
+        val on = addr != null && !Car.dismissed(this) && carLink.connected(addr)
+        if (on) carTitle.text = "AUTÓ · ${prefs.getString("car_name", "")?.uppercase()}"
         if (on && car.visibility != View.VISIBLE) {
             closeDrawer(); hidePause(); hideNote(); hidePanel(); hideGreet(); stopBreath(startFocus = false); hideKeyboard()
         }
@@ -1860,7 +1878,7 @@ class MainActivity : Activity() {
             .setItems(items) { _, which ->
                 if (which < bonded.size) {
                     prefs.edit().putString("car_addr", bonded[which].address)
-                        .putString("car_name", names[which]).putBoolean("car_connected", false).apply()
+                        .putString("car_name", names[which]).remove("car_dismissed").remove("car_lost_at").apply()
                 } else {
                     prefs.edit().remove("car_addr").remove("car_name").putBoolean("car_connected", false).apply()
                 }

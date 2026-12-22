@@ -41,7 +41,7 @@ object Backup {
     private fun skip(k: String) = k.startsWith("wx_") || k.startsWith("sun_") || k.startsWith("crash_") ||
         k.startsWith("greet_") || k.startsWith("focus_start") || k.startsWith("focus_end") || k.startsWith("update_") ||
         k in setOf("mkt_data", "mkt_time", "last_error", "enso_pending", "unlock_until", "after_done",
-            "cal_asked", "car_connected", "car_snooze_until", "panel_widget_id", "panel_widget_label")
+            "cal_asked", "car_connected", "car_snooze_until", "car_dismissed", "car_lost_at", "panel_widget_id", "panel_widget_label")
 
     fun export(p: SharedPreferences): String = encode(p.all)
 

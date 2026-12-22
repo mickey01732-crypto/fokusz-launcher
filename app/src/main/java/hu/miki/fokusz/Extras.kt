@@ -1,8 +1,8 @@
 package hu.miki.fokusz
 
 import android.app.AlarmManager
-import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothProfile
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -137,31 +137,83 @@ object Chain {
 
 // ---------- autós mód (Bluetooth) ----------
 
+/**
+ * Autós mód: csak akkor él, ha az autó most tényleg csatlakozik (telefonálás vagy hang).
+ * A puszta Bluetooth-kapcsolat (ACL) nem elég: egy közeli, leállított autó is percenként fel-felkapcsolódik.
+ */
 object Car {
-    fun isOn(ctx: Context): Boolean {
-        val p = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
-        if (p.getString("car_addr", null) == null) return false
-        if (System.currentTimeMillis() < p.getLong("car_snooze_until", 0)) return false
-        return p.getBoolean("car_connected", false)
+    /** Ennyi szünet után számít új útnak, addig a „Nem vezetek” érvényben marad. */
+    const val NEW_TRIP_MS = 20 * 60_000L
+
+    fun address(ctx: Context): String? = prefs(ctx).getString("car_addr", null)
+
+    fun dismissed(ctx: Context): Boolean = prefs(ctx).getBoolean("car_dismissed", false)
+
+    fun dismiss(ctx: Context) = prefs(ctx).edit().putBoolean("car_dismissed", true).remove("car_lost_at").apply()
+
+    fun lost(ctx: Context, now: Long) = prefs(ctx).edit().putLong("car_lost_at", now).apply()
+
+    /** Új kapcsolódáskor: elég hosszú szünet után a „Nem vezetek” lejár. */
+    fun back(ctx: Context, now: Long) {
+        if (dismissed(ctx) && isNewTrip(prefs(ctx).getLong("car_lost_at", 0L), now))
+            prefs(ctx).edit().remove("car_dismissed").remove("car_lost_at").apply()
+    }
+
+    fun isNewTrip(lostAt: Long, now: Long) = lostAt > 0L && now - lostAt >= NEW_TRIP_MS
+
+    private fun prefs(ctx: Context) = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
+}
+
+/** Az élő Bluetooth-állapot: a rendszertől kérdezi, nem emlékezetből mondja. */
+class CarLink(ctx: Context, private val onChange: () -> Unit) {
+    private val app = ctx.applicationContext
+    private val adapter = app.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter
+    private val proxies = HashMap<Int, BluetoothProfile>()
+    private var opened = false
+    private var closed = false
+
+    private val listener = object : BluetoothProfile.ServiceListener {
+        override fun onServiceConnected(profile: Int, proxy: BluetoothProfile) {
+            if (closed) { adapter?.closeProfileProxy(profile, proxy); return }
+            proxies[profile] = proxy
+            onChange()
+        }
+        override fun onServiceDisconnected(profile: Int) { proxies.remove(profile); if (!closed) onChange() }
+    }
+
+    fun open() {
+        if (opened || closed || adapter == null) return
+        try {
+            val a = adapter.getProfileProxy(app, listener, BluetoothProfile.HEADSET)
+            val b = adapter.getProfileProxy(app, listener, BluetoothProfile.A2DP)
+            opened = a || b
+        } catch (_: Exception) {}
+    }
+
+    fun connected(address: String): Boolean = try {
+        adapter != null && adapter.isEnabled && proxies.values.any { p ->
+            p.connectedDevices.any { it.address == address }
+        }
+    } catch (_: Exception) { false } // nincs engedély vagy épp újraindul a Bluetooth: inkább ne jelenjen meg
+
+    fun close() {
+        closed = true
+        proxies.forEach { (k, v) -> try { adapter?.closeProfileProxy(k, v) } catch (_: Exception) {} }
+        proxies.clear()
     }
 }
 
+/** Csak a kapcsolat idejét jegyzi fel; azt, hogy látszik-e az autós felület, a CarLink dönti el. */
 class CarReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        val p = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
-        val addr = p.getString("car_addr", null) ?: return
+        val addr = Car.address(ctx) ?: return
+        @Suppress("DEPRECATION")
+        val dev: BluetoothDevice? = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
+        if (dev?.address != addr) return
         when (intent.action) {
-            BluetoothAdapter.ACTION_STATE_CHANGED -> {
-                if (intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1) == BluetoothAdapter.STATE_OFF)
-                    p.edit().putBoolean("car_connected", false).apply()
-            }
-            else -> {
-                @Suppress("DEPRECATION")
-                val dev: BluetoothDevice? = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
-                if (dev?.address != addr) return
-                val connected = intent.action == BluetoothDevice.ACTION_ACL_CONNECTED
-                p.edit().putBoolean("car_connected", connected).remove("car_snooze_until").apply()
-            }
+            BluetoothDevice.ACTION_ACL_CONNECTED -> Car.back(ctx, System.currentTimeMillis())
+            BluetoothDevice.ACTION_ACL_DISCONNECTED -> Car.lost(ctx, System.currentTimeMillis())
+            else -> return
         }
         ctx.sendBroadcast(Intent("hu.miki.fokusz.CAR_CHANGED").setPackage(ctx.packageName))
     }
