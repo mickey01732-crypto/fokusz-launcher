@@ -24,7 +24,15 @@ class WorkoutUiTest {
     private val ctx: Context get() = ins.targetContext
     private val prefs get() = ctx.getSharedPreferences("fokusz", Context.MODE_PRIVATE)
     private val today = LocalDate.now()
-    private lateinit var act: MainActivity
+    /** Mindig az élő példány: a rendszer indulás után újraépítheti a képernyőt. */
+    private val act: MainActivity get() {
+        val m = androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance()
+        fun find() = m.getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED).filterIsInstance<MainActivity>().first()
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) return find()
+        var a: MainActivity? = null
+        ins.runOnMainSync { a = find() }
+        return a!!
+    }
 
     private fun sh(c: String) = ins.uiAutomation.executeShellCommand(c).let { android.os.ParcelFileDescriptor.AutoCloseInputStream(it).readBytes().decodeToString() }
 
@@ -36,8 +44,8 @@ class WorkoutUiTest {
 
     private fun launch(days: Map<LocalDate, String> = emptyMap(), extra: (android.content.SharedPreferences.Editor) -> Unit = {}) {
         prefs.edit().putString("wo_days", WorkoutLog(days.mapKeys { it.key.toString() }).encode()).also(extra).commit()
-        act = ins.startActivitySync(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) as MainActivity
-        Thread.sleep(1200)
+        ins.startActivitySync(Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        Thread.sleep(2000)
         ui { all().firstOrNull { it.isShown && it is TextView && it.text.startsWith("Koppints") }; call("hideGreet") }
         Thread.sleep(300)
     }
@@ -109,7 +117,7 @@ class WorkoutUiTest {
         // az activity újraépül: ugyanott folytatja
         val c = left(); ui { act.recreate() }; Thread.sleep(3000)
         assertEquals("nap nem pipálódott", 0, WorkoutLog.decode(prefs.getString("wo_days", null)).total)
-        assertNotNull(prefs.getString("wo_run", null)); assertTrue(c > 0)
+        assertTrue(left() in c - 6..c); has("kör a 3-ból")
     }
     @Suppress("UNCHECKED_CAST") private fun <T> ui_field(n: String): T = MainActivity::class.java.getDeclaredField(n).apply { isAccessible = true }.get(act) as T
 

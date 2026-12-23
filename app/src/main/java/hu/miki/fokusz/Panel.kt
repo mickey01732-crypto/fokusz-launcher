@@ -106,7 +106,9 @@ object Market {
                 if (Math.floorDiv(ts.getLong(i) + off, 86_400L) < day) return cl.getDouble(i)
             }
         }
-        return meta.optDouble("previousClose", Double.NaN)
+        // a BUX-ra csak a mai nap érkezik; ilyenkor a chartPreviousClose valóban az előző záró
+        val single = ts != null && ts.length() == 1
+        return meta.optDouble("previousClose", if (single) meta.optDouble("chartPreviousClose", Double.NaN) else Double.NaN)
     }
 
     fun fmt(q: Quote): String {
