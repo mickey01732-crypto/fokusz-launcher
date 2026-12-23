@@ -280,7 +280,7 @@ class WorkoutUi(
             body.addView(levels, lp(MATCH_PARENT).apply { topMargin = dp(18); bottomMargin = dp(4) })
             for (e in Workout.exercises(kind)) exercise(body, e.name, e.hints[level()])
         }
-        body.addView(label(Workout.WARNING, 16f, fItal, MainActivity.ROSE).apply { setLineSpacing(0f, 1.1f) }, lp().apply { topMargin = dp(18); bottomMargin = dp(12) })
+        body.addView(label(Workout.WARNING, 16f, fItal, MainActivity.ROSE).apply { setLineSpacing(0f, 1.1f) }, lp().apply { topMargin = dp(14); bottomMargin = dp(4) })
         val foot = LinearLayout(act)
         foot.addView(button("Indítás, 15 perc", filled = true) { start() }, LinearLayout.LayoutParams(0, dp(56), 1.7f))
         foot.addView(button("Napló") { month = YearMonth.now(); showLog() }, LinearLayout.LayoutParams(0, dp(56), 1f).apply { marginStart = dp(8) })
@@ -288,7 +288,7 @@ class WorkoutUi(
     }
 
     private fun exercise(box: LinearLayout, name: String, hint: String) {
-        box.addView(label(name, 24f, fMed, MainActivity.INK), lp(MATCH_PARENT).apply { topMargin = dp(16) })
+        box.addView(label(name, 24f, fMed, MainActivity.INK), lp(MATCH_PARENT).apply { topMargin = dp(13) })
         box.addView(label(hint, 17f, fMed, MainActivity.MUTED), lp(MATCH_PARENT).apply { topMargin = dp(4) })
     }
 

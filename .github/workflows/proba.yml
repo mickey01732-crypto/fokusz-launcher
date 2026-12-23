@@ -28,6 +28,6 @@ jobs:
           script: bash proba/run.sh
       - if: always()
         run: |
-          mkdir -p out; find app/build -name "*.png" -path "*additional*" -exec cp {} out/ \; ; cp app/build/outputs/androidTest-results/connected/release/*.xml out/ ; cp -r app/build/outputs/androidTest-results out/res; cd out && git init -q && git checkout -q -b proba-kepek && git add -A
+          mkdir -p out; for r in 5d 1mo; do curl -s -A 'Mozilla/5.0' "https://query1.finance.yahoo.com/v8/finance/chart/%5EBUX.BD?range=$r&interval=1d" > out/bux-$r.json; done; find app/build -name "*.png" -path "*additional*" -exec cp {} out/ \; ; cp app/build/outputs/androidTest-results/connected/release/*.xml out/ ; cp -r app/build/outputs/androidTest-results out/res; cd out && git init -q && git checkout -q -b proba-kepek && git add -A
           git -c user.name=proba -c user.email=proba@local commit -qm kepek
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" proba-kepek
