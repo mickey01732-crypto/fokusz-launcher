@@ -423,6 +423,10 @@ class WorkoutUi(
         val total = steps.sumOf { it.sec }
         val rem = ((total * 1000L - pos + 999) / 1000).toInt().coerceAtLeast(0)
         set(rLeft, "még %d:%02d".format(rem / 60, rem % 60))
+        // a csík másodpercenként egyszer lép, hogy ne rajzoljon fölöslegesen
+        val key = "$i|$left|${r.paused}"
+        if (rBar.tag == key) return
+        rBar.tag = key
         val done = (pos / (total * 1000f)).coerceIn(0f, 1f)
         (rBar.layoutParams as LinearLayout.LayoutParams).weight = done
         (rRest.layoutParams as LinearLayout.LayoutParams).weight = 1f - done

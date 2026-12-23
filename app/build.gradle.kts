@@ -14,9 +14,12 @@ android {
         applicationId = "hu.miki.fokusz"
         minSdk = 31
         targetSdk = 34
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = runNumber
         versionName = "1.1.$runNumber"
     }
+
+    testBuildType = "release"
 
     signingConfigs {
         create("fokusz") {
@@ -48,6 +51,9 @@ android {
 }
 
 dependencies {
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:core:1.6.1")
+    androidTestImplementation("junit:junit:4.13.2")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }
