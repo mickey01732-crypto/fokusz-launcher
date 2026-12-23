@@ -238,6 +238,7 @@ class MainActivity : Activity() {
         buildCar()
         buildGreet()
         buildBreath()
+        workout = WorkoutUi(this, prefs, fMed, fSemi, fItal) { workoutChanged() }
         buildPanel()
         val full = FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
         root.addView(home, full)
@@ -257,14 +258,15 @@ class MainActivity : Activity() {
         root.addView(csend, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(note, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(panel, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        root.addView(workout.layer, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(car, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(pause, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(breath, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         root.addView(greet, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
 
         root.canSwipeUp = { homeIdle() }
-        root.canSwipeDown = { !drawerOpen && pause.visibility != View.VISIBLE && note.visibility != View.VISIBLE }
-        root.canSwipeLeft = { homeIdle() || panel.visibility == View.VISIBLE }
+        root.canSwipeDown = { !drawerOpen && pause.visibility != View.VISIBLE && note.visibility != View.VISIBLE && !workout.visible }
+        root.canSwipeLeft = { homeIdle() || (panel.visibility == View.VISIBLE && !workout.visible) }
         root.canSwipeRight = { homeIdle() }
         root.onSwipeRight = { openPanel() }
         root.onSwipeUp = { openDrawer() }
@@ -281,6 +283,7 @@ class MainActivity : Activity() {
             pause.setPadding(dp(36), bars.top + dp(48), dp(36), bars.bottom + dp(48))
             note.setPadding(dp(36), bars.top + dp(56), dp(36), maxOf(bars.bottom, ime.bottom) + dp(24))
             panel.setPadding(dp(36), bars.top + dp(56), dp(36), bars.bottom + dp(32))
+            workout.layer.setPadding(dp(32), bars.top + dp(28), dp(32), maxOf(bars.bottom, ime.bottom) + dp(24))
             greet.setPadding(dp(36), bars.top + dp(56), dp(36), bars.bottom + dp(40))
             breath.setPadding(dp(36), bars.top + dp(56), dp(36), bars.bottom + dp(40))
             insets
@@ -288,6 +291,7 @@ class MainActivity : Activity() {
         setContentView(root)
         safe("panelWidget") { panelWidget.attach() }
         safe("focusRecover") { Focus.recover(this) }
+        safe("workoutRestore") { workout.restore() }
         // a rendszersáv ikonjainak színe csak a felület elkészülte után állítható
         try {
             val bars = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
@@ -337,7 +341,9 @@ class MainActivity : Activity() {
         askCalendarOnce()
         handler.removeCallbacks(focusTick)
         handler.post(focusTick)
-        safe("greet") { maybeGreet() }
+        stoppedOnce = false
+        safe("workoutResume") { workout.refresh() }
+        if (!workout.visible) safe("greet") { maybeGreet() }
         safe("entrance") { playEntrance() }
     }
 
@@ -518,6 +524,7 @@ class MainActivity : Activity() {
     override fun onDestroy() {
         bg.shutdownNow()
         carLink.close()
+        if (::workout.isInitialized) workout.close()
         super.onDestroy()
     }
 
@@ -549,6 +556,8 @@ class MainActivity : Activity() {
         hidePanel()
         hideGreet()
         closeDrawer()
+        // más appból visszatérve a futó edzés az első; a kezdőképernyőről nyomva félreteszi, de fut tovább
+        if (workout.running && stoppedOnce) workout.reopen() else if (workout.visible) workout.hide()
     }
 
     @Deprecated("Deprecated in Java")
@@ -559,6 +568,7 @@ class MainActivity : Activity() {
             breath.visibility == View.VISIBLE -> stopBreath(startFocus = false)
             pause.visibility == View.VISIBLE -> hidePause()
             car.visibility == View.VISIBLE -> Unit
+            workout.visible -> workout.back()
             note.visibility == View.VISIBLE -> hideNote()
             panel.visibility == View.VISIBLE -> hidePanel()
             drawerOpen -> closeDrawer()
@@ -671,6 +681,14 @@ class MainActivity : Activity() {
         }
         home.addView(carChip, lp(MATCH_PARENT))
 
+        workoutChip = label("Az edzés fut ›", 17f, fMed, GOLD).apply {
+            minHeight = dp(40)
+            gravity = Gravity.CENTER_VERTICAL
+            visibility = View.GONE
+            setOnClickListener { workout.reopen() }
+        }
+        home.addView(workoutChip, lp(MATCH_PARENT))
+
         home.addView(View(this).apply { setBackgroundColor(GOLD) },
             LinearLayout.LayoutParams(dp(40), dp(1)).apply { topMargin = dp(16); bottomMargin = dp(10) })
 
@@ -721,7 +739,7 @@ class MainActivity : Activity() {
     }
 
     private fun homeIdle() = !drawerOpen && csend.visibility != View.VISIBLE && car.visibility != View.VISIBLE &&
-        greet.visibility != View.VISIBLE && breath.visibility != View.VISIBLE &&
+        !workout.visible && greet.visibility != View.VISIBLE && breath.visibility != View.VISIBLE &&
         pause.visibility != View.VISIBLE && note.visibility != View.VISIBLE && panel.visibility != View.VISIBLE
 
     // ---------- naptár ----------
@@ -1158,6 +1176,11 @@ class MainActivity : Activity() {
             }
         }
 
+        // reggeli edzés: a hírek és a piac között
+        body.addView(workout.card, lp(MATCH_PARENT))
+        workoutDivider = View(this).apply { setBackgroundColor(DIVIDER) }
+        body.addView(workoutDivider, LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(24); bottomMargin = dp(24) })
+
         body.addView(label("PIAC", 13f, fSemi, GOLD).apply {
             letterSpacing = 0.23f
             minHeight = dp(32)
@@ -1203,6 +1226,18 @@ class MainActivity : Activity() {
         }
         actions.addView(bookAll, lp())
         panel.addView(actions, lp(MATCH_PARENT))
+    }
+
+    private lateinit var workout: WorkoutUi
+    private lateinit var workoutDivider: View
+    private lateinit var workoutChip: TextView
+    private var stoppedOnce = false
+
+    /** A félretett, de futó edzés egy arany sorral jelzi magát a kezdőképernyőn. */
+    private fun workoutChanged() {
+        if (!::workout.isInitialized || !::workoutChip.isInitialized) return
+        workoutChip.visibility = if (workout.running && !workout.visible) View.VISIBLE else View.GONE
+        rowsChanged()
     }
 
     private lateinit var panelWidget: PanelWidget
@@ -1326,11 +1361,16 @@ class MainActivity : Activity() {
     }
 
     override fun onStop() {
+        stoppedOnce = true
         if (::panelWidget.isInitialized) panelWidget.stop()
         super.onStop()
     }
 
     private fun openPanel() {
+        val w = if (shown("workout")) View.VISIBLE else View.GONE
+        workout.card.visibility = w
+        workoutDivider.visibility = w
+        workout.refresh()
         renderMarket()
         renderBook()
         Market.refresh(this, force = false) { runOnUiThread { renderMarket() } }
@@ -1708,6 +1748,7 @@ class MainActivity : Activity() {
         "sun" to "A nap íve",
         "charge" to "Töltés: arany varrat",
         "after" to "„Hogy ment?” esemény után",
+        "workout" to "Reggeli edzés a panelen",
     )
 
     private fun shown(key: String) = prefs.getBoolean("show_$key", true)
@@ -1723,7 +1764,7 @@ class MainActivity : Activity() {
 
     /** Ha egy sor megjelent vagy eltűnt, a helyszűke miatt elrejtett sorok újra esélyt kapnak. */
     private fun rowsChanged() {
-        val k = "${eventText.visibility}|${afterText.visibility}|${batteryText.visibility}|${carChip.visibility}"
+        val k = "${eventText.visibility}|${afterText.visibility}|${batteryText.visibility}|${carChip.visibility}|${workoutChip.visibility}"
         if (k == rowsKey) return
         rowsKey = k
         squeezeSaying = false

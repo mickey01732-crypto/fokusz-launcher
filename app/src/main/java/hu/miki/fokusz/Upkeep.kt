@@ -40,7 +40,7 @@ object Backup {
     /** Gyorsítótár, pillanatnyi állapot és ehhez a telefonhoz kötött azonosítók: nem kerülnek a mentésbe. */
     private fun skip(k: String) = k.startsWith("wx_") || k.startsWith("sun_") || k.startsWith("crash_") ||
         k.startsWith("greet_") || k.startsWith("focus_start") || k.startsWith("focus_end") || k.startsWith("update_") ||
-        k in setOf("mkt_data", "mkt_time", "last_error", "enso_pending", "unlock_until", "after_done",
+        k in setOf("mkt_data", "mkt_time", "wo_run", "last_error", "enso_pending", "unlock_until", "after_done",
             "cal_asked", "car_connected", "car_snooze_until", "car_dismissed", "car_active_at", "car_lost_at", "panel_widget_id", "panel_widget_label")
 
     fun export(p: SharedPreferences): String = encode(p.all)
@@ -83,10 +83,13 @@ object Backup {
         return out
     }
 
+    /** Az edzésnapló előtti mentés ne törölje a mostani naplót: abban még nem is lehetett. */
+    fun keep(k: String, m: Map<String, Any>) = k.startsWith("wo_") && m.keys.none { it.startsWith("wo_") }
+
     fun import(p: SharedPreferences, text: String): Int {
         val m = decode(text)
         val e = p.edit()
-        for (k in p.all.keys) if (!skip(k) && k !in m) e.remove(k)
+        for (k in p.all.keys) if (!skip(k) && k !in m && !keep(k, m)) e.remove(k)
         for ((k, v) in m) {
             @Suppress("UNCHECKED_CAST")
             when (v) {

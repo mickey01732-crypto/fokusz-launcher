@@ -35,7 +35,7 @@ jobs:
       - name: APK építése
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
-        run: gradle :app:assembleRelease --no-daemon --stacktrace
+        run: gradle :app:testReleaseUnitTest :app:assembleRelease --no-daemon --stacktrace
 
       - name: Átnevezés
         run: cp app/build/outputs/apk/release/app-release.apk fokusz-launcher.apk
