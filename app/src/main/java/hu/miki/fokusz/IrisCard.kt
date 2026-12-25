@@ -130,7 +130,7 @@ class IrisLocal(private val prefs: SharedPreferences) {
 class IrisCard(
     private val act: Activity, private val prefs: SharedPreferences,
     private val fMed: Typeface, private val fSemi: Typeface, private val fItal: Typeface,
-    private val onCall: (IrisCall) -> Unit, private val onSend: () -> Unit,
+    private val onCall: (IrisCall) -> Unit, private val onSend: () -> Unit, private val onProblem: () -> Unit,
 ) {
     val view = LinearLayout(act).apply { orientation = LinearLayout.VERTICAL }
     private val local = IrisLocal(prefs)
@@ -186,7 +186,7 @@ class IrisCard(
                 }, lp(MATCH_PARENT))
             }
             else -> rows.addView(label(problem ?: if (s == null) "Az IRIS még nem küldött adatot." else "Mára nincs visszahívás.",
-                18f, fItal, MainActivity.MUTED).apply { setLineSpacing(0f, 1.1f) }, lp(MATCH_PARENT).apply { topMargin = dp(8) })
+                18f, fItal, MainActivity.MUTED).apply { setLineSpacing(0f, 1.1f); if (problem != null) setOnClickListener { onProblem() } }, lp(MATCH_PARENT).apply { topMargin = dp(8) })
         }
         foot.text = s?.let { IrisState.footer(it.todos, it.game) } ?: ""
         foot.visibility = if (foot.text.isEmpty()) View.GONE else View.VISIBLE

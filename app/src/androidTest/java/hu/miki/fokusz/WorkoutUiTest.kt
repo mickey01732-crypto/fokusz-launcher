@@ -220,6 +220,9 @@ class WorkoutUiTest {
     @Test fun j_iris_varakozas() {
         dropCalendars(); launch(); swipeNote(); type("Naptár nélkül is megmarad"); tap("Mentés az IRIS-be"); Thread.sleep(1500); shot("26-nincs-naptar")
         assertEquals(1, Iris.queue(ctx).size)
+        // a naptár később jön le: magától kimegy, újranyitás nélkül
+        val late = calendar("Iris ", 0, 1); assertTrue(Iris.seen(ctx).contains("Iris")); Thread.sleep(22_000); assertEquals(0, Iris.queue(ctx).size); assertEquals(1, events(late).size)
+        dropCalendars(); launch { it.putString("iris_out", "[]") }; swipeNote(); type("Még egy"); tap("Mentés az IRIS-be"); Thread.sleep(1500); assertEquals(1, Iris.queue(ctx).size)
         val iris = calendar("IRIS", 0, 0)
         launch(); Thread.sleep(1000); assertEquals(1, Iris.queue(ctx).size); assertEquals(0, events(iris).size)
         swipeNote(); has("1 elem vár küldésre. Kapcsold be az IRIS naptár szinkronját a Google Naptár beállításaiban."); shot("27-nincs-szinkron"); fits()

@@ -127,7 +127,7 @@ object Iris {
     enum class Result(val problem: String?) {
         SENT(null),
         NO_PERMISSION("Engedélyezd a Fókusznak a naptárat a telefon beállításaiban."),
-        NO_CALENDAR("Nem találom az IRIS nevű naptárat a telefonon. Nézd meg a Google Naptárban, hogy megvan-e."),
+        NO_CALENDAR("Az IRIS naptár még nem jött le a telefonra. Kértem a szinkront. Ha pár perc múlva sincs meg: Google Naptár, Beállítások, IRIS, Szinkronizálás be."),
         NOT_SYNCED("Kapcsold be az IRIS naptár szinkronját a Google Naptár beállításaiban."),
         ERROR("A naptár most nem fogadta el, később újra próbálom."),
     }
@@ -166,6 +166,37 @@ object Iris {
 
     private class Cal(val id: Long, val account: String, val synced: Boolean)
 
+    private fun named(s: String?) = s?.trim().equals(CALENDAR, ignoreCase = true)
+
+    /** Új naptár csak szinkron után jelenik meg a telefonon, ezért ha hiányzik, minden Google-fiókra kérünk egyet. */
+    private fun syncAll(ctx: Context) {
+        val now = System.currentTimeMillis()
+        if (now - askedAll < 60_000L) return
+        askedAll = now
+        accounts(ctx).forEach { sync(it) }
+    }
+    private var askedAll = 0L
+
+    private fun accounts(ctx: Context): Set<String> = try {
+        val out = LinkedHashSet<String>()
+        ctx.contentResolver.query(CalendarContract.Calendars.CONTENT_URI, arrayOf(CalendarContract.Calendars.ACCOUNT_NAME),
+            "${CalendarContract.Calendars.ACCOUNT_TYPE} = 'com.google'", null, null)?.use { while (it.moveToNext()) it.getString(0)?.let { a -> out += a } }
+        out
+    } catch (_: Exception) { emptySet() }
+
+    /** Mit lát a telefon: fiókonként a naptárak, hogy kiderüljön, mi hiányzik. */
+    fun seen(ctx: Context): String = try {
+        val by = LinkedHashMap<String, MutableList<String>>()
+        ctx.contentResolver.query(CalendarContract.Calendars.CONTENT_URI, arrayOf(CalendarContract.Calendars.ACCOUNT_NAME,
+            CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, CalendarContract.Calendars.SYNC_EVENTS, CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL,
+            CalendarContract.Calendars.ACCOUNT_TYPE), null, null, null)?.use {
+            while (it.moveToNext()) by.getOrPut("${it.getString(0)} (${if (it.getString(4) == "com.google") "Google" else it.getString(4)})") { ArrayList() } +=
+                (it.getString(1) ?: "névtelen") + (if (it.getInt(2) == 1) "" else ", szinkron ki") + (if (it.getInt(3) >= 500) "" else ", csak olvasható")
+        }
+        if (by.isEmpty()) "A telefon egyetlen naptárat sem ad át a Fókusznak."
+        else by.entries.joinToString("\n\n") { (a, l) -> a + "\n" + l.joinToString("\n") { "– $it" } }
+    } catch (e: Exception) { "Nem olvasható: ${e.javaClass.simpleName}" }
+
     /** Szándékosan nem szűr láthatóságra: Miki telefonján az IRIS naptár rejtett. */
     private fun find(ctx: Context): Cal? {
         val c = CalendarContract.Calendars.CONTENT_URI
@@ -176,7 +207,7 @@ object Iris {
             "${CalendarContract.Calendars.ACCOUNT_TYPE} = 'com.google' AND " +
                 "${CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL} >= ${CalendarContract.Calendars.CAL_ACCESS_CONTRIBUTOR}",
             null, "${CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL} DESC, ${CalendarContract.Calendars._ID} ASC")?.use {
-            while (it.moveToNext()) if (it.getString(3) == CALENDAR || it.getString(4) == CALENDAR)
+            while (it.moveToNext()) if (named(it.getString(3)) || named(it.getString(4)))
                 out += Cal(it.getLong(0), it.getString(1), it.getInt(2) == 1)
         }
         return out.firstOrNull { it.synced } ?: out.firstOrNull()
@@ -188,14 +219,14 @@ object Iris {
         ctx.contentResolver.query(CalendarContract.Calendars.CONTENT_URI,
             arrayOf(CalendarContract.Calendars._ID, CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, CalendarContract.Calendars.NAME),
             null, null, null)?.use {
-            while (it.moveToNext()) if (it.getString(1) == CALENDAR || it.getString(2) == CALENDAR) out += it.getLong(0)
+            while (it.moveToNext()) if (named(it.getString(1)) || named(it.getString(2))) out += it.getLong(0)
         }
         out
     } catch (_: Exception) { emptyList() }
 
     private fun send(ctx: Context): Result {
         if (!canWrite(ctx)) return Result.NO_PERMISSION
-        val cal = find(ctx) ?: return Result.NO_CALENDAR
+        val cal = find(ctx) ?: run { syncAll(ctx); return Result.NO_CALENDAR }
         if (!cal.synced) return Result.NOT_SYNCED
         val q = queue(ctx)
         for ((id, json, created) in q) {
@@ -241,7 +272,7 @@ object Iris {
                     !cal.synced -> Result.NOT_SYNCED.problem
                     else -> null
                 }
-                if (cal == null) { done(null, problem, emptySet()); return@execute }
+                if (cal == null) { if (canRead(app)) syncAll(app); done(null, problem, emptySet()); return@execute }
                 var state: IrisState? = null
                 val up = HashSet<String>()
                 val waiting = queue(app).map { it.first }.toSet()

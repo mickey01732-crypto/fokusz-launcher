@@ -1186,7 +1186,7 @@ class MainActivity : Activity() {
         }
 
         // IRIS: mai visszahívások, a widget-hely alatt
-        irisCard = IrisCard(this, prefs, fMed, fSemi, fItal, { callBack(it) }, { flushIris(tell = true) })
+        irisCard = IrisCard(this, prefs, fMed, fSemi, fItal, { callBack(it) }, { flushIris(tell = true) }, { irisHelp() })
         body.addView(irisCard.view, lp(MATCH_PARENT))
         irisDivider = View(this).apply { setBackgroundColor(DIVIDER) }
         body.addView(irisDivider, LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(20); bottomMargin = dp(24) })
@@ -1245,6 +1245,7 @@ class MainActivity : Activity() {
 
     private lateinit var irisCard: IrisCard
     private lateinit var irisDivider: View
+    private var irisRetry = 0
     private var irisPending: IrisCall? = null
 
     /** Névjegy név szerint: egy találatnál hívás, többnél választó, különben a tárcsázó. */
@@ -1681,7 +1682,7 @@ class MainActivity : Activity() {
             setOnClickListener { saveNote() }
         }, lp())
         note.addView(save, lp(MATCH_PARENT).apply { topMargin = dp(6) })
-        irisStatus = label("", 16f, fItal, ROSE).apply { visibility = View.GONE; setLineSpacing(0f, 1.1f) }
+        irisStatus = label("", 16f, fItal, ROSE).apply { visibility = View.GONE; setOnClickListener { irisHelp() }; setLineSpacing(0f, 1.1f) }
         note.addView(irisStatus, lp(MATCH_PARENT).apply { topMargin = dp(10) })
 
         note.addView(label("LEGUTÓBBI", 13f, fSemi, MUTED2).apply { letterSpacing = 0.23f; noteRecent += this },
@@ -1808,6 +1809,9 @@ class MainActivity : Activity() {
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 irisResult = r
+                // a kért szinkron után magától újra megnézi
+                if (r == Iris.Result.NO_CALENDAR && irisRetry < 6) { irisRetry++; handler.postDelayed({ if (!isDestroyed) flushIris(tell = false) }, 20_000) }
+                else if (r == Iris.Result.SENT) irisRetry = 0
                 if (panel.visibility == View.VISIBLE) irisCard.refresh()
                 renderIrisStatus()
                 if (!tell) return@runOnUiThread
@@ -1815,11 +1819,18 @@ class MainActivity : Activity() {
                 // a tennivalót egyszer külön is kiírja, utána a jegyzet képernyőn marad ott
                 if (r.problem != null && r != Iris.Result.ERROR && prefs.getString("iris_warned", null) != r.name) {
                     AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setTitle("Megőriztem, később küldöm").setMessage(r.problem).setPositiveButton("Rendben", null).show()
+                        .setTitle("Megőriztem, később küldöm").setMessage(r.problem)
+                        .setPositiveButton("Rendben", null).setNeutralButton("Mit lát a telefon?") { _, _ -> irisHelp() }.show()
                 }
                 prefs.edit().apply { if (r == Iris.Result.SENT) remove("iris_warned") else putString("iris_warned", r.name) }.apply()
             }
         }
+    }
+
+    private fun irisHelp() {
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("A telefon naptárai").setMessage(Iris.seen(this)).setPositiveButton("Rendben", null)
+            .setNeutralButton("Újra") { _, _ -> flushIris(tell = Iris.queue(this).isNotEmpty()) }.show()
     }
 
     private fun renderIrisStatus() {
