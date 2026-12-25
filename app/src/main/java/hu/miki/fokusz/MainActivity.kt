@@ -281,7 +281,12 @@ class MainActivity : Activity() {
             drawer.setPadding(dp(36), bars.top + dp(40), dp(36), maxOf(bars.bottom, ime.bottom) + dp(20))
             csend.setPadding(dp(36), bars.top + dp(96), dp(36), bars.bottom + dp(48))
             pause.setPadding(dp(36), bars.top + dp(48), dp(36), bars.bottom + dp(48))
-            note.setPadding(dp(36), bars.top + dp(56), dp(36), maxOf(bars.bottom, ime.bottom) + dp(24))
+            // nyitott billentyűzetnél összehúzódik, hogy a mentés gomb mindig látszódjon
+            val typing = ime.bottom > bars.bottom
+            note.setPadding(dp(36), bars.top + dp(if (typing) 16 else 56), dp(36), maxOf(bars.bottom, ime.bottom) + dp(if (typing) 10 else 24))
+            noteInput.minLines = if (typing) 1 else 2
+            noteInput.maxLines = if (typing) 3 else 5
+            noteRecent.forEach { it.visibility = if (typing) View.GONE else View.VISIBLE }
             panel.setPadding(dp(36), bars.top + dp(56), dp(36), bars.bottom + dp(32))
             workout.layer.setPadding(dp(32), bars.top + dp(28), dp(32), maxOf(bars.bottom, ime.bottom) + dp(24))
             greet.setPadding(dp(36), bars.top + dp(56), dp(36), bars.bottom + dp(40))
@@ -1632,12 +1637,13 @@ class MainActivity : Activity() {
         irisStatus = label("", 16f, fItal, ROSE).apply { visibility = View.GONE; setLineSpacing(0f, 1.1f) }
         note.addView(irisStatus, lp(MATCH_PARENT).apply { topMargin = dp(10) })
 
-        note.addView(label("LEGUTÓBBI", 13f, fSemi, MUTED2).apply { letterSpacing = 0.23f },
+        note.addView(label("LEGUTÓBBI", 13f, fSemi, MUTED2).apply { letterSpacing = 0.23f; noteRecent += this },
             lp().apply { topMargin = dp(28); bottomMargin = dp(6) })
         noteList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         note.addView(ScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             addView(noteList, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            noteRecent += this
         }, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
     }
 
@@ -1681,6 +1687,7 @@ class MainActivity : Activity() {
     // ---------- küldés az IRIS-be ----------
 
     private val noteTypes = HashMap<IrisDraft.Type, TextView>()
+    private val noteRecent = ArrayList<View>()
     private lateinit var noteParsed: TextView
     private lateinit var noteEventText: TextView
     private lateinit var irisStatus: TextView

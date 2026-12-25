@@ -209,7 +209,7 @@ class WorkoutUiTest {
         assertTrue(Iris.queue(ctx).isEmpty())
         swipeNote(); tap("Visszahívás"); type("Kovács úr, ajánlat, csütörtök 14:00"); has("Kovács úr · ajánlat · "); has("14:00"); shot("24-visszahivas"); fits()
         tap("Mentés az IRIS-be"); Thread.sleep(1200)
-        swipeNote(); tap("Teendő"); type("Ajánlat kiküldése"); has("Ajánlat kiküldése · nincs határidő"); shot("25-teendo"); tap("Mentés az IRIS-be"); Thread.sleep(1200)
+        swipeNote(); tap("Teendő"); type("Ajánlat kiküldése"); has("Ajánlat kiküldése · nincs határidő"); shot("25-teendo"); fits(); tap("Mentés az IRIS-be"); Thread.sleep(1200)
         e = events(iris); assertEquals(listOf("jegyzet", "visszahivas", "teendo"), e.map { data(it).getString("tipus") })
         assertEquals("Kovács úr", data(e[1]).getString("nev")); assertEquals("14:00", data(e[1]).getString("ora"))
         // ha az IRIS törli, nem írja be újra
@@ -237,7 +237,7 @@ class WorkoutUiTest {
         assertNull(Agenda.recentlyEnded(ctx, 90 * 60_000L)); val n = System.currentTimeMillis()
         assertEquals(0, Agenda.begins(ctx, n - 86_400_000, n).size); assertNull(Agenda.between(ctx, n - 7_200_000, n))
         meeting(mine, "Kovács úr & Tsa", 10); launch(); Thread.sleep(800); has("Hogy ment? · Kovács úr & Tsa")
-        tap("Hogy ment? · Kovács úr & Tsa"); Thread.sleep(600); shot("28-hogy-ment"); tap("Mégse"); Thread.sleep(300); has("Hogy ment? · Kovács úr & Tsa")
+        tap("Hogy ment? · Kovács úr & Tsa"); Thread.sleep(600); shot("28-hogy-ment"); fits(); tap("Mégse"); Thread.sleep(300); has("Hogy ment? · Kovács úr & Tsa")
         tap("Hogy ment? · Kovács úr & Tsa"); type("Érdekli a nyugdíj"); tap("Mentés az IRIS-be"); Thread.sleep(1500)
         assertFalse(texts().any { it.contains("Hogy ment?") })
         val d = data(events(iris).last()); assertEquals("Érdekli a nyugdíj", d.getString("szoveg")); assertEquals("Kovács úr & Tsa", d.getString("esemeny")); assertEquals(Iris.day(n - 40 * 60_000L).toString(), d.getString("nap"))
