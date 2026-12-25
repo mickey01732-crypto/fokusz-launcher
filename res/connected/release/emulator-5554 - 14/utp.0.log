@@ -1,0 +1,97 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "hu.miki.fokusz"
+    test_package: "hu.miki.fokusz.test"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/hu.miki.fokusz/additional_test_output"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/apk/release/app-release.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/apk/androidTest/release/app-release-androidTest.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/apk/release/app-release.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/apk/androidTest/release/app-release-androidTest.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/hu.miki.fokusz/additional_test_output to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/01-kezdokepernyo.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/01-kezdokepernyo.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/02-kartya-ures.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/02-kartya-ures.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/05-terv.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/05-terv.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/06-bemelegites.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/06-bemelegites.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/07-munka.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/07-munka.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/08-piheno.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/08-piheno.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/09-hatter-utan.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/09-hatter-utan.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/10-felreteve.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/10-felreteve.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/11-megvolt.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/11-megvolt.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/12-hatralepo-kitores.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/12-hatralepo-kitores.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/13-kartya-felmero.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/13-kartya-felmero.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/14-plank.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/14-plank.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/15-urlap.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/15-urlap.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/16-felmero-megvolt.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/16-felmero-megvolt.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/17-kartya-hat-csik.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/17-kartya-hat-csik.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/18-fotorzsormester.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/18-fotorzsormester.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/19-naplo.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/19-naplo.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/20-felmerok.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/20-felmerok.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/21-vilagos-kartya.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/21-vilagos-kartya.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/22-vilagos-ora.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/22-vilagos-ora.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/23-jegyzet.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/23-jegyzet.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/24-visszahivas.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/24-visszahivas.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/25-teendo.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/25-teendo.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/26-nincs-naptar.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/26-nincs-naptar.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/27-nincs-szinkron.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/27-nincs-szinkron.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/28-hogy-ment.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/28-hogy-ment.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/29-vilagos-visszahivas.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/29-vilagos-visszahivas.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/30-iris-varja.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/30-iris-varja.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/31-iris-ures.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/31-iris-ures.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/32-iris-kartya.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/32-iris-kartya.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/33-iris-hivas-utan.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/33-iris-hivas-utan.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/34-iris-diszkret.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/34-iris-diszkret.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/35-iris-sajat.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/35-iris-sajat.png
+INFO: Copying /sdcard/Android/media/hu.miki.fokusz/additional_test_output/36-iris-vilagos.png to /home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/connected_android_test_additional_output/releaseAndroidTest/connected/emulator-5554 - 14/36-iris-vilagos.png
+INFO: Stop logcat streaming.
+INFO: Uninstalling hu.miki.fokusz for device emulator-5554.
+INFO: Uninstalling hu.miki.fokusz.test for device emulator-5554.
+SEVERE: Execute hu.miki.fokusz.WorkoutUiTest.a_kartya_gombjai: FAILED
+java.lang.AssertionError: java.lang.AssertionError: nincs: Felsőtest | [冬至 · Téli napforduló, péntek · december 25. · 5° borús, Telefon, Üzenetek, Naptár, Horizont, Waze, Claude, FÓKUSZ · BE]
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at hu.miki.fokusz.WorkoutUiTest.has(WorkoutUiTest.kt:59)
+at hu.miki.fokusz.WorkoutUiTest.a_kartya_gombjai(WorkoutUiTest.kt:88)
+
+java.lang.AssertionError: nincs: Felsőtest | [冬至 · Téli napforduló, péntek · december 25. · 5° borús, Telefon, Üzenetek, Naptár, Horizont, Waze, Claude, FÓKUSZ · BE]
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at hu.miki.fokusz.WorkoutUiTest.has(WorkoutUiTest.kt:59)
+at hu.miki.fokusz.WorkoutUiTest.a_kartya_gombjai(WorkoutUiTest.kt:88)
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.b_edzesora: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.c_vegig_es_kozos_naplo: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.d_magatol_is_vegiger: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.e_minden_gyakorlat_kifer: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.f_felmero: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.g_naplo_es_hosszu_nev: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.h_vilagos_tema: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.i_iris_kuldes: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.j_iris_varakozas: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.k_iris_hogy_ment: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.l_iris_vilagos: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.m_iris_kartya: PASSED
+INFO: Execute hu.miki.fokusz.WorkoutUiTest.n_iris_sajat_visszahivas: PASSED

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="hu.miki.fokusz.WorkoutUiTest" tests="14" failures="1" errors="0" skipped="0" time="291.391" timestamp="2026-12-25T09:29:39" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 14" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="a_kartya_gombjai" classname="hu.miki.fokusz.WorkoutUiTest" time="8.966">
+    <failure>java.lang.AssertionError: nincs: Felsőtest | [冬至 · Téli napforduló, péntek · december 25. · 5° borús, Telefon, Üzenetek, Naptár, Horizont, Waze, Claude, FÓKUSZ · BE]
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at hu.miki.fokusz.WorkoutUiTest.has(WorkoutUiTest.kt:59)
+at hu.miki.fokusz.WorkoutUiTest.a_kartya_gombjai(WorkoutUiTest.kt:88)
+</failure>
+  </testcase>
+  <testcase name="b_edzesora" classname="hu.miki.fokusz.WorkoutUiTest" time="46.47" />
+  <testcase name="c_vegig_es_kozos_naplo" classname="hu.miki.fokusz.WorkoutUiTest" time="11.957" />
+  <testcase name="d_magatol_is_vegiger" classname="hu.miki.fokusz.WorkoutUiTest" time="11.552" />
+  <testcase name="e_minden_gyakorlat_kifer" classname="hu.miki.fokusz.WorkoutUiTest" time="64.808" />
+  <testcase name="f_felmero" classname="hu.miki.fokusz.WorkoutUiTest" time="13.591" />
+  <testcase name="g_naplo_es_hosszu_nev" classname="hu.miki.fokusz.WorkoutUiTest" time="6.578" />
+  <testcase name="h_vilagos_tema" classname="hu.miki.fokusz.WorkoutUiTest" time="5.82" />
+  <testcase name="i_iris_kuldes" classname="hu.miki.fokusz.WorkoutUiTest" time="16.409" />
+  <testcase name="j_iris_varakozas" classname="hu.miki.fokusz.WorkoutUiTest" time="47.088" />
+  <testcase name="k_iris_hogy_ment" classname="hu.miki.fokusz.WorkoutUiTest" time="11.479" />
+  <testcase name="l_iris_vilagos" classname="hu.miki.fokusz.WorkoutUiTest" time="4.736" />
+  <testcase name="m_iris_kartya" classname="hu.miki.fokusz.WorkoutUiTest" time="21.492" />
+  <testcase name="n_iris_sajat_visszahivas" classname="hu.miki.fokusz.WorkoutUiTest" time="14.852" />
+</testsuite>

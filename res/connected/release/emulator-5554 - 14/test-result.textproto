@@ -1,0 +1,749 @@
+# 2026-12-25T09:29:39.294750854Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 14
+}
+test_status: FAILED
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "a_kartya_gombjai"
+    start_time {
+      seconds: 1798190687
+      nanos: 839000000
+    }
+    end_time {
+      seconds: 1798190696
+      nanos: 807000000
+    }
+  }
+  test_status: FAILED
+  error {
+    error_message: "java.lang.AssertionError: nincs: Fels\305\221test | [\345\206\254\350\207\263 \302\267 T\303\251li napfordul\303\263, p\303\251ntek \302\267 december 25. \302\267 5\302\260 bor\303\272s, Telefon, \303\234zenetek, Napt\303\241r, Horizont, Waze, Claude, F\303\223KUSZ \302\267 BE]\nat org.junit.Assert.fail(Assert.java:89)\nat org.junit.Assert.assertTrue(Assert.java:42)\nat hu.miki.fokusz.WorkoutUiTest.has(WorkoutUiTest.kt:59)\nat hu.miki.fokusz.WorkoutUiTest.a_kartya_gombjai(WorkoutUiTest.kt:88)\n"
+    error_type: "java.lang.AssertionError"
+    stack_trace: "java.lang.AssertionError: nincs: Fels\305\221test | [\345\206\254\350\207\263 \302\267 T\303\251li napfordul\303\263, p\303\251ntek \302\267 december 25. \302\267 5\302\260 bor\303\272s, Telefon, \303\234zenetek, Napt\303\241r, Horizont, Waze, Claude, F\303\223KUSZ \302\267 BE]\nat org.junit.Assert.fail(Assert.java:89)\nat org.junit.Assert.assertTrue(Assert.java:42)\nat hu.miki.fokusz.WorkoutUiTest.has(WorkoutUiTest.kt:59)\nat hu.miki.fokusz.WorkoutUiTest.a_kartya_gombjai(WorkoutUiTest.kt:88)\n"
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-a_kartya_gombjai.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "b_edzesora"
+    start_time {
+      seconds: 1798190697
+      nanos: 215000000
+    }
+    end_time {
+      seconds: 1798190743
+      nanos: 685000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-b_edzesora.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "c_vegig_es_kozos_naplo"
+    start_time {
+      seconds: 1798190743
+      nanos: 844000000
+    }
+    end_time {
+      seconds: 1798190755
+      nanos: 795000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-c_vegig_es_kozos_naplo.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "d_magatol_is_vegiger"
+    start_time {
+      seconds: 1798190756
+      nanos: 5000000
+    }
+    end_time {
+      seconds: 1798190767
+      nanos: 548000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-d_magatol_is_vegiger.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "e_minden_gyakorlat_kifer"
+    start_time {
+      seconds: 1798190767
+      nanos: 684000000
+    }
+    end_time {
+      seconds: 1798190832
+      nanos: 489000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-e_minden_gyakorlat_kifer.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "f_felmero"
+    start_time {
+      seconds: 1798190832
+      nanos: 817000000
+    }
+    end_time {
+      seconds: 1798190846
+      nanos: 405000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-f_felmero.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "g_naplo_es_hosszu_nev"
+    start_time {
+      seconds: 1798190846
+      nanos: 535000000
+    }
+    end_time {
+      seconds: 1798190853
+      nanos: 114000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-g_naplo_es_hosszu_nev.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "h_vilagos_tema"
+    start_time {
+      seconds: 1798190853
+      nanos: 242000000
+    }
+    end_time {
+      seconds: 1798190859
+      nanos: 61000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-h_vilagos_tema.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "i_iris_kuldes"
+    start_time {
+      seconds: 1798190859
+      nanos: 216000000
+    }
+    end_time {
+      seconds: 1798190875
+      nanos: 620000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-i_iris_kuldes.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "j_iris_varakozas"
+    start_time {
+      seconds: 1798190875
+      nanos: 833000000
+    }
+    end_time {
+      seconds: 1798190922
+      nanos: 919000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-j_iris_varakozas.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "k_iris_hogy_ment"
+    start_time {
+      seconds: 1798190923
+      nanos: 180000000
+    }
+    end_time {
+      seconds: 1798190934
+      nanos: 656000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-k_iris_hogy_ment.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "l_iris_vilagos"
+    start_time {
+      seconds: 1798190934
+      nanos: 918000000
+    }
+    end_time {
+      seconds: 1798190939
+      nanos: 657000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-l_iris_vilagos.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "m_iris_kartya"
+    start_time {
+      seconds: 1798190939
+      nanos: 860000000
+    }
+    end_time {
+      seconds: 1798190961
+      nanos: 350000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-m_iris_kartya.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "WorkoutUiTest"
+    test_package: "hu.miki.fokusz"
+    test_method: "n_iris_sajat_visszahivas"
+    start_time {
+      seconds: 1798190961
+      nanos: 611000000
+    }
+    end_time {
+      seconds: 1798190976
+      nanos: 461000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/logcat-hu.miki.fokusz.WorkoutUiTest-n_iris_sajat_visszahivas.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/fokusz-launcher/fokusz-launcher/app/build/outputs/androidTest-results/connected/release/emulator-5554 - 14/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

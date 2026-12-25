@@ -1,0 +1,486 @@
+12-25 09:25:43.639  4850  4868 I TestRunner: started: c_vegig_es_kozos_naplo(hu.miki.fokusz.WorkoutUiTest)
+12-25 09:25:43.645  1036  1098 W TileUtils: Found com.google.android.gms.auth.proximity.multidevice.SettingsMaterialNextActivity for intent Intent { act=com.android.settings.action.IA_SETTINGS } missing metadata
+12-25 09:25:43.648   831   914 D EGL_emulation: app_time_stats: avg=4194.73ms min=2.54ms max=8386.91ms count=2
+12-25 09:25:43.652   397  4320 D audioserver: FGS Logger Transaction failed
+12-25 09:25:43.652   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:43.653   397   593 D audioserver: -129
+12-25 09:25:43.654   397  4320 D audioserver: -129
+12-25 09:25:43.658   831   913 D SplashScreenView: Build android.window.SplashScreenView{a272748 V.E...... ......ID 0,0-0,0}
+12-25 09:25:43.658   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:25:43.658   831   913 D SplashScreenView: Branding: view: android.view.View{a53d9e1 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:25:43.665   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:43.666   397   593 D audioserver: -129
+12-25 09:25:43.669   397  4320 D audioserver: FGS Logger Transaction failed
+12-25 09:25:43.669   397  4320 D audioserver: -129
+12-25 09:25:43.672  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5ff1c04 in: DESTROYED
+12-25 09:25:43.672  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:25:43.675  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:25:43.675  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:25:43.675  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:25:43.679   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:25:43.683  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.683  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.683  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.684  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.684  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.684  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.685  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.685  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.685  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.685  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.685  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.685  1036  1036 D ActivityEmbeddingUtils: isEmbeddingActivityEnabled = true
+12-25 09:25:43.685  1036  1036 D TopLevelSettings: Start waiting observers
+12-25 09:25:43.690   521  1642 W InputManager-JNI: Input channel object '2493b1f hu.miki.fokusz/hu.miki.fokusz.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 09:25:43.719  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@3bfd96d in: PRE_ON_CREATE
+12-25 09:25:43.721  4850  4850 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 09:25:43.735  1036  1036 D TopLevelSettings: Stop waiting observers
+12-25 09:25:43.757  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@3bfd96d in: CREATED
+12-25 09:25:43.757  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@3bfd96d in: STARTED
+12-25 09:25:43.760  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@3bfd96d in: RESUMED
+12-25 09:25:43.766   334  5973 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-25 09:25:43.766   334  5974 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 09:25:43.767  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:25:43.771   334  5975 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 09:25:43.817   521   538 I ActivityTaskManager: Displayed hu.miki.fokusz/.MainActivity for user 0: +169ms
+12-25 09:25:43.819   334  5974 I resolv  : res_nsend: used send_dg 93 terrno: 0
+12-25 09:25:43.819   334  5974 I resolv  : doQuery: rcode=0, ancount=0, return value=93
+12-25 09:25:43.820   334  5975 I resolv  : res_nsend: used send_dg 44 terrno: 0
+12-25 09:25:43.820   334  5975 I resolv  : doQuery: rcode=0, ancount=1, return value=44
+12-25 09:25:43.822  4850  5972 D TrafficStats: tagSocket(88) with statsTag=0xffffffff, statsUid=-1
+12-25 09:25:43.834   521  1876 I ImeTracker: hu.miki.fokusz:14518563: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:25:43.834   521  1876 I ImeTracker: hu.miki.fokusz:14518563: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:25:43.836  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:25:43.836  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:25:43.836  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:25:43.836  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:25:43.836  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:25:43.933   831   912 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7b7a02
+12-25 09:25:43.934   521  1642 W InputManager-JNI: Input channel object 'bccce29 Splash Screen hu.miki.fokusz (client)' was disposed without first being removed with the input manager!
+12-25 09:25:43.970  1036  1036 D DashboardFragment: unregister observer: @63af3dc, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-25 09:25:43.980  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:25:43.981  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-25 09:25:43.981  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:25:44.868  4850  4873 D EGL_emulation: app_time_stats: avg=37.77ms min=25.56ms max=61.43ms count=27
+12-25 09:25:45.905  4850  4873 D EGL_emulation: app_time_stats: avg=42.96ms min=22.14ms max=54.39ms count=24
+12-25 09:25:45.922  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-25 09:25:46.307   340  5076 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 952000
+12-25 09:25:46.897  5397  5397 I NearbySharing: SharingTileService destroyed [CONTEXT service_id=194 ]
+12-25 09:25:46.900   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:46.900   397   415 D audioserver: -129
+12-25 09:25:46.903   397   415 D AF::TrackHandle: OpPlayAudio: track:64 usage:1 not muted
+12-25 09:25:46.905   397   415 D AF::TrackHandle: OpPlayAudio: track:65 usage:1 not muted
+12-25 09:25:46.907   397   415 D AF::TrackHandle: OpPlayAudio: track:66 usage:1 not muted
+12-25 09:25:46.909   397   415 D AF::TrackHandle: OpPlayAudio: track:67 usage:1 not muted
+12-25 09:25:46.911   397  1682 D audioserver: FGS Logger Transaction failed
+12-25 09:25:46.911   397  1682 D audioserver: -129
+12-25 09:25:46.940  4850  4873 D EGL_emulation: app_time_stats: avg=64.11ms min=28.05ms max=237.52ms count=16
+12-25 09:25:46.948   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(33)
+12-25 09:25:47.061   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.061   397   506 D audioserver: -129
+12-25 09:25:47.164   397  1682 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.164   397  1682 D audioserver: -129
+12-25 09:25:47.164   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.164   397   415 D audioserver: -129
+12-25 09:25:47.302  5397  5483 D TrafficStats: tagSocket(82) with statsTag=0x30001803, statsUid=-1
+12-25 09:25:47.401   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.401   397   506 D audioserver: -129
+12-25 09:25:47.420   397  1682 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.420   397  1682 D audioserver: -129
+12-25 09:25:47.447   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.447   397   506 D audioserver: -129
+12-25 09:25:47.450  1598  1598 V ContactsProvider: Scheduled notifyChange started.
+12-25 09:25:47.453  1020  1020 D BluetoothPbapService:  onChange on contact uri
+12-25 09:25:47.475  1020  5989 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-25 09:25:47.488  5343  5914 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+12-25 09:25:47.490  5343  5732 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+12-25 09:25:47.533  1573  3576 I IPCThreadState: oneway function results for code 2 on binder at 0x72b7b3ad4130 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-25 09:25:47.650   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.650   397   506 D audioserver: -129
+12-25 09:25:47.670   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.670   397   593 D audioserver: -129
+12-25 09:25:47.780   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 09:25:47.900   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.900   397   506 D audioserver: -129
+12-25 09:25:47.922   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.923   397   593 D audioserver: -129
+12-25 09:25:47.924   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:47.924   397   593 D audioserver: -129
+12-25 09:25:47.941  4850  4873 D EGL_emulation: app_time_stats: avg=140.25ms min=7.25ms max=254.21ms count=7
+12-25 09:25:48.149   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.149   397   506 D audioserver: -129
+12-25 09:25:48.176   397  1682 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.176   397  1682 D audioserver: -129
+12-25 09:25:48.421   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.421   397   506 D audioserver: -129
+12-25 09:25:48.428   397  1682 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.428   397  1682 D audioserver: -129
+12-25 09:25:48.499  5397  5995 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-25 09:25:48.507  5397  5995 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-25 09:25:48.512  5397  5995 I GmsDebugLogger: [73] 1801
+12-25 09:25:48.515  5397  5995 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-25 09:25:48.515  5397  5995 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-25 09:25:48.517  5397  5995 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-25 09:25:48.517  5397  5995 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-25 09:25:48.518  5397  5921 W Vision  : Request for optional module download of ocr failed. Request again.
+12-25 09:25:48.518  5397  5921 W Vision  : Would have logged:
+12-25 09:25:48.518  5397  5921 W Vision  : # dsae@37884fe7
+12-25 09:25:48.518  5397  5921 I Vision  : Schedule retrying download ocr at 138989 with backoff 20 seconds
+12-25 09:25:48.670   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.670   397   506 D audioserver: -129
+12-25 09:25:48.681   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.681   397   415 D audioserver: -129
+12-25 09:25:48.920   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.920   397   506 D audioserver: -129
+12-25 09:25:48.933   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:48.933   397   415 D audioserver: -129
+12-25 09:25:48.958  4850  4873 D EGL_emulation: app_time_stats: avg=124.97ms min=6.38ms max=261.32ms count=8
+12-25 09:25:49.169   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.169   397   506 D audioserver: -129
+12-25 09:25:49.186   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.186   397   415 D audioserver: -129
+12-25 09:25:49.418   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.419   397   506 D audioserver: -129
+12-25 09:25:49.439   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.439   397   415 D audioserver: -129
+12-25 09:25:49.668   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.668   397   506 D audioserver: -129
+12-25 09:25:49.691   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.691   397   415 D audioserver: -129
+12-25 09:25:49.940   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.940   397   506 D audioserver: -129
+12-25 09:25:49.943   397  5964 D audioserver: FGS Logger Transaction failed
+12-25 09:25:49.943   397  5964 D audioserver: -129
+12-25 09:25:49.971  4850  4873 D EGL_emulation: app_time_stats: avg=112.45ms min=8.75ms max=241.38ms count=9
+12-25 09:25:50.189   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.189   397   506 D audioserver: -129
+12-25 09:25:50.198   397  5964 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.198   397  5964 D audioserver: -129
+12-25 09:25:50.438   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.438   397   506 D audioserver: -129
+12-25 09:25:50.448   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.448   397   593 D audioserver: -129
+12-25 09:25:50.479  1035  1035 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-25 09:25:50.481  1020  1020 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 09:25:50.482  1020  1020 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-25 09:25:50.484  1035  1035 D CarrierSvcBindHelper: No carrier app for: 0
+12-25 09:25:50.485   521   622 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-25 09:25:50.489   833   859 I PermissionControllerServiceImpl: Updating user sensitive for uid 10155
+12-25 09:25:50.491  1035  1334 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-25 09:25:50.495   831   915 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-25 09:25:50.498   831   831 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-25 09:25:50.499   831   915 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-25 09:25:50.500   831   915 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-25 09:25:50.500   831   915 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-25 09:25:50.501   831   915 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-25 09:25:50.501   831   915 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-25 09:25:50.501   831   915 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-25 09:25:50.501   831   915 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-25 09:25:50.502   831   915 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-25 09:25:50.502   831   915 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-25 09:25:50.503   831   915 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-25 09:25:50.504   521   547 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-25 09:25:50.504   521   547 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-25 09:25:50.506  1573  1573 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-25 09:25:50.506  1573  2780 I AiAiEcho: AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-25 09:25:50.506  1573  2780 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-25 09:25:50.688   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.688   397   506 D audioserver: -129
+12-25 09:25:50.700   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.700   397   415 D audioserver: -129
+12-25 09:25:50.937   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.937   397   506 D audioserver: -129
+12-25 09:25:50.952   397  5964 D audioserver: FGS Logger Transaction failed
+12-25 09:25:50.952   397  5964 D audioserver: -129
+12-25 09:25:50.971  4850  4873 D EGL_emulation: app_time_stats: avg=142.87ms min=11.18ms max=249.20ms count=7
+12-25 09:25:50.977  4095  4226 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@9fe9d6a
+12-25 09:25:50.998  5397  5449 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-25 09:25:51.008  5343  5369 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-25 09:25:51.010  5343  5369 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-25 09:25:51.018  5343  6008 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-25 09:25:51.020  5397  5520 I Icing   : Usage reports ok 2, Failed Usage reports 0, indexed 0, rejected 0
+12-25 09:25:51.022  5397  5520 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-25 09:25:51.025  5397  5520 I Icing   : Indexing done com.google.android.gms-apps
+12-25 09:25:51.025  5343  6008 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-25 09:25:51.032  5397  5449 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=null serviceId=30
+12-25 09:25:51.038  5397  5520 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-25 09:25:51.186   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.187   397   506 D audioserver: -129
+12-25 09:25:51.205   397  5964 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.205   397  5964 D audioserver: -129
+12-25 09:25:51.436   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.436   397   506 D audioserver: -129
+12-25 09:25:51.455   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.455   397   593 D audioserver: -129
+12-25 09:25:51.685   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.685   397   506 D audioserver: -129
+12-25 09:25:51.695  1765  2437 W A       : Batch timed out; batchId=1 taskId=-1000006
+12-25 09:25:51.708   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.708   397   593 D audioserver: -129
+12-25 09:25:51.709  1765  1820 I earchbox:search: JIT allocated 66KB for compiled code of com.google.android.apps.gsa.s.h com.google.android.apps.gsa.s.h.a(int)
+12-25 09:25:51.720  1765  2425 I A       : NGA Sync: MDD Task: MDD.CHARGING.PERIODIC.TASK done.
+12-25 09:25:51.721  1765  2425 I A       : NGA Sync: isNgaSyncEnabled: false; enableFileGroupPopulator: false; requiresMddAssets: false
+12-25 09:25:51.721  1765  2285 I A       : Refresh account policy.
+12-25 09:25:51.726  1765  2521 W SearchServiceCore: Abort, client detached.
+12-25 09:25:51.726  1765  2521 W SearchServiceCore: Abort, client detached.
+12-25 09:25:51.728  1765  5231 D t       : Starting download: https://www.gstatic.com/assistant/appintegration/models/1/05a8f7c516a3ad6c26cc4161a3dd6ac6.binarypb
+12-25 09:25:51.728  1765  5231 V t       : Is http uri, downloading (uri: https://www.gstatic.com/assistant/appintegration/models/1/05a8f7c516a3ad6c26cc4161a3dd6ac6.binarypb)
+12-25 09:25:51.734  1765  5221 D t       : Starting download: https://www.gstatic.com/assistant/appintegration/models/1/662c5aa4617258c027708e2bb9323ead.binarypb
+12-25 09:25:51.734  1765  5221 V t       : Is http uri, downloading (uri: https://www.gstatic.com/assistant/appintegration/models/1/662c5aa4617258c027708e2bb9323ead.binarypb)
+12-25 09:25:51.758  1765  5221 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685413
+12-25 09:25:51.758  1765  5231 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685414
+12-25 09:25:51.760  1765  2915 D t       : Starting download: https://dl.google.com/assistant/nga/1/4bce3720332aff95260f75ee29bbe97bd379e868.mddz
+12-25 09:25:51.760  1765  2915 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/4bce3720332aff95260f75ee29bbe97bd379e868.mddz)
+12-25 09:25:51.765  1765  5231 D t       : Starting download: https://dl.google.com/assistant/nga/1/17d453d07f334b7d810f8e6e05dbd6001dc45eea.mddz
+12-25 09:25:51.765  1765  5231 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/17d453d07f334b7d810f8e6e05dbd6001dc45eea.mddz)
+12-25 09:25:51.838  1765  2915 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685416_1d48ae4b292cd15bc945ae5ddedb9565d268f7e2
+12-25 09:25:51.888  1765  5231 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685417_a64a3f98d26fa7e7180cd6d29bf44fced216fc32
+12-25 09:25:51.893  1765  5221 D t       : Starting download: https://dl.google.com/assistant/nga/1/c11ffd9ddd4f0c6433a5cb07a437812b735fa547.mddz
+12-25 09:25:51.893  1765  5221 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/c11ffd9ddd4f0c6433a5cb07a437812b735fa547.mddz)
+12-25 09:25:51.923  1765  5231 D t       : Starting download: https://dl.google.com/assistant/nga/1/1658155c551c182a9c9cbdff0bc6cd4293920bc3.mddz
+12-25 09:25:51.923  1765  5231 V t       : Is http uri, downloading (uri: https://dl.google.com/assistant/nga/1/1658155c551c182a9c9cbdff0bc6cd4293920bc3.mddz)
+12-25 09:25:51.925  1765  5221 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685418_5e9da2701f510020f2592c1e5b468922569445d7
+12-25 09:25:51.936   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.936   397   506 D audioserver: -129
+12-25 09:25:51.939  1765  2915 D t       : Starting download: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb
+12-25 09:25:51.939  1765  2915 V t       : Is http uri, downloading (uri: https://www.gstatic.com/federated_assistant/policy_config_federated_hotword-v610555528.binarypb)
+12-25 09:25:51.954  1765  5231 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685419_b56351a773b9354cf1ebcacf86f309b6489173ac
+12-25 09:25:51.958  1765  2915 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685415
+12-25 09:25:51.963   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:51.963   397   593 D audioserver: -129
+12-25 09:25:51.990  1765  5232 E SingleDataFileGroupPop: Failed to add file group
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.991  1765  5232 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@4c564c0} with executor MoreExecutors.directExecutor()
+12-25 09:25:51.991  1765  5232 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-25 09:25:51.991  1765  5232 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 09:25:51.991  1765  5232 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-25 09:25:51.991  1765  5232 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-25 09:25:51.991  1765  5232 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.991  4850  4873 D EGL_emulation: app_time_stats: avg=127.43ms min=11.69ms max=256.83ms count=8
+12-25 09:25:51.991  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:51.994  1765  5232 I A       : Download file group for language pack: en-US
+12-25 09:25:51.994  1765  5232 W A       : Locale en-US is not compatible, please check manifest exists
+12-25 09:25:51.994  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:51.994  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:51.995  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:51.995  1765  5232 I A       : Merging legacy hotword config map with new proto.
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Skipping. Expected model: 2 Found: 1
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-25 09:25:51.995  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:51.995  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:51.995  1765  5232 I A       : Merging legacy hotword config map with new proto.
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Skipping. Expected model: 2 Found: 1
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-25 09:25:51.995  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:51.995  1765  5232 I A       : Merging legacy hotword config map with new proto.
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I A       : Skipping. Expected model: 2 Found: 1
+12-25 09:25:51.995  1765  5232 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:51.995  1765  5232 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-25 09:25:51.996  1765  5231 I A       : Starting new batch; batchId=2 corpus=1004
+12-25 09:25:51.996  1765  2915 I A       : Joining existing batch; batchId=2 corpus=1008
+12-25 09:25:51.996  1765  5221 I A       : Joining existing batch; batchId=2 corpus=1014
+12-25 09:25:51.997  1765  2751 I A       : Joining existing batch; batchId=2 corpus=1015
+12-25 09:25:51.999  1765  5232 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
+12-25 09:25:51.999  1765  5232 D PhFileGroupPop: Added file groups fedass_policy_config_group
+12-25 09:25:52.008  1765  5232 D PhFileGroupPop: Added file groups tapas_cortex
+12-25 09:25:52.010  1765  5232 E SingleDataFileGroupPop: Failed to add file group
+12-25 09:25:52.010  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.010  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.010  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.010  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.010  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.010  1765  5232 E d       : RuntimeException while executing runnable cb{com.google.apps.tiktok.tracing.ej@fc0cec} with executor MoreExecutors.directExecutor()
+12-25 09:25:52.010  1765  5232 E d       : java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.ae.b' on a null object reference in method 'void com.google.android.libraries.mdi.download.h.bq.gH(java.lang.Object)'
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.h.bq.gH(PG:2)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.apps.tiktok.tracing.ej.gH(PG:2)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.cb.run(PG:7)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.d.i(PG:1)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.d.iq(PG:5)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.ci.t(PG:1)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.h.bu.b(PG:26)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.gs.p(PG:3)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.android.libraries.mdi.download.gf.apply(Unknown Source:4)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.h.e(PG:2)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.j.run(PG:9)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.common.util.concurrent.do.run(PG:4)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-25 09:25:52.010  1765  5232 E d       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 09:25:52.010  1765  5232 E d       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.android.libraries.i.i.run(PG:2)
+12-25 09:25:52.010  1765  5232 E d       : 	at com.google.android.libraries.i.p.run(PG:4)
+12-25 09:25:52.010  1765  5232 E d       : 	at java.lang.Thread.run(Thread.java:1012)
+12-25 09:25:52.011  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.011  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.011  1765  5232 E PhFileGroupPop: Failed to add file group
+12-25 09:25:52.011  1765  5232 I A       : Download file group for language pack: en-US
+12-25 09:25:52.011  1765  5232 W A       : Locale en-US is not compatible, please check manifest exists
+12-25 09:25:52.011  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:52.011  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:52.011  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:52.011  1765  5232 I A       : Merging legacy hotword config map with new proto.
+12-25 09:25:52.011  1765  5232 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:52.011  1765  5232 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-25 09:25:52.011  1765  5221 I A       : Joining existing batch; batchId=2 corpus=1008
+12-25 09:25:52.011  1765  2751 I A       : Joining existing batch; batchId=2 corpus=1004
+12-25 09:25:52.012  1765  2915 I A       : Joining existing batch; batchId=2 corpus=1014
+12-25 09:25:52.012  1765  5232 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-25 09:25:52.012  1765  5232 I A       : Skipping. Expected model: 2 Found: 1
+12-25 09:25:52.012  1765  5232 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:52.012  1765  5232 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-25 09:25:52.013  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:52.013  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:52.013  1765  5232 I A       : Merging legacy hotword config map with new proto.
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I A       : Skipping. Expected model: 2 Found: 1
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-25 09:25:52.013  1765  5232 I A       : Using proto config with mendel
+12-25 09:25:52.013  1765  5232 I A       : Merging legacy hotword config map with new proto.
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I A       : Skipping. Expected model: 2 Found: 1
+12-25 09:25:52.013  1765  5232 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-25 09:25:52.013  1765  5232 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-25 09:25:52.013  1765  5232 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
+12-25 09:25:52.013  1765  5232 D PhFileGroupPop: Added file groups fedass_policy_config_group
+12-25 09:25:52.014  1765  5231 I A       : Joining existing batch; batchId=2 corpus=1015
+12-25 09:25:52.014  1765  5232 D PhFileGroupPop: Added file groups tapas_cortex
+12-25 09:25:52.016  1765  2285 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685412]
+12-25 09:25:52.017  1765  2285 I HotwordModelPopulator: Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-25 09:25:52.017  1765  2286 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685412]
+12-25 09:25:52.018  1765  2286 I HotwordModelPopulator: Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-25 09:25:52.018  1765  2286 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685412]
+12-25 09:25:52.018  1765  2286 I HotwordModelPopulator: Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-25 09:25:52.018  1765  2286 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685412]
+12-25 09:25:52.018  1765  2286 I HotwordModelPopulator: Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-25 09:25:52.018  1765  2286 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685412]
+12-25 09:25:52.018  1765  2288 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1798190685412]
+12-25 09:25:52.019  1765  2286 I HotwordModelPopulator: Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-25 09:25:52.019  1765  2288 I HotwordModelPopulator: Updated file group for locale 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data. Download already finished.
+12-25 09:25:52.206   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.207   397   506 D audioserver: -129
+12-25 09:25:52.215   397  1682 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.215   397  1682 D audioserver: -129
+12-25 09:25:52.456   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.456   397   506 D audioserver: -129
+12-25 09:25:52.468   397  5964 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.468   397  5964 D audioserver: -129
+12-25 09:25:52.573  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-25 09:25:52.634  5343  5343 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.tapandpay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-25 09:25:52.705   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.705   397   506 D audioserver: -129
+12-25 09:25:52.719   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.720   397   593 D audioserver: -129
+12-25 09:25:52.826  5343  5343 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-25 09:25:52.870   334   375 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-25 09:25:52.873   334   375 I netd    : bandwidthSetGlobalAlert(2097152) <0.09ms>
+12-25 09:25:52.954   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.955   397   506 D audioserver: -129
+12-25 09:25:52.972   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:52.972   397   415 D audioserver: -129
+12-25 09:25:53.001  4850  4873 D EGL_emulation: app_time_stats: avg=112.19ms min=9.83ms max=241.43ms count=9
+12-25 09:25:53.001  1765  5232 I A       : Scheduled one-off task for batch; batchId=2 taskId=-1000008 corpora=[1004,1008,1014,1015]
+12-25 09:25:53.001  1765  5232 I A       : Pending callbacks: 1
+12-25 09:25:53.204   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.204   397   506 D audioserver: -129
+12-25 09:25:53.223   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.224   397   593 D audioserver: -129
+12-25 09:25:53.453   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.453   397   506 D audioserver: -129
+12-25 09:25:53.475   397  4320 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.475   397  4320 D audioserver: -129
+12-25 09:25:53.702   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.702   397   506 D audioserver: -129
+12-25 09:25:53.728   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.728   397   593 D audioserver: -129
+12-25 09:25:53.774  5343  5401 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 144 [CONTEXT service_id=218 ]
+12-25 09:25:53.774  5343  5914 V NFC     : this device does not have NFC support
+12-25 09:25:53.775  5343  5914 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-25 09:25:53.775  5343  5914 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:25:53.775  5343  5914 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-25 09:25:53.776  5343  5914 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 5 uptime_millis: 5 exec_start_elapsed_seconds: 144 [CONTEXT service_id=218 ]
+12-25 09:25:53.784  5343  5401 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 144 [CONTEXT service_id=218 ]
+12-25 09:25:53.788  5343  5732 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 144 [CONTEXT service_id=218 ]
+12-25 09:25:53.974   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.975   397   506 D audioserver: -129
+12-25 09:25:53.980   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:53.980   397   593 D audioserver: -129
+12-25 09:25:54.007   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.007   397   506 D audioserver: -129
+12-25 09:25:54.010  4850  4873 D EGL_emulation: app_time_stats: avg=144.16ms min=9.31ms max=259.67ms count=7
+12-25 09:25:54.224   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.224   397   506 D audioserver: -129
+12-25 09:25:54.232   397  1682 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.233   397  1682 D audioserver: -129
+12-25 09:25:54.473   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.473   397   506 D audioserver: -129
+12-25 09:25:54.484   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.485   397   593 D audioserver: -129
+12-25 09:25:54.485   397  4320 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.485   397  4320 D audioserver: -129
+12-25 09:25:54.722   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.723   397   506 D audioserver: -129
+12-25 09:25:54.768   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:54.768   397   506 D audioserver: -129
+12-25 09:25:55.265  1575  5145 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:25:55.295  5343  5401 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 145 [CONTEXT service_id=218 ]
+12-25 09:25:55.299  5343  5401 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 15 uptime_millis: 15 exec_start_elapsed_seconds: 145 [CONTEXT service_id=218 ]
+12-25 09:25:55.329  4850  4850 I ImeTracker: hu.miki.fokusz:b2c01bb1: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-25 09:25:55.329   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:25:55.329   397   593 D audioserver: -129
+12-25 09:25:55.329   521  2654 I ImeTracker: hu.miki.fokusz:b2c01bb1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:25:55.360  4850  4873 D EGL_emulation: app_time_stats: avg=187.44ms min=7.16ms max=708.36ms count=7
+12-25 09:25:55.516   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:55.516   397   506 D audioserver: -129
+12-25 09:25:55.561   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:25:55.561   397   506 D audioserver: -129
+12-25 09:25:55.581  4850  4868 I TestRunner: finished: c_vegig_es_kozos_naplo(hu.miki.fokusz.WorkoutUiTest)

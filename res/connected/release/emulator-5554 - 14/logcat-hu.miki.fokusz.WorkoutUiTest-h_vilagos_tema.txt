@@ -1,0 +1,104 @@
+12-25 09:27:33.037  4850  4868 I TestRunner: started: h_vilagos_tema(hu.miki.fokusz.WorkoutUiTest)
+12-25 09:27:33.043  1036  1036 D TopLevelSettings: Stop waiting observers
+12-25 09:27:33.048   831   913 D SplashScreenView: Build android.window.SplashScreenView{a185e5c V.E...... ......ID 0,0-0,0}
+12-25 09:27:33.048   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:27:33.048   831   913 D SplashScreenView: Branding: view: android.view.View{486565 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:27:33.054  1036  1036 D ContextualSuggestFrag: Remove suggestion
+12-25 09:27:33.055  1036  1036 D ContextualSuggestFrag: Total loading time: 93 ms
+12-25 09:27:33.055  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:27:33.056   521  2079 I ImeTracker: com.android.settings:c835c63: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 09:27:33.056   521  2079 I ImeTracker: com.android.settings:c835c63: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:27:33.058  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:27:33.068  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:27:33.068  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-25 09:27:33.068  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:27:33.069  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:27:33.072  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:27:33.072  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:27:33.073  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:27:33.079   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:27:33.090  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@b7fc31a in: PRE_ON_CREATE
+12-25 09:27:33.093  4850  4850 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 09:27:33.134  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@b7fc31a in: CREATED
+12-25 09:27:33.135  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@b7fc31a in: STARTED
+12-25 09:27:33.142  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@b7fc31a in: RESUMED
+12-25 09:27:33.147  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:27:33.190   521   538 I ActivityTaskManager: Displayed hu.miki.fokusz/.MainActivity for user 0: +148ms
+12-25 09:27:33.230   831   912 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@8ffcaec
+12-25 09:27:33.232   521  2079 W InputManager-JNI: Input channel object '3f2ac00 Splash Screen hu.miki.fokusz (client)' was disposed without first being removed with the input manager!
+12-25 09:27:33.233   521  2079 I ImeTracker: hu.miki.fokusz:b59025c8: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:27:33.233   521  2079 I ImeTracker: hu.miki.fokusz:b59025c8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:27:33.233  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:27:33.234  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:27:33.234  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:27:33.234  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:27:33.236  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:27:33.239  1036  1036 D DashboardFragment: unregister observer: @63af3dc, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-25 09:27:33.276  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:27:33.277  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-25 09:27:33.277  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:27:34.235  4850  4873 D EGL_emulation: app_time_stats: avg=45.14ms min=29.31ms max=51.99ms count=23
+12-25 09:27:35.251  4850  4873 D EGL_emulation: app_time_stats: avg=43.87ms min=25.09ms max=51.79ms count=23
+12-25 09:27:35.767   340  5076 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 5750080
+12-25 09:27:36.610  1575  2193 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:27:36.625  5343  6496 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 247 [CONTEXT service_id=218 ]
+12-25 09:27:36.627  5343  6405 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 5 uptime_millis: 5 exec_start_elapsed_seconds: 247 [CONTEXT service_id=218 ]
+12-25 09:27:37.014   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.015   397   415 D audioserver: -129
+12-25 09:27:37.016   397  6063 D AF::TrackHandle: OpPlayAudio: track:100 usage:1 not muted
+12-25 09:27:37.018   397   415 D AF::TrackHandle: OpPlayAudio: track:101 usage:1 not muted
+12-25 09:27:37.020   397   415 D AF::TrackHandle: OpPlayAudio: track:102 usage:1 not muted
+12-25 09:27:37.021   397   415 D AF::TrackHandle: OpPlayAudio: track:103 usage:1 not muted
+12-25 09:27:37.022   397  6063 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.023   397  6063 D audioserver: -129
+12-25 09:27:37.039  4850  4873 D EGL_emulation: app_time_stats: avg=136.74ms min=31.51ms max=1282.54ms count=13
+12-25 09:27:37.084   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(36)
+12-25 09:27:37.175   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.175   397   506 D audioserver: -129
+12-25 09:27:37.277   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.277   397   415 D audioserver: -129
+12-25 09:27:37.278   397  6063 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.279   397  6063 D audioserver: -129
+12-25 09:27:37.515   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.516   397   506 D audioserver: -129
+12-25 09:27:37.532   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.532   397   593 D audioserver: -129
+12-25 09:27:37.563   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.564   397   506 D audioserver: -129
+12-25 09:27:37.764   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.764   397   506 D audioserver: -129
+12-25 09:27:37.780   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 09:27:37.785   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:27:37.785   397   415 D audioserver: -129
+12-25 09:27:38.014   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:38.014   397   506 D audioserver: -129
+12-25 09:27:38.036   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:27:38.036   397   415 D audioserver: -129
+12-25 09:27:38.037   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:27:38.038   397   593 D audioserver: -129
+12-25 09:27:38.057  4850  4873 D EGL_emulation: app_time_stats: avg=143.56ms min=6.24ms max=272.72ms count=7
+12-25 09:27:38.263   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:38.263   397   506 D audioserver: -129
+12-25 09:27:38.354   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:38.354   397   506 D audioserver: -129
+12-25 09:27:38.626   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:27:38.626   397   506 D audioserver: -129
+12-25 09:27:38.803  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:27:38.803  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:27:38.803  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:27:38.803  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:27:38.803  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:27:38.803  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:27:38.803  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:27:38.803  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:27:38.803  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:27:38.803  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:27:38.803  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:27:38.803  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:27:38.803  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:27:38.803  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:27:38.803  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:27:38.817  1575  5145 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:27:38.836  5343  6465 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 249 [CONTEXT service_id=218 ]
+12-25 09:27:38.837  5343  6405 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 5 uptime_millis: 5 exec_start_elapsed_seconds: 249 [CONTEXT service_id=218 ]
+12-25 09:27:38.862  4850  4868 I TestRunner: finished: h_vilagos_tema(hu.miki.fokusz.WorkoutUiTest)

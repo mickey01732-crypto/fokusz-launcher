@@ -1,0 +1,673 @@
+12-25 09:28:59.655  4850  4868 I TestRunner: started: m_iris_kartya(hu.miki.fokusz.WorkoutUiTest)
+12-25 09:28:59.661  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:28:59.673  1036  1036 D TopLevelSettings: Stop waiting observers
+12-25 09:28:59.673  1036  1036 D TopLvBatteryPrefControl: getBatteryInfo: com.android.settings.fuelgauge.BatteryInfo@7d4ca98
+12-25 09:28:59.673  1036  1036 D TopLvBatteryPrefControl: getDashboardLabel: null batteryStatusUpdate=true
+12-25 09:28:59.673  1036  1036 D BatteryInfo: time for callback: 0ms
+12-25 09:28:59.674   831   913 D SplashScreenView: Build android.window.SplashScreenView{b960f47 V.E...... ......ID 0,0-0,0}
+12-25 09:28:59.674   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:28:59.674   831   913 D SplashScreenView: Branding: view: android.view.View{f765374 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:28:59.691   521  1668 I ImeTracker: com.android.settings:5b81e68c: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 09:28:59.693  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241
+12-25 09:28:59.694  1478  1478 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-25 09:28:59.696  1478  1478 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+12-25 09:28:59.696  1478  1478 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-25 09:28:59.697  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-25 09:28:59.697  1478  1478 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-25 09:28:59.698  1478  1562 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+12-25 09:28:59.708   521  2078 I ImeTracker: com.android.settings:5b81e68c: onFailed at PHASE_WM_HAS_IME_INSETS_CONTROL_TARGET
+12-25 09:28:59.708  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:28:59.709  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:28:59.710  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-25 09:28:59.710  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:28:59.712   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:28:59.713  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:28:59.714  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:28:59.715  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:28:59.725  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: PRE_ON_CREATE
+12-25 09:28:59.728  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:59.756  1478  1672 D EGL_emulation: app_time_stats: avg=1004.55ms min=781.00ms max=1228.11ms count=2
+12-25 09:28:59.772  4850  4850 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 09:28:59.808   831   914 D EGL_emulation: app_time_stats: avg=863.44ms min=9.62ms max=4690.04ms count=6
+12-25 09:28:59.823  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: CREATED
+12-25 09:28:59.824  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: STARTED
+12-25 09:28:59.828  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: RESUMED
+12-25 09:28:59.837  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:59.904   521   538 I ActivityTaskManager: Displayed hu.miki.fokusz/.MainActivity for user 0: +221ms
+12-25 09:28:59.945   831   912 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ab93e17
+12-25 09:28:59.950   521  1668 W InputManager-JNI: Input channel object '6be6c3c Splash Screen hu.miki.fokusz (client)' was disposed without first being removed with the input manager!
+12-25 09:28:59.968  1036  1036 D DashboardFragment: unregister observer: @63af3dc, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-25 09:28:59.993   521  1668 I ImeTracker: hu.miki.fokusz:75ff3478: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:28:59.995   521  1668 I ImeTracker: hu.miki.fokusz:75ff3478: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:29:00.033  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:29:00.043  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:29:00.043  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:29:00.043  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:29:00.047  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:29:00.067  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:29:00.068  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-25 09:29:00.068  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:29:00.125  1573  1954 I AiAiEcho: Predicting[0]:
+12-25 09:29:00.125  1573  1954 I AiAiEcho: EchoTargets:
+12-25 09:29:00.125  1573  1954 I AiAiEcho: Filtered by AiAi flag check:
+12-25 09:29:00.125  1573  1954 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-25 09:29:00.125  1573  1954 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 09:29:00.136   831   831 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 09:29:00.952  4850  4873 D EGL_emulation: app_time_stats: avg=43.28ms min=25.93ms max=62.26ms count=24
+12-25 09:29:01.255   340  5076 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 7178624
+12-25 09:29:01.392  5397  5520 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-25 09:29:01.562   400   412 W TransactionTracing: Could not find layer id 175
+12-25 09:29:01.563   400   412 W TransactionTracing: Could not find layer id 166
+12-25 09:29:01.563   400   412 W TransactionTracing: Could not find layer id 175
+12-25 09:29:01.956  4850  4873 D EGL_emulation: app_time_stats: avg=43.28ms min=28.83ms max=53.65ms count=23
+12-25 09:29:02.504   521  1667 D AccountManagerService: no credentials permission for usage of Account {name=xxxxx@xxxxxxx.xxx, type=com.google}, null by uid 10192 but ignoring since device is in test harness.
+12-25 09:29:02.742   521   538 I GnssLocationProvider: WakeLock acquired by handleDownloadPsdsData()
+12-25 09:29:02.743   521  6867 E GnssPsdsDownloader: No Long-Term PSDS servers were specified in the GnssConfiguration
+12-25 09:29:04.032  1575  2193 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:29:04.085  5343  6781 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 334 [CONTEXT service_id=218 ]
+12-25 09:29:04.103  5343  6868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 19 uptime_millis: 19 exec_start_elapsed_seconds: 334 [CONTEXT service_id=218 ]
+12-25 09:29:04.113  5343  6781 V NFC     : this device does not have NFC support
+12-25 09:29:04.114  5343  6781 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-25 09:29:04.114  5343  6781 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.114  5343  6781 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-25 09:29:04.154  5343  6868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 334 [CONTEXT service_id=218 ]
+12-25 09:29:04.156  5343  6868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:9 result: 3 elapsed_millis: 39 uptime_millis: 39 exec_start_elapsed_seconds: 334 [CONTEXT service_id=218 ]
+12-25 09:29:04.211  5343  6868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 334 [CONTEXT service_id=218 ]
+12-25 09:29:04.235  2931  3424 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-25 09:29:04.242  2931  2931 W binder:2931_8: type=1400 audit(0.0:135): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-25 09:29:04.250  2931  5342 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-25 09:29:04.250  2931  2931 W binder:2931_8: type=1400 audit(0.0:136): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-25 09:29:04.254  2931  5342 W libc    : Access denied finding property "service.adb.tls.port"
+12-25 09:29:04.258   334  6872 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-25 09:29:04.259  2931  5342 D TrafficStats: tagSocket(100) with statsTag=0x1809, statsUid=-1
+12-25 09:29:04.271  5343  5374 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-25 09:29:04.273   334  6873 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-25 09:29:04.273   334  6874 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 09:29:04.273   334  6874 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de460858ed0
+12-25 09:29:04.273   334  6874 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-25 09:29:04.274   334  6875 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 09:29:04.284   334  6875 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-25 09:29:04.284   334  6875 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-25 09:29:04.285  5343  5663 D TrafficStats: tagSocket(206) with statsTag=0x401, statsUid=10131
+12-25 09:29:04.287  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:29:04.289  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:29:04.297  4850  4873 W OpenGLRenderer: Incorrectly called buildLayer on View: LinearLayout, destroying layer...
+12-25 09:29:04.331  4850  4873 D EGL_emulation: app_time_stats: avg=139.32ms min=32.21ms max=1506.36ms count=17
+12-25 09:29:04.387  5343  5374 W GLSUser : [AppCertManager] Exception while requesting key:
+12-25 09:29:04.387  5343  5374 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-25 09:29:04.387  5343  5374 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	... 6 more
+12-25 09:29:04.387  5343  5374 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-25 09:29:04.387  5343  5374 W GLSUser : 	... 9 more
+12-25 09:29:04.392  5343  6781 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 230 uptime_millis: 230 exec_start_elapsed_seconds: 334 [CONTEXT service_id=218 ]
+12-25 09:29:04.842  5397  6877 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+12-25 09:29:05.823  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:29:05.823  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:29:05.823  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:29:05.823  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:29:05.823  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:29:05.823  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:29:05.823  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:29:05.823  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:29:05.823  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:29:05.823  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:29:05.823  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:29:05.823  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:29:05.823  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:29:05.823  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:29:05.823  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:29:05.835  1575  5167 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:29:05.862  5343  6868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 336 [CONTEXT service_id=218 ]
+12-25 09:29:05.867  5343  6869 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 11 uptime_millis: 11 exec_start_elapsed_seconds: 336 [CONTEXT service_id=218 ]
+12-25 09:29:06.044  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:29:06.048  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:29:06.065  4850  4873 W OpenGLRenderer: Incorrectly called buildLayer on View: LinearLayout, destroying layer...
+12-25 09:29:06.096  4850  4873 D EGL_emulation: app_time_stats: avg=879.18ms min=47.32ms max=1711.05ms count=2
+12-25 09:29:07.586  1575  5145 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:29:07.597   521   521 W InputManager-JNI: Input channel object 'a1f263c Toast (client)' was disposed without first being removed with the input manager!
+12-25 09:29:07.624  5343  6868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 338 [CONTEXT service_id=218 ]
+12-25 09:29:07.627  5343  6781 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 338 [CONTEXT service_id=218 ]
+12-25 09:29:07.784   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 09:29:07.799   831   914 D EGL_emulation: app_time_stats: avg=2663.82ms min=16.47ms max=7681.59ms count=3
+12-25 09:29:07.815   397  1781 D audioserver: FGS Logger Transaction failed
+12-25 09:29:07.815   397  1781 D audioserver: -129
+12-25 09:29:07.818   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(37)
+12-25 09:29:07.843   831   913 D SplashScreenView: Build android.window.SplashScreenView{5ebd8b3 V.E...... ......ID 0,0-0,0}
+12-25 09:29:07.843   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:29:07.843   831   913 D SplashScreenView: Branding: view: android.view.View{ee3fe70 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:29:07.856  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: PAUSED
+12-25 09:29:07.862   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:29:07.883   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(33)
+12-25 09:29:07.884  4850  4873 D EGL_emulation: app_time_stats: avg=891.34ms min=40.51ms max=1742.16ms count=2
+12-25 09:29:07.939   521  1667 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=338410 mSleepTimeMs=0 mIdleTimeMs=338406 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-25 09:29:07.945  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:29:07.945  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-25 09:29:07.945  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:29:07.956  2552  2552 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-25 09:29:07.969   334   375 I netd    : tetherGetStats() -> {[]} <1.50ms>
+12-25 09:29:07.977   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:29:07.978   397   506 D audioserver: -129
+12-25 09:29:08.001  2552  6885 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-25 09:29:08.002  2552  6885 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-25 09:29:08.003  2552  6885 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-25 09:29:08.010  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer.onCreate:456 onCreate
+12-25 09:29:08.010  2552  2552 W DialerRevertedFlagsDetector: com.android.dialer.compat.directboot.RevertedFlagsDetector.interacted:108 All flags are using default values for unknown reasons.
+12-25 09:29:08.012  2552  2765 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: REVERTED_FLAGS_DETECTOR_STALE_UNKNOWN
+12-25 09:29:08.017  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for Query PromotionManager
+12-25 09:29:08.018  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for device-compatibility
+12-25 09:29:08.019  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for Query last phone number
+12-25 09:29:08.019  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for Missed call observer
+12-25 09:29:08.072  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.077  2552  2552 I DialerPostCallFragmentPeer: com.android.dialer.postcall.impl.ui.PostCallFragmentPeer.create:102 PostCall fragment created
+12-25 09:29:08.078  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer.getTabToSelect:854 Show last tab
+12-25 09:29:08.082  2552  2552 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: MAIN_OPEN_WITH_TAB_FAVORITE
+12-25 09:29:08.083  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.083  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainBottomNavBarNavigationTabListener.onSpeedDialSelected:2015 enter
+12-25 09:29:08.083  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.084  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainBottomNavBarNavigationTabListener.showSupportFragment:2179 enter
+12-25 09:29:08.084  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainBottomNavBarNavigationTabListener.showSupportFragment:2205 Not added yet: iwj{4798ba6} (2a694aa7-22cf-4272-810f-4a6aecf2cb8d)
+12-25 09:29:08.087  2552  2552 I DialerCountryCodeProvider: com.android.dialer.assisteddialing.CountryCodeProvider.<init>:55 Using country codes: {CA, ES, GB, IN, JP, US}
+12-25 09:29:08.089  2552  2552 I DialerWarnForOutgoingCallsToBlockedNumbersPreCallActionImplEnabledFn: com.android.dialer.blocking.precall.impl.WarnForOutgoingCallsToBlockedNumbersPreCallActionImplEnabledFn.isEnabled:39 disabled by flag [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.089  2552  2552 I DialerTidepodsRevelioEnabledFn: com.android.dialer.revelio.impl.tidepods.impl.TidepodsRevelioEnabledFn.isEnabled:49 tidepods revelio disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-25 09:29:08.089  2552  2552 I DialerRevelioEnabledFn: com.android.dialer.revelio.impl.RevelioEnabledFn.isEnabled:49 disabled by Revelio flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-25 09:29:08.090  2552  2552 I DialerViltePresenceOptinEnabledFn: com.android.dialer.viltepresenceoptin.impl.ViltePresenceOptinEnabledFn.isEnabled:38 disabled by flag [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.090  2552  2552 I DialerXatuEnabledFn: com.android.dialer.xatu.impl.XatuEnabledFn.isEnabled:33 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-25 09:29:08.090  2552  2552 I DialerAtlasEnabledFn: com.android.incallui.atlas.ui.impl.AtlasEnabledFn.isEnabled:35 atlas disabled [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.091  2552  2552 I DialerVideoTypePickerEnabledFn: com.android.dialer.videotypepicker.impl.VideoTypePickerEnabledFn.isEnabled:32 feature is not enabled [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.092  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onAttach:306 enter
+12-25 09:29:08.093  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.094  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.094  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isRecentsTabTwoColumnLayoutEnabled:59 Two column layout for recents tab is disabled by OTA flag
+12-25 09:29:08.094  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.095  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.095  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isVvmTabTwoColumnLayoutEnabled:74 Two column layout for vvm tab is disabled by OTA flag
+12-25 09:29:08.097  2552  2552 I DialerDialerNavigationBarFragmentPeer: com.android.dialer.main.impl.bottomnav.DialerNavigationBarFragmentPeer.onCreateView:219 enter
+12-25 09:29:08.098  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.098  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.103  2552  2552 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10128; state: ENABLED
+12-25 09:29:08.111  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.119  5343  5896 I FontLog : Received query Google Sans Text, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-25 09:29:08.120  5343  5896 I FontLog : Query [Google Sans Text] resolved to {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 09:29:08.120  5343  5896 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 09:29:08.120  5343  5896 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-25 09:29:08.122  2552  2552 I DialerVoicemailModule: com.android.voicemail.impl.VoicemailModule.provideVoicemailClient:79 providing VoicemailClientImpl [CONTEXT enable_persistent_logger=true ]
+12-25 09:29:08.126  2552  2552 I DialerVideoCallIntroEnabledFn: com.android.dialer.videocallintro.impl.VideoCallIntroEnabledFn.isEnabled:29 disabled by flag [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.133  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isContactsTwoColumnLayoutEnabled:29 Two column layout for contacts tab is disabled by OTA flag
+12-25 09:29:08.133  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.134  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isVvmTabTwoColumnLayoutEnabled:74 Two column layout for vvm tab is disabled by OTA flag
+12-25 09:29:08.135  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onCreateView:316 enter
+12-25 09:29:08.135  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.136  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for speed_dial_ui_content_listener
+12-25 09:29:08.137  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for speed_dial_loader_content_listener
+12-25 09:29:08.137  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.138  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.138  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.138  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.getSpanSizeLookup:581 enter
+12-25 09:29:08.139  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.139  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onCreateView:460 exiting
+12-25 09:29:08.140  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onViewCreated:495 enter
+12-25 09:29:08.140  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.showContactsPermissionEmptyContentViewIfNoPermissions:859 enter
+12-25 09:29:08.140  2552  2552 I DialerRttSettingsEnabledFn: com.android.dialer.rtt.settings.impl.RttSettingsEnabledFn.isEnabled:32 qpr2 build or higher, enabling [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.143  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onActivityCreated:529 enter
+12-25 09:29:08.144  5343  5896 I FontLog : Pulling font file for id = 5, cache size = 5 [CONTEXT service_id=132 ]
+12-25 09:29:08.148  2552  2552 D CompatibilityChangeReporter: Compat change id reported: 147600208; UID 10128; state: ENABLED
+12-25 09:29:08.149  2552  2688 I DialerVoicemailStatusDataMigration: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataMigration.migrate:64 enter
+12-25 09:29:08.155  5343  5896 I FontLog : Received query Google Sans Text:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-25 09:29:08.155  5343  5896 I FontLog : Query [Google Sans Text:500] resolved to {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 09:29:08.157  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onStart:539 enter
+12-25 09:29:08.157  2552  2552 I DialerPermissionsUtil: com.android.dialer.permissions.PermissionsUtil.registerPermissionReceiver:292 Permission: android.permission.READ_CONTACTS
+12-25 09:29:08.159  2552  6894 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.isIgnoreRttModeFlagSet:76 RTT carrier config ignore_rtt_mode_setting_bool is enabled.
+12-25 09:29:08.161  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer.handleDialOrAddCallIntent:889 Dial or add call intent
+12-25 09:29:08.161  2552  2552 I DialerMainSearchController: com.android.dialer.main.impl.MainSearchController.openSearchWithDialpadShown:217 isUserAction = false
+12-25 09:29:08.161  2552  2552 I DialerMainSearchController: com.android.dialer.main.impl.MainSearchController.openSearch:508 isUserAction=false
+12-25 09:29:08.162  2552  2710 W DialerPostCallDao: com.android.dialer.postcall.impl.storage.PostCallDao.lambda$isPostCall$2:75 received null call connect time, returning false
+12-25 09:29:08.163  5343  5896 I FontLog : Font PFD returned from cache for {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 09:29:08.163  5343  5896 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-25 09:29:08.166  2552  2552 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10128; state: ENABLED
+12-25 09:29:08.173   521   530 I system_server: NativeAlloc concurrent copying GC freed 292591(11MB) AllocSpace objects, 7(136KB) LOS objects, 48% free, 25MB/49MB, paused 30us,44us total 123.102ms
+12-25 09:29:08.176  2552  2552 I DialerCountryCodeProvider: com.android.dialer.assisteddialing.CountryCodeProvider.<init>:55 Using country codes: {CA, ES, GB, IN, JP, US}
+12-25 09:29:08.176   521   531 W JavaBinder: BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-25 09:29:08.176   521   531 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:29:08.177  2552  2765 I DialerVoicemailStatusDataMigration: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataMigration.lambda$migrate$0:78 no package status to migrate
+12-25 09:29:08.178  2552  6894 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.lambda$isDeviceSupported$1:58 [RTT] isDeviceSupported: false
+12-25 09:29:08.180  2552  2711 I DialerVoicemailStatusDataMigration: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataMigration.cleanup:89 enter
+12-25 09:29:08.185  2552  2710 I DialerVoicemailTabImpl: com.android.dialer.voicemail.tab.impl.VoicemailTabImpl.lambda$getShouldShowTabDataSource$0:75 has active voicemail provider: false, archived voicemails count: 0
+12-25 09:29:08.187  5343  5592 I FontLog : Pulling font file for id = 6, cache size = 6 [CONTEXT service_id=132 ]
+12-25 09:29:08.188  2552  2552 I DialerWifiCallingIconsEnabledFn: com.android.dialer.wificallingicons.impl.WifiCallingIconsEnabledFn.isEnabled:77 1 unsupported SIM present in device, feature disabled. [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.190  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.zeroSuggestLoading
+12-25 09:29:08.190  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.suggestedContactsQueryLoading
+12-25 09:29:08.190  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.enhancedSearchLoading
+12-25 09:29:08.190  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.wifiCallingIconsConfigForNonDefaultCp2Loading
+12-25 09:29:08.190  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.videoCallSelectionLoading
+12-25 09:29:08.190  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.businessMessagingInfoLoading
+12-25 09:29:08.190  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.timeKeeperDetailsLoading
+12-25 09:29:08.191  2552  2552 I DialerSearchFragment: com.android.dialer.searchfragment.list.SearchFragment.onCreateLoader:510 loading cursor: 2
+12-25 09:29:08.193  2552  2552 I DialerBusinessMessagingSuggestEnabledFn: com.android.dialer.businessvoice.businessmessagingsuggest.impl.BusinessMessagingSuggestEnabledFn.isEnabled:29 disabled by flag [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.201  2552  2552 I DialerCountryCodeProvider: com.android.dialer.assisteddialing.CountryCodeProvider.<init>:55 Using country codes: {CA, ES, GB, IN, JP, US}
+12-25 09:29:08.204  2552  2552 I DialerLegacyCountryDetector: com.android.dialer.location.LegacyCountryDetector.getCurrentCountryIso:134 returning Redacted-2-chars
+12-25 09:29:08.205  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.onCreate:537 onCreate
+12-25 09:29:08.205  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for DialpadFragment.textWatcherListener
+12-25 09:29:08.205  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for DialpadFragment.callButtonPropertiesUiListener
+12-25 09:29:08.205  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for DialpadFragment.chatButtonUiListener
+12-25 09:29:08.205  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.onCreateView:566 onCreateView
+12-25 09:29:08.207  1598  4379 W SQLiteLog: (28) double-quoted string literal: ""
+12-25 09:29:08.207  5343  5592 I FontLog : Received query Google Sans, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-25 09:29:08.207  1598  4379 W SQLiteLog: (28) double-quoted string literal: ""
+12-25 09:29:08.207  5343  5592 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 09:29:08.207  5343  5592 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 09:29:08.207  5343  5592 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-25 09:29:08.230  2552  2593 I .android.dialer: JIT allocated 51KB for compiled code of void rcp.g()
+12-25 09:29:08.230  5343  5592 I FontLog : Pulling font file for id = 7, cache size = 7 [CONTEXT service_id=132 ]
+12-25 09:29:08.240  5343  5592 I FontLog : Received query Google Sans Text:300, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-25 09:29:08.240  5343  5592 I FontLog : Query [Google Sans Text:300] resolved to {Google Sans Text, wdth 100.0, wght 300, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-25 09:29:08.240  5343  5592 I FontLog : Fetch {Google Sans Text, wdth 100.0, wght 300, ital 0.0, bestEffort false} end status Status{statusCode=Unavailable, resolution=null} [CONTEXT service_id=132 ]
+12-25 09:29:08.249  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.onStart:915 first launch: true
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: com.android.dialer.common.PackageUtils.isPackageInstalled:41 package names need <queries> declaration in Android R
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: android.content.pm.PackageManager$NameNotFoundException: com.motorola.sprintwfc
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.ApplicationPackageManager.getPackageInfoAsUser(ApplicationPackageManager.java:256)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:216)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.ApplicationPackageManager.getPackageInfo(ApplicationPackageManager.java:210)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at enl.m(PG:4)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at rcp.g(PG:136)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at bk.aq(PG:60)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at bk.as(PG:8)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at bk.E(PG:2)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at v.b(Unknown Source:6)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at hoo.q(PG:14)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at hoo.l(PG:7)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at hoo.k(Unknown Source:1)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at hog.e(PG:2)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at com.android.dialer.main.impl.MainActivity.onStart(PG:1)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1582)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.Activity.performStart(Activity.java:8628)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:3807)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:225)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:205)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:177)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:98)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.os.Looper.loop(Looper.java:294)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at java.lang.reflect.Method.invoke(Native Method)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-25 09:29:08.251  2552  2552 W DialerPackageUtils: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-25 09:29:08.258   397  6063 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-25 09:29:08.259   397  6063 D AudioFlinger: Client defaulted notificationFrames to 960 for frameCount 4360
+12-25 09:29:08.260   397  6063 D AF::TrackHandle: OpPlayAudio: track:104 usage:3 not muted
+12-25 09:29:08.262  2552  2552 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: MAIN_OPEN_WITH_DIALPAD
+12-25 09:29:08.263  2552  2552 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: APP_LAUNCHED_IN_LIGHT
+12-25 09:29:08.263  2552  2709 I GnpSdk  : [EventsHelperImpl] GrowthKit is disabled by Phenotype flag.
+12-25 09:29:08.266  2552  2552 I ContentCaptureHelper: Setting logging level to DEBUG
+12-25 09:29:08.266  2552  2552 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-25 09:29:08.266  2552  2552 D ContentCaptureManager: updateWindowAttributes(): window flags=-2139029248
+12-25 09:29:08.267  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer.onResume:959 enter
+12-25 09:29:08.267  2552  2552 I DialerDefaultDialerImpl: com.android.dialer.defaultdialer.impl.DefaultDialerImpl.isDefaultDialer:41 enter
+12-25 09:29:08.268  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainCallLogFragmentListener.onActivityResume:1857 enter
+12-25 09:29:08.268  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainCallLogFragmentListener.registerVoicemailStatusContentObserver:1779 enter
+12-25 09:29:08.269  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainCallLogFragmentListener.registerVoicemailStatusContentObserver:1782 register
+12-25 09:29:08.269  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.registerAll:49 registering DialerBlockedNumberGlobalContentObserver
+12-25 09:29:08.269  2552  2552 I DialerCallLogQueryHandler: com.android.dialer.database.CallLogQueryHandler.fetchVoicemailStatus:76 fetching voicemail status
+12-25 09:29:08.270  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.lambda$registerAll$1:62 DialerBlockedNumberGlobalContentObserver registered
+12-25 09:29:08.270  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.registerAll:49 registering SuggestContactsGlobalContentObserver
+12-25 09:29:08.270  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.lambda$registerAll$1:62 SuggestContactsGlobalContentObserver registered
+12-25 09:29:08.270  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.registerAll:49 registering SystemBlockedNumberGlobalContentObserver
+12-25 09:29:08.272  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.lambda$registerAll$1:62 SystemBlockedNumberGlobalContentObserver registered
+12-25 09:29:08.272  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.registerAll:49 registering SystemCallLogGlobalContentObserver
+12-25 09:29:08.272  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:811 forceUpdate
+12-25 09:29:08.273  2552  2709 I DialerDialerGlobalContentObservers: com.android.dialer.globalcontentobserver.DialerGlobalContentObservers.lambda$registerAll$1:62 SystemCallLogGlobalContentObserver registered
+12-25 09:29:08.273  2552  2709 I DialerAnnotatedCallLogRefreshStarterImpl: com.android.dialer.calllog.refresh.impl.AnnotatedCallLogRefreshStarterImpl.refreshWithoutDirtyCheck:48 refreshWithoutDirtyCheck
+12-25 09:29:08.274  2552  2765 I DialerAnnotatedCallLogRefreshRequestRegulator: com.android.dialer.calllog.refresh.impl.AnnotatedCallLogRefreshRequestRegulator.lambda$throttleInternalSequentially$0:98 throttle sequentially
+12-25 09:29:08.274  2552  2765 I DialerAnnotatedCallLogRefreshRequestRegulator: com.android.dialer.calllog.refresh.impl.AnnotatedCallLogRefreshRequestRegulator.lambda$throttleInternalSequentially$0:139 start refreshing, checkDirty=false
+12-25 09:29:08.274  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.refresh:109 submitting serialized refresh request
+12-25 09:29:08.274  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$checkDirtyAndRebuildIfNecessary$2:137 isDirty: true
+12-25 09:29:08.274  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.rebuild:160 filling systemCallLogDataSource
+12-25 09:29:08.274  2552  2710 W DialerPostCallDao: com.android.dialer.postcall.impl.storage.PostCallDao.lambda$isPostCall$2:75 received null call connect time, returning false
+12-25 09:29:08.274  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onResume:559 enter
+12-25 09:29:08.274  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.loadContacts:701 enter
+12-25 09:29:08.274  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.showContactsPermissionEmptyContentViewIfNoPermissions:859 enter
+12-25 09:29:08.275  2552  2552 I DialerSpeedDialUiContentLoader: com.android.dialer.speeddial.loader.SpeedDialUiContentLoader.loadSpeedDialBasicContents:170 enter
+12-25 09:29:08.275  2552  2552 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.loadSpeedDialUiItems:302 enter
+12-25 09:29:08.275  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.loadContacts:725 exiting
+12-25 09:29:08.278  2552  2552 I DialerSupportUiListener: com.android.dialer.common.concurrent.SupportUiListener.create:83 creating new SupportUiListener for SearchFragment.rttConfigurationLoading
+12-25 09:29:08.278  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.loadSpeedDialUiItemsInternal:309 enter
+12-25 09:29:08.278  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.getSpeedDialEntryDao:1285 enter
+12-25 09:29:08.279  2552  2711 I DialerSpeedDialEntryDatabaseHelper: com.android.dialer.speeddial.database.SpeedDialEntryDatabaseHelper.getAllEntries:195 enter
+12-25 09:29:08.280  2552  6892 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.isIgnoreRttModeFlagSet:76 RTT carrier config ignore_rtt_mode_setting_bool is enabled.
+12-25 09:29:08.282  2552  2765 I DialerSystemCallLogDataSource: com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource.lambda$fill$2:213 found 0 existing annotated call log ids
+12-25 09:29:08.283  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.onResume:947 onResume
+12-25 09:29:08.284  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.configureScreenFromIntent:825 action: android.intent.action.DIAL
+12-25 09:29:08.285  2552  2701 I DialerSystemCallLogDataSource: com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource.handleInsertsAndUpdatesInternal:417 no results for REGULAR_CALL
+12-25 09:29:08.286  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.configureScreenFromIntent:851 Fill digits
+12-25 09:29:08.286  2552  2552 I DialerCallButtonPropertiesLoader: com.android.dialer.dialpadview.CallButtonPropertiesLoader.load:77 loading call button properties
+12-25 09:29:08.288  2552  2701 I DialerSystemCallLogDataSource: com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource.handleInsertsAndUpdatesInternal:417 no results for CALL_IN_DIRECT_BOOT_MODE
+12-25 09:29:08.289  2552  2701 I DialerSystemCallLogDataSource: com.android.dialer.calllog.datasources.systemcalllog.SystemCallLogDataSource.lambda$handleDeletes$6:687 found 0 call log entries to remove
+12-25 09:29:08.289  2552  2710 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling PhoneLookupDataSource
+12-25 09:29:08.290  2552  6893 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.isIgnoreRttModeFlagSet:76 RTT carrier config ignore_rtt_mode_setting_bool is enabled.
+12-25 09:29:08.290  2552  2552 I DialerTimeKeeperEnabledFn: com.android.dialer.timekeeper.impl.TimeKeeperEnabledFn.isEnabled:29 disabled by flag [CONTEXT ratelimit_period="1 MINUTES" ]
+12-25 09:29:08.290  2552  2552 I DialerCallButtonPropertiesLoader: com.android.dialer.dialpadview.CallButtonPropertiesLoader.load:84 about to run 4 futures
+12-25 09:29:08.291  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.updateDeleteButtonEnabledState:1597 set delete button enabled: false
+12-25 09:29:08.292  2552  6891 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.isIgnoreRttModeFlagSet:76 RTT carrier config ignore_rtt_mode_setting_bool is enabled.
+12-25 09:29:08.292  2552  6892 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.lambda$isDeviceSupported$1:58 [RTT] isDeviceSupported: false
+12-25 09:29:08.292  2552  2765 I DialerCallButtonPropertiesLoader: com.android.dialer.dialpadview.CallButtonPropertiesLoader$2.onSuccess:123 wifiCallingIconsConfigFuture - completed
+12-25 09:29:08.292  2552  2765 I DialerCallButtonPropertiesLoader: com.android.dialer.dialpadview.CallButtonPropertiesLoader$3.onSuccess:148 businessMessagingSuggestFuture - completed (log v2)
+12-25 09:29:08.292  2552  2765 I DialerCallButtonPropertiesLoader: com.android.dialer.dialpadview.CallButtonPropertiesLoader$4.onSuccess:172 timeKeeperFuture - completed
+12-25 09:29:08.293  2552  6891 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.lambda$isDeviceSupported$1:58 [RTT] isDeviceSupported: false
+12-25 09:29:08.294  2552  6894 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.isIgnoreRttModeFlagSet:76 RTT carrier config ignore_rtt_mode_setting_bool is enabled.
+12-25 09:29:08.295  2552  2552 I DialerMainSearchController: com.android.dialer.main.impl.MainSearchController.onDialpadShown:373 enter
+12-25 09:29:08.299  2552  2552 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10128; state: DISABLED
+12-25 09:29:08.300  2552  2552 W OpenGLRenderer: Unknown dataspace 0
+12-25 09:29:08.300  2552  2701 I DialerDialerBlockedNumberPhoneLookupContributor: com.android.dialer.phonelookup.blockednumber.DialerBlockedNumberPhoneLookupContributor.getMostRecentInfo:99 getMostRecentInfo
+12-25 09:29:08.300  2552  2701 I DialerSystemBlockedNumberPhoneLookupContributor: com.android.dialer.phonelookup.blockednumber.SystemBlockedNumberPhoneLookupContributor.getMostRecentInfo:104 getMostRecentInfo
+12-25 09:29:08.303  2552  2710 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling VoicemailDataSource
+12-25 09:29:08.304  2552  2552 I DialerThemeSettingReceiver: com.android.dialer.theme.base.ThemeSettingReceiver.updateDarkTheme:62 receive intent: package=com.google.android.dialer, theme=THEME_PREFERENCE_FOLLOW_SYSTEM
+12-25 09:29:08.304  2552  2552 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: DARK_MODE_SET_FOLLOW_SYSTEM_BY_CONTACTS
+12-25 09:29:08.305  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling SpamCallDataSource
+12-25 09:29:08.306  2552  2765 I DialerSpamCallDataSource: com.android.dialer.calllog.datasources.spamcall.SpamCallDataSource.fill:81 fill
+12-25 09:29:08.306  2552  2765 I DialerSpamCallDataSource: com.android.dialer.calllog.datasources.spamcall.SpamCallDataSource.handleInserts:87 handleInserts
+12-25 09:29:08.306  2552  2552 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl$ServiceStateListener.onServiceStateChanged:284 enter
+12-25 09:29:08.308  2552  2552 I DialerDialerNavigationBarFragmentPeer: com.android.dialer.main.impl.bottomnav.DialerNavigationBarFragmentPeer$2.onNewData:109 should show voicemail tab: false
+12-25 09:29:08.319  2552  2765 I DialerVoicemailTabImpl: com.android.dialer.voicemail.tab.impl.VoicemailTabImpl.lambda$getShouldShowTabDataSource$0:75 has active voicemail provider: false, archived voicemails count: 0
+12-25 09:29:08.321  2552  2710 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling daj
+12-25 09:29:08.321  2552  2710 I DialerCallingNetworksStorage: com.android.dialer.callingnetworks.impl.CallingNetworksStorage.deleteAllMatching:301 Nothing to delete
+12-25 09:29:08.321  2552  2552 I DialerSearchFragment: com.android.dialer.searchfragment.list.SearchFragment.onLoadFinished:538 Loader finished: ijq{88103a id=2}
+12-25 09:29:08.322  2552  6894 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.lambda$isDeviceSupported$1:58 [RTT] isDeviceSupported: false
+12-25 09:29:08.323  2552  6893 I DialerRttDeviceCompatibility: com.android.dialer.rtt.settings.impl.configuration.RttDeviceCompatibility.lambda$isDeviceSupported$1:58 [RTT] isDeviceSupported: false
+12-25 09:29:08.323  2552  2765 I DialerCallButtonPropertiesLoader: com.android.dialer.dialpadview.CallButtonPropertiesLoader$1.onSuccess:100 displayRttCallButton - completed
+12-25 09:29:08.323  2552  2765 I DialerCallButtonPropertiesLoader: com.android.dialer.dialpadview.CallButtonPropertiesLoader.lambda$load$1:189 futures completed
+12-25 09:29:08.324  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainCallLogFragmentListener.onVoicemailStatusFetched:1796 onVoicemailStatusFetched
+12-25 09:29:08.324  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer$MainCallLogFragmentListener.onVoicemailStatusFetched:1798 new voicemail tab is enabled
+12-25 09:29:08.324  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.updateDeleteButtonEnabledState:1597 set delete button enabled: false
+12-25 09:29:08.339  2552  2765 I DialerFrequentsSuggestContacts: com.android.dialer.suggestcontacts.impl.FrequentsSuggestContacts.lambda$retrieveSortedNumberScoresFromDatabase$13:496 empty database: true
+12-25 09:29:08.339  2552  2765 I DialerFrequentsSuggestContacts: com.android.dialer.suggestcontacts.impl.FrequentsSuggestContacts.calculateAndSaveScore:303 calculateAndSaveScore
+12-25 09:29:08.340  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling CallRecordingDataSource
+12-25 09:29:08.340  2552  2765 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.fill:97 enter
+12-25 09:29:08.341  2552  2765 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.handleInsertsAndUpdatesFromAnnotatedCallLog:112 enter
+12-25 09:29:08.341  2552  2765 I DialerCallRecordingDataSourceStatusService: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSourceStatusService.lambda$getTimestampOfLastSyncedCallRecordingInfoMillis$5:100 lastSyncedCallRecordingInfoTimestamp 0
+12-25 09:29:08.342  2552  2701 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.lambda$getAnnotatedCallLogIdsToCallRecordingInfoMap$13:350 lastSyncedCallRecordingInfoTimestamp 0
+12-25 09:29:08.344  2552  2710 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.handleDeletesFromAnnotatedCallLog:152 enter
+12-25 09:29:08.346  2552  2711 I DialerSpeedDialEntryDatabaseHelper: com.android.dialer.speeddial.database.SpeedDialEntryDatabaseHelper.getAllEntries:233 exiting
+12-25 09:29:08.346  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.updateContactIdsAndLookupKeys:469 enter
+12-25 09:29:08.346  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.updateContactIdsAndLookupKeysWithoutSourceId:507 enter
+12-25 09:29:08.347  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.updateContactIdsAndLookupKeysWithSourceId:622 enter
+12-25 09:29:08.347  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.getCountryIso:1301 enter
+12-25 09:29:08.348  2552  2710 I DialerCallRecordingInfoStorageAsyncSqlite: com.android.dialer.callrecording.impl.storage.CallRecordingInfoStorageAsyncSqlite.deleteCallLogInitiated:477 enter
+12-25 09:29:08.349  2552  2710 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.addDeleteUpdatesFromCallRecordingInitiatedDeletes:196 enter
+12-25 09:29:08.349  2552  2710 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$3:173 filling VerifiedCallDataSource
+12-25 09:29:08.352  2552  2711 I DialerLegacyCountryDetector: com.android.dialer.location.LegacyCountryDetector.getCurrentCountryIso:134 returning Redacted-2-chars
+12-25 09:29:08.353  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:827 last updated at 0
+12-25 09:29:08.355  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:835 Finished removing deleted and corrupted contacts.
+12-25 09:29:08.358  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:887 Finished building the smart dial table.
+12-25 09:29:08.358  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:909 Finished querying the smart dial table for contact names.
+12-25 09:29:08.360  2552  2711 I DialerCallUtil: com.android.dialer.util.call.CallUtil.isVideoEnabled:140 isVideoEnabled: false
+12-25 09:29:08.362   400   568 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10128 pid=0
+12-25 09:29:08.362   400   568 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10128 => denied (188 us)
+12-25 09:29:08.362   400   568 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10128 pid=0
+12-25 09:29:08.362   400   568 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10128 => denied (379 us)
+12-25 09:29:08.363   400   568 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10128 pid=0
+12-25 09:29:08.363   400   568 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10128 => denied (357 us)
+12-25 09:29:08.384  2552  6882 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-25 09:29:08.384  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:964 Finished recreating index.
+12-25 09:29:08.391  2552  2552 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+12-25 09:29:08.393   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-25 09:29:08.394  2552  6882 I Gralloc4: mapper 4.x is not supported
+12-25 09:29:08.408  2552  2552 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-25 09:29:08.409  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.getSpeedDialUiItemsFromEntries:731 enter
+12-25 09:29:08.410  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.getStarredContactsWithRawContactId:881 enter
+12-25 09:29:08.411  2552  2552 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+12-25 09:29:08.417  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.lambda$loadCallButtons$7:1835 successfully fetched CallButtonProperties. showRttVisible: false, wifiCallingIconsConfig: [voiceOverWifi: false, videoOverWifi: false]
+12-25 09:29:08.418  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.showCallButtons:1933 showCallButtons [VOICE]
+12-25 09:29:08.421  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:970 Finished updating index stats.
+12-25 09:29:08.421  2552  2688 I DialerDialerDatabaseHelper: com.android.dialer.database.DialerDatabaseHelper.updateSmartDialDatabase:976 broadcasting smart dial update
+12-25 09:29:08.422  2552  2688 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=f5b04eaa-522a-4f1f-a59e-2f56a2800bd3, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+12-25 09:29:08.440  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.setSourceIdForNewStarredEntries:1239 enter
+12-25 09:29:08.441  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.requestHighResolutionPhoto:396 enter
+12-25 09:29:08.441  2552  2711 I DialerSpeedDialEntryDatabaseHelper: com.android.dialer.speeddial.database.SpeedDialEntryDatabaseHelper.insertUpdateAndDelete:391 enter
+12-25 09:29:08.443  2552  2711 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.speedDialUiItemsWithUpdatedIds:426 enter
+12-25 09:29:08.446  2552  2710 I DialerSpeedDialUiContentLoader: com.android.dialer.speeddial.loader.SpeedDialUiContentLoader.extractNonDuplicatedSuggestedContacts:206 enter
+12-25 09:29:08.448  2552  2710 I DialerSpeedDialUiContentLoader: com.android.dialer.speeddial.loader.SpeedDialUiContentLoader.loadWifiIconsConfigForSpeedDialContents:243 enter
+12-25 09:29:08.450  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$4:186 applying mutations
+12-25 09:29:08.450  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$5:200 coalescing call history
+12-25 09:29:08.450  2552  2765 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesce:109 coalesce
+12-25 09:29:08.451  2552  2765 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceWithSelection:166 coalesceWithSelection
+12-25 09:29:08.451  2552  2765 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceWithSelection:166 coalesceWithSelection
+12-25 09:29:08.451  2552  2765 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$6:209 coalescing conversation history
+12-25 09:29:08.451  2552  2765 I DialerConversationHistoryCoalescer: com.android.dialer.calllog.coalescer.ConversationHistoryCoalescer.coalesce:100 coalesce
+12-25 09:29:08.453  2552  2765 I DialerCallRecordingDataSource: com.android.dialer.callrecording.impl.calllog.CallRecordingDataSource.onSuccessfulFill:236 enter
+12-25 09:29:08.456  2552  2765 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+12-25 09:29:08.465  2552  2701 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceInternal:203 coalesceInternal
+12-25 09:29:08.466  2552  2701 I DialerConversationHistoryCoalescer: com.android.dialer.calllog.coalescer.ConversationHistoryCoalescer.coalesceInternal:125 coalesceInternal
+12-25 09:29:08.466  2552  2710 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.saveToFileForMissedCalls:121 saveToFileForMissedCalls
+12-25 09:29:08.468  2552  2765 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+12-25 09:29:08.468  2552  2701 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:162 start writing coalesced_rows_for_missed_calls
+12-25 09:29:08.468  2552  2701 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:167 finished writing coalesced_rows_for_missed_calls
+12-25 09:29:08.468  2552  2710 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.saveToFileForAllCallsInConversationHistory:142 saveToFileForAllCallsInConversationHistory
+12-25 09:29:08.475  2552  2688 I DialerCallHistoryCoalescer: com.android.dialer.calllog.coalescer.CallHistoryCoalescer.coalesceInternal:203 coalesceInternal
+12-25 09:29:08.476  2552  2710 I DialerCoalescedRowsUpdatedNotifier: com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForCallLogMissedCalls:68 notifyForCallLogMissedCalls
+12-25 09:29:08.477  2552  2688 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:162 start writing coalesced_rows_for_conversation_history_all_calls
+12-25 09:29:08.477  2552  2765 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.saveToFileForAllCalls:101 saveToFileForAllCalls
+12-25 09:29:08.478  2552  2701 I DialerCallerIdFeedbackPhoneLookupContributor: com.android.dialer.calleridfeedback.impl.phonelookup.CallerIdFeedbackPhoneLookupContributor.onSuccessfulBulkUpdate:133 Writing timestampOfLastCallerIdFeedbackLookup : 1798190948301
+12-25 09:29:08.479  2552  2711 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:162 start writing coalesced_rows_for_all_calls
+12-25 09:29:08.479  2552  2711 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:167 finished writing coalesced_rows_for_all_calls
+12-25 09:29:08.483  2552  2765 I DialerCoalescedRowsUpdatedNotifier: com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForCallLogAllCalls:57 notifyForCallLogAllCalls
+12-25 09:29:08.486  2552  2688 I DialerCoalescedRowsDao: com.android.dialer.calllog.coalescer.CoalescedRowsDao.save:167 finished writing coalesced_rows_for_conversation_history_all_calls
+12-25 09:29:08.487  2552  2710 I DialerCoalescedRowsUpdatedNotifier: com.android.dialer.calllog.coalescer.CoalescedRowsUpdatedNotifier.notifyForConversationHistory:79 notifyForConversationHistory
+12-25 09:29:08.487  2552  2710 I DialerRefreshAnnotatedCallLogWorker: com.android.dialer.calllog.refresh.impl.RefreshAnnotatedCallLogWorker.lambda$rebuild$7:219 coalesced row updated
+12-25 09:29:08.496  2552  2709 I DialerSystemCallLogUpdater: com.android.dialer.calllog.refresh.impl.SystemCallLogUpdater.getCallTypeUpdates:182 There are no system call log mutations
+12-25 09:29:08.497  2552  2709 I DialerSystemCallLogUpdater: com.android.dialer.calllog.refresh.impl.SystemCallLogUpdater.updateSystemCallLog:209 updated 0 rows
+12-25 09:29:08.499  2552  2765 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: ANNOTATED_CALL_LOG_FORCE_REFRESH_NO_CHANGES_NEEDED
+12-25 09:29:08.515  2552  2711 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2fb280c4-4613-4389-a829-619b09acccdb, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+12-25 09:29:08.782  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.782  2552  2552 D CompatibilityChangeReporter: Compat change id reported: 163400105; UID 10128; state: ENABLED
+12-25 09:29:08.782  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.786  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.790  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.791  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.791  2552  2552 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-25 09:29:08.791   521   592 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10128 pid=0
+12-25 09:29:08.791   521   592 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10128 => denied (118 us)
+12-25 09:29:08.791   521   592 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10128 pid=0
+12-25 09:29:08.791   521   592 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10128 => denied (14 us)
+12-25 09:29:08.791   521   592 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10128 pid=0
+12-25 09:29:08.792   521   592 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10128 => denied (11 us)
+12-25 09:29:08.793  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment$4.onAnimationStart:1779 slide up animation started
+12-25 09:29:08.801   521   538 I ActivityTaskManager: Displayed com.google.android.dialer/com.android.dialer.main.impl.MainActivity for user 0: +960ms
+12-25 09:29:08.803  2552  2552 I AssistStructure: Flattened final assist data: 13528 bytes, containing 1 windows, 104 views
+12-25 09:29:08.805   521   592 W InputManager-JNI: Input channel object 'da135c6 Splash Screen com.google.android.dialer (client)' was disposed without first being removed with the input manager!
+12-25 09:29:08.807  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: STOPPED
+12-25 09:29:08.809  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onSpeedDialUiItemListLoaded:751 enter
+12-25 09:29:08.810  2552  2552 I DialerSpeedDialUiItemMutator: com.android.dialer.speeddial.loader.SpeedDialUiItemMutator.updateDuoChannels:1137 enter
+12-25 09:29:08.810  2552  2552 I Dialerhlz: com.android.dialer.largescreensupport.LargeScreenSupportEnabledFn.isFavoriteTabTwoColumnLayoutEnabled:44 Two column layout for favorite tab is disabled by OTA flag
+12-25 09:29:08.811  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.showNoContactsEmptyContentView:898 enter
+12-25 09:29:08.836  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onSpeedDialUiItemListLoaded:798 exiting
+12-25 09:29:08.847  2552  2710 I DialerDuoKitImpl: com.android.dialer.duo.impl.DuoKitImpl.lambda$getDuoKitAvailability$7:531 DuoKit availability changed. Prev: 0, Current: 1
+12-25 09:29:08.849   521   592 I ImeTracker: com.google.android.dialer:14a6ad0a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_ALWAYS_HIDDEN_STATE
+12-25 09:29:08.849   521   592 I ImeTracker: com.google.android.dialer:14a6ad0a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:29:08.864  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:29:08.866  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:29:08.867  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment$4.onAnimationEnd:1789 slide up animation finished
+12-25 09:29:08.873  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.showCallButtons:1933 showCallButtons [VOICE]
+12-25 09:29:08.880  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x3(Phone) imeOptions=0x6 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.dialer fieldId=2131427905 fieldName=null extras=null}, false)
+12-25 09:29:08.880  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:29:08.882  2552  2552 I DialerPrimesMetrics: com.android.dialer.metrics.primes.PrimesMetrics.onAppInteractive:142 startupType: Favorites Tab, fragment: iwj{4798ba6} (2a694aa7-22cf-4272-810f-4a6aecf2cb8d id=0x7f0b02ee tag=speed_dial_fragment)
+12-25 09:29:08.883  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:29:08.884   521   538 I ActivityTaskManager: Fully drawn com.google.android.dialer/com.android.dialer.main.impl.MainActivity: +1s51ms
+12-25 09:29:08.893  1478  1478 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():88 Unregister key sequence hox{callback=bxi@a206384, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-25 09:29:08.893  1478  1478 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():88 Unregister key sequence hox{callback=bxi@a206384, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-25 09:29:08.895  5343  5343 I GmsCoreXrpcWrapper: Returning a channel provider with trafficStatsTag=18692 trafficStatsUid=-1
+12-25 09:29:09.060  5343  5343 W AutofillChimeraService: Pending fill request while another request in the same session was triggered. [CONTEXT service_id=177 ]
+12-25 09:29:09.130  5614  6908 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-25 09:29:09.251  1573  2192 D FillCallback: onSuccess(): null
+12-25 09:29:09.251  1573  2192 D AugmentedAutofillService: Service responded nothing in +90ms
+12-25 09:29:09.273  2552  2552 I DialerPrimesMetrics: com.android.dialer.metrics.primes.PrimesMetrics.recordMemory:109 recording memory for event: MainActivity.onResume
+12-25 09:29:09.600  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onPause:565 enter
+12-25 09:29:09.600  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onHidden:659 enter
+12-25 09:29:09.600  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.toShortcutSpeedDialInfos:669 enter
+12-25 09:29:09.600  2552  2552 I DialerMainSearchController: com.android.dialer.main.impl.MainSearchController.onActivityPause:623 enter
+12-25 09:29:09.600  2552  2711 I DialerDynamicShortcuts: com.android.dialer.shortcuts.DynamicShortcuts.refreshInBackground:113 refreshInBackground
+12-25 09:29:09.604  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: RESTARTED
+12-25 09:29:09.604  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: STARTED
+12-25 09:29:09.610   831   912 V SnapshotDrawerUtils: Drawing snapshot surface sizeMismatch=true
+12-25 09:29:09.612   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:29:09.624  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: RESUMED
+12-25 09:29:09.651  4850  4873 W OpenGLRenderer: Incorrectly called buildLayer on View: LinearLayout, destroying layer...
+12-25 09:29:09.710  1478  1562 I ProtoXDBBufferWrapper: ProtoXDBBufferWrapper.flushToStorage():153 Flushed 12 data item(s) to storage.
+12-25 09:29:09.710   831   914 D EGL_emulation: app_time_stats: avg=636.81ms min=10.60ms max=1641.55ms count=3
+12-25 09:29:09.808   831   831 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-25 09:29:09.828  2552  6882 D EGL_emulation: app_time_stats: avg=149.06ms min=13.24ms max=368.33ms count=7
+12-25 09:29:09.835   521  1228 I ImeTracker: hu.miki.fokusz:625df47f: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:29:09.836   521  1228 I ImeTracker: hu.miki.fokusz:625df47f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:29:09.848  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:29:09.858  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:29:09.858  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:29:09.858  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:29:09.859  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:29:09.859  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-25 09:29:09.859  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:29:09.859  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:29:09.860  1478  1478 I HardKeyTracker: HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@ee1c3ee, lastModifier=0, keyCodes=[57, 57], actions=[1, 0]}
+12-25 09:29:09.860  1478  1478 I HardKeyTracker: HardKeyTracker.registerKeySequence():62 Register key sequence hox{callback=eac@3bc7725, lastModifier=0, keyCodes=[58, 58], actions=[1, 0]}
+12-25 09:29:09.902  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onStop:571 enter
+12-25 09:29:09.902  2552  2552 I DialerPermissionsUtil: com.android.dialer.permissions.PermissionsUtil.unregisterPermissionReceiver:298 unregisterPermissionReceiver
+12-25 09:29:09.903  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.onStop:1009 onStop
+12-25 09:29:09.903  2552  2552 I DialerDialpadFragment: com.android.dialer.dialpadview.DialpadFragment.hideCallButtons:2190 hiding call buttons
+12-25 09:29:09.904  2552  2552 W PropertyValuesHolder: Method setOpacity() with type float not found on target class class com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+12-25 09:29:09.904  2552  2552 W PropertyValuesHolder: Method setScale() with type float not found on target class class com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+12-25 09:29:09.906   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:29:09.906   397   415 D audioserver: -129
+12-25 09:29:09.909  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onSaveInstanceState:626 enter
+12-25 09:29:09.909  2552  2552 I DialerSpeedDialFragmentPeer: com.android.dialer.speeddial.SpeedDialFragmentPeer.onSaveInstanceState:629 longPressedFavoriteContactIndex : Optional.empty
+12-25 09:29:09.909  2552  2552 I DialerMainActivityPeer: com.android.dialer.main.impl.MainActivityPeer.onSaveInstanceState:1133 enter
+12-25 09:29:09.909  2552  2552 I DialerMainSearchController: com.android.dialer.main.impl.MainSearchController.onSaveInstanceState:654 Saving FAB hidden state 'hidden: true'
+12-25 09:29:09.954  2552  3109 V ClearcutMetricXmitter: Transmission is done.
+12-25 09:29:09.954  2552  3109 V ClearcutMetricXmitter: Transmission is done.
+12-25 09:29:10.760  4850  4873 D EGL_emulation: app_time_stats: avg=45.92ms min=30.67ms max=63.46ms count=23
+12-25 09:29:10.866   340  5076 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 7327680
+12-25 09:29:11.616  4850  4873 W OpenGLRenderer: Incorrectly called buildLayer on View: LinearLayout, destroying layer...
+12-25 09:29:12.664   831   831 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-25 09:29:13.146  1575  2525 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:29:13.166  5343  6781 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 343 [CONTEXT service_id=218 ]
+12-25 09:29:13.172  5343  6868 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 343 [CONTEXT service_id=218 ]
+12-25 09:29:13.345   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:29:13.346   397   415 D audioserver: -129
+12-25 09:29:13.352  1953  2063 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:29:13.356   521  1228 D AccountManagerService: no credentials permission for usage of Account {name=xxxxx@xxxxxxx.xxx, type=com.google}, null by uid 10192 but ignoring since device is in test harness.
+12-25 09:29:13.394   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(33)
+12-25 09:29:13.394  4850  4873 D EGL_emulation: app_time_stats: avg=114.34ms min=30.37ms max=1692.48ms count=23
+12-25 09:29:13.508   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:29:13.508   397   506 D audioserver: -129
+12-25 09:29:14.161  5343  5605 I IPCThreadState: oneway function results for code 1 on binder at 0x72b7b3aa4b80 will be dropped but finished with status UNKNOWN_TRANSACTION and reply parcel size 80
+12-25 09:29:14.698   521  1228 D WifiNl80211Manager: Scan result ready event
+12-25 09:29:14.698   521  1228 D WifiNative: Scan result ready event
+12-25 09:29:14.807   831   913 D SplashScreenView: Build android.window.SplashScreenView{2c588d6 V.E...... ......ID 0,0-0,0}
+12-25 09:29:14.807   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:29:14.807   831   913 D SplashScreenView: Branding: view: android.view.View{950a757 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:29:14.809  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: PAUSED
+12-25 09:29:14.828  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5a199e8 in: PRE_ON_CREATE
+12-25 09:29:14.834   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:29:14.856  4850  4850 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 09:29:14.865  4850  4873 D EGL_emulation: app_time_stats: avg=487.39ms min=29.21ms max=1392.85ms count=3
+12-25 09:29:14.888   831   914 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-25 09:29:14.890  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5a199e8 in: CREATED
+12-25 09:29:14.892  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5a199e8 in: STARTED
+12-25 09:29:14.902   831   914 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-25 09:29:14.908  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5a199e8 in: RESUMED
+12-25 09:29:14.919  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:29:14.976   521   538 I ActivityTaskManager: Displayed hu.miki.fokusz/.MainActivity for user 0: +171ms
+12-25 09:29:14.985   831   912 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e347129
+12-25 09:29:14.986   521  2078 W InputManager-JNI: Input channel object 'b4f3a4f Splash Screen hu.miki.fokusz (client)' was disposed without first being removed with the input manager!
+12-25 09:29:15.032  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: STOPPED
+12-25 09:29:15.033  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@5c7b82f in: DESTROYED
+12-25 09:29:15.033  4850  4850 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@388abef
+12-25 09:29:15.033  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:29:15.033   521  1228 W InputManager-JNI: Input channel object '1fa90e9 hu.miki.fokusz/hu.miki.fokusz.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 09:29:15.037   521  1669 I ImeTracker: hu.miki.fokusz:7d677454: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:29:15.037   521  1669 I ImeTracker: hu.miki.fokusz:7d677454: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:29:15.037  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:29:15.038  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:29:15.038  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:29:15.038  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:29:15.038  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:29:16.057  4850  4873 D EGL_emulation: app_time_stats: avg=45.45ms min=32.32ms max=68.35ms count=24
+12-25 09:29:16.386   340  5076 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 7476736
+12-25 09:29:17.086  4850  4873 D EGL_emulation: app_time_stats: avg=46.74ms min=31.43ms max=54.94ms count=22
+12-25 09:29:17.797   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 09:29:18.381  4850  4873 W OpenGLRenderer: Incorrectly called buildLayer on View: LinearLayout, destroying layer...
+12-25 09:29:18.418  4850  4873 D EGL_emulation: app_time_stats: avg=147.11ms min=32.48ms max=961.38ms count=9
+12-25 09:29:19.697  1478  1562 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdownVoiceInternal():95 shutdownVoiceInternal()
+12-25 09:29:19.705   334  6930 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10131 0}
+12-25 09:29:19.706   334  6932 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 09:29:19.706   334  6932 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de510853b10
+12-25 09:29:19.706   334  6932 I resolv  : doQuery: rcode=0, ancount=8, return value=173
+12-25 09:29:19.706   334  6931 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 09:29:19.706   334  6931 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de460854a90
+12-25 09:29:19.706   334  6931 I resolv  : doQuery: rcode=0, ancount=8, return value=269
+12-25 09:29:19.895  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:29:19.895  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:29:19.895  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:29:19.895  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:29:19.895  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:29:19.895  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:29:19.895  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:29:19.895  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:29:19.895  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:29:19.895  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:29:19.895  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:29:19.895  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:29:19.895  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:29:19.895  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:29:19.895  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:29:19.913  1575  2727 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:29:19.954  5343  5372 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 350 [CONTEXT service_id=218 ]
+12-25 09:29:19.957  5343  6781 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 11 uptime_millis: 11 exec_start_elapsed_seconds: 350 [CONTEXT service_id=218 ]
+12-25 09:29:20.131  4850  4873 W OpenGLRenderer: Incorrectly called buildLayer on View: LinearLayout, destroying layer...
+12-25 09:29:20.162  4850  4873 D EGL_emulation: app_time_stats: avg=869.44ms min=45.33ms max=1693.55ms count=2
+12-25 09:29:21.134  4850  4868 I TestRunner: finished: m_iris_kartya(hu.miki.fokusz.WorkoutUiTest)

@@ -1,0 +1,332 @@
+12-25 09:28:42.973  4850  4868 I TestRunner: started: k_iris_hogy_ment(hu.miki.fokusz.WorkoutUiTest)
+12-25 09:28:42.983   831   914 D EGL_emulation: app_time_stats: avg=42894.48ms min=42894.48ms max=42894.48ms count=1
+12-25 09:28:42.984  1036  1036 D TopLevelSettings: Stop waiting observers
+12-25 09:28:43.034  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:28:43.066  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:28:43.070  1953  4890 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:28:43.084   831   913 D SplashScreenView: Build android.window.SplashScreenView{b9a5621 V.E...... ......ID 0,0-0,0}
+12-25 09:28:43.084   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:28:43.084   831   913 D SplashScreenView: Branding: view: android.view.View{57aea46 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:28:43.105  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:28:43.108  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:28:43.108  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:28:43.115   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:28:43.126  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@20e33db in: PRE_ON_CREATE
+12-25 09:28:43.133  4850  4850 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 09:28:43.189  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@20e33db in: CREATED
+12-25 09:28:43.191  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@20e33db in: STARTED
+12-25 09:28:43.199  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@20e33db in: RESUMED
+12-25 09:28:43.205  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:43.209   334  6818 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10192 0}
+12-25 09:28:43.214   334  6823 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-25 09:28:43.214   334  6822 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-25 09:28:43.214   334  6822 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7de4b084cc50
+12-25 09:28:43.214   334  6822 I resolv  : doQuery: rcode=0, ancount=0, return value=93
+12-25 09:28:43.221   334  6823 I resolv  : res_nsend: used send_dg 44 terrno: 0
+12-25 09:28:43.222   334  6823 I resolv  : doQuery: rcode=0, ancount=1, return value=44
+12-25 09:28:43.223  4850  6817 D TrafficStats: tagSocket(88) with statsTag=0xffffffff, statsUid=-1
+12-25 09:28:43.261   521   538 I ActivityTaskManager: Displayed hu.miki.fokusz/.MainActivity for user 0: +185ms
+12-25 09:28:43.268   521  1228 I ImeTracker: hu.miki.fokusz:ce95e897: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:28:43.268   521  1228 I ImeTracker: hu.miki.fokusz:ce95e897: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:28:43.270  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:28:43.270  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:28:43.270  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:28:43.270  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:28:43.271  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:43.313   831   912 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@ef1a471
+12-25 09:28:43.314   521   592 W InputManager-JNI: Input channel object '7f3f634 Splash Screen hu.miki.fokusz (client)' was disposed without first being removed with the input manager!
+12-25 09:28:43.454  1036  1036 D DashboardFragment: unregister observer: @63af3dc, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-25 09:28:43.459  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:28:43.459  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-25 09:28:43.460  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:28:44.306  4850  4873 D EGL_emulation: app_time_stats: avg=43.36ms min=30.63ms max=58.04ms count=24
+12-25 09:28:45.256  1478  1562 I ProtoXDBBufferWrapper: ProtoXDBBufferWrapper.flushToStorage():153 Flushed 6 data item(s) to storage.
+12-25 09:28:45.337  4850  4873 D EGL_emulation: app_time_stats: avg=44.08ms min=30.71ms max=52.70ms count=23
+12-25 09:28:46.355  4850  4873 D EGL_emulation: app_time_stats: avg=44.23ms min=34.13ms max=51.46ms count=23
+12-25 09:28:46.623  1953  6725 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:28:46.641  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@20e33db in: PAUSED
+12-25 09:28:46.646   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:28:46.662   831   913 D SplashScreenView: Build android.window.SplashScreenView{8bb4a22 V.E...... ......ID 0,0-0,0}
+12-25 09:28:46.662   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:28:46.662   831   913 D SplashScreenView: Branding: view: android.view.View{a11cb3 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:28:46.712  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@d097486 in: PRE_ON_CREATE
+12-25 09:28:46.717  4850  4850 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 09:28:46.749   831   914 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-25 09:28:46.758  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@d097486 in: CREATED
+12-25 09:28:46.758  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@d097486 in: STARTED
+12-25 09:28:46.762  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@d097486 in: RESUMED
+12-25 09:28:46.768   831   914 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-25 09:28:46.777  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:46.824   521   538 I ActivityTaskManager: Displayed hu.miki.fokusz/.MainActivity for user 0: +195ms
+12-25 09:28:46.855   521  2079 I ImeTracker: hu.miki.fokusz:d901a6ac: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:28:46.855   521  2079 I ImeTracker: hu.miki.fokusz:d901a6ac: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:28:46.857  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:28:46.858  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:28:46.858  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:28:46.859  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:28:46.860  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:46.861   831   912 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@56160e7
+12-25 09:28:46.868   521  2079 W InputManager-JNI: Input channel object 'efc2892 Splash Screen hu.miki.fokusz (client)' was disposed without first being removed with the input manager!
+12-25 09:28:46.937  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@20e33db in: STOPPED
+12-25 09:28:46.937  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@20e33db in: DESTROYED
+12-25 09:28:46.938  4850  4850 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@f203020
+12-25 09:28:46.938  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:46.939   521  2078 W InputManager-JNI: Input channel object '3a44293 hu.miki.fokusz/hu.miki.fokusz.MainActivity (client)' was disposed without first being removed with the input manager!
+12-25 09:28:47.785   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 09:28:47.920  4850  4873 D EGL_emulation: app_time_stats: avg=47.79ms min=30.70ms max=82.53ms count=23
+12-25 09:28:48.954  4850  4873 D EGL_emulation: app_time_stats: avg=42.61ms min=31.37ms max=53.78ms count=24
+12-25 09:28:49.970  4850  4873 D EGL_emulation: app_time_stats: avg=44.15ms min=33.86ms max=53.17ms count=23
+12-25 09:28:50.080  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:50.080   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:28:50.081   397   593 D audioserver: -129
+12-25 09:28:50.081  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:50.083   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(44)
+12-25 09:28:50.108  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:28:50.109  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:28:50.110  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null}, false)
+12-25 09:28:50.110  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:28:50.110  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:50.128   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(31)
+12-25 09:28:50.242   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:28:50.242   397   506 D audioserver: -129
+12-25 09:28:50.282  4850  4850 I ImeTracker: hu.miki.fokusz:992f114a: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-25 09:28:50.282  4850  4850 D InputMethodManager: showSoftInput() view=android.widget.EditText{da6f53d VFED.VCL. .F...... 101,421-979,647 aid=1073741825} flags=1 reason=SHOW_SOFT_INPUT
+12-25 09:28:50.284  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.284  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null}, false)
+12-25 09:28:50.285  1478  1562 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.285  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:50.285  1478  1478 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-25 09:28:50.286  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-25 09:28:50.286  1478  1478 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-25 09:28:50.286  1478  1478 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-25 09:28:50.287  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-25 09:28:50.287  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-25 09:28:50.287  1478  1478 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-25 09:28:50.288  1478  1478 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-25 09:28:50.289  1478  6559 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-25 09:28:50.289  1478  6559 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-25 09:28:50.292  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 352 height for app when screen height:1920, header height:141 and isFullscreenMode:false, so the max keyboard body height is:1427
+12-25 09:28:50.293  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.294  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+12-25 09:28:50.295  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-25 09:28:50.295  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-25 09:28:50.295  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-25 09:28:50.295  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-25 09:28:50.295  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-25 09:28:50.297  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 352 height for app when screen height:1920, header height:141 and isFullscreenMode:false, so the max keyboard body height is:1427
+12-25 09:28:50.299  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.305  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.305  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.305  1478  1478 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-25 09:28:50.305  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:50.306  1478  1478 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 0
+12-25 09:28:50.307  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:50.309  1478  1478 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 0
+12-25 09:28:50.310  1478  1478 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=tablet_device_size=large_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-25 09:28:50.313  1478  1478 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-25 09:28:50.369  4850  4850 D InsetsController: show(ime(), fromIme=true)
+12-25 09:28:50.370  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.371  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:50.372  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:50.373  1478  2620 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-25 09:28:50.382  5397  5397 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:50.382  5397  5397 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:50.384  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:50.389  5397  5397 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:50.389  5397  5397 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:50.391  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:50.441  4850  4850 I ImeTracker: hu.miki.fokusz:992f114a: onShown
+12-25 09:28:50.490  1478  1478 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-25 09:28:51.100  4850  4873 D EGL_emulation: app_time_stats: avg=139.95ms min=31.48ms max=500.29ms count=8
+12-25 09:28:51.458  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:28:51.459  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:28:51.459  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:28:51.459  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:28:51.459  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:28:51.459  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:28:51.459  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:28:51.459  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:28:51.459  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:28:51.459  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:28:51.459  4837  4846 W System  : A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-25 09:28:51.459  4837  4846 W System  : java.lang.Throwable: Explicit termination method 'HardwareBuffer.close' not called
+12-25 09:28:51.459  4837  4846 W System  : 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-25 09:28:51.459  4837  4846 W System  : 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-25 09:28:51.459  4837  4846 W System  : 	at android.hardware.HardwareBuffer.<init>(HardwareBuffer.java:266)
+12-25 09:28:51.473  1575  2182 W MediaProvider: isAppCloneUserPair for user 0: false
+12-25 09:28:51.509  5343  6782 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 321 [CONTEXT service_id=218 ]
+12-25 09:28:51.515  5343  6781 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 13 uptime_millis: 13 exec_start_elapsed_seconds: 321 [CONTEXT service_id=218 ]
+12-25 09:28:51.618  4850  4850 I ImeTracker: hu.miki.fokusz:64997cf9: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-25 09:28:51.619   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:28:51.619   397   593 D audioserver: -129
+12-25 09:28:51.621  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241
+12-25 09:28:51.621  1478  1478 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-25 09:28:51.622  1478  1478 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+12-25 09:28:51.623  1478  1478 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-25 09:28:51.623  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-25 09:28:51.623  1478  1478 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-25 09:28:51.624  1478  1562 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+12-25 09:28:51.640  1478  1562 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+12-25 09:28:51.643  4850  4850 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@265424846 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@d12c05c
+12-25 09:28:51.657   831   831 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-25 09:28:51.755  4850  4850 I ImeTracker: hu.miki.fokusz:57fbfdbd: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-25 09:28:51.756   521  1228 I ImeTracker: hu.miki.fokusz:57fbfdbd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:28:51.757  4850  4850 I ImeTracker: hu.miki.fokusz:64997cf9: onHidden
+12-25 09:28:51.761   521   530 I system_server: Background young concurrent copying GC freed 542855(23MB) AllocSpace objects, 15(292KB) LOS objects, 45% free, 27MB/50MB, paused 2.318ms,43us total 126.229ms
+12-25 09:28:51.851   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:28:51.851   397   506 D audioserver: -129
+12-25 09:28:52.106  4850  4873 D EGL_emulation: app_time_stats: avg=82.63ms min=24.95ms max=500.03ms count=12
+12-25 09:28:52.182  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:52.183   397  6063 D audioserver: FGS Logger Transaction failed
+12-25 09:28:52.183   397  6063 D audioserver: -129
+12-25 09:28:52.208  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:28:52.210  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null}, true)
+12-25 09:28:52.210  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:28:52.210  4850  4873 W OpenGLRenderer: Incorrectly called buildLayer on View: LinearLayout, destroying layer...
+12-25 09:28:52.211  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:52.212  1478  1478 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-25 09:28:52.409  4850  4850 I ImeTracker: hu.miki.fokusz:797583d4: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-25 09:28:52.409  4850  4850 D InputMethodManager: showSoftInput() view=android.widget.EditText{da6f53d VFED.VCL. .F...... 101,421-979,647 aid=1073741825} flags=1 reason=SHOW_SOFT_INPUT
+12-25 09:28:52.411  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.411  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null}, false)
+12-25 09:28:52.412  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:52.412  1478  1478 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-25 09:28:52.412  1478  1562 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.413  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-25 09:28:52.413  1478  1478 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-25 09:28:52.414  1478  1478 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-25 09:28:52.414  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-25 09:28:52.414  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-25 09:28:52.414  1478  6559 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-25 09:28:52.414  1478  1478 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-25 09:28:52.415  1478  6559 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-25 09:28:52.416  1478  1478 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-25 09:28:52.418  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 352 height for app when screen height:1920, header height:141 and isFullscreenMode:false, so the max keyboard body height is:1427
+12-25 09:28:52.418  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.419  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+12-25 09:28:52.419  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-25 09:28:52.419  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-25 09:28:52.419  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-25 09:28:52.419  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-25 09:28:52.419  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-25 09:28:52.419  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 352 height for app when screen height:1920, header height:141 and isFullscreenMode:false, so the max keyboard body height is:1427
+12-25 09:28:52.420  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.420  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.420  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.421  1478  1478 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-25 09:28:52.421  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:52.421  1478  1478 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 0
+12-25 09:28:52.421  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:52.421   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:28:52.421   397   506 D audioserver: -129
+12-25 09:28:52.422  1478  1478 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 0
+12-25 09:28:52.422  1478  1478 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=tablet_device_size=large_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-25 09:28:52.423  1478  1478 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-25 09:28:52.428  5397  5397 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.428  5397  5397 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.432  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.455  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.455  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.455  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:52.456  1478  2620 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-25 09:28:52.457  4850  4850 D InsetsController: show(ime(), fromIme=true)
+12-25 09:28:52.461  5397  5397 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.461  5397  5397 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.462  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.469  1478  1478 W AndroidSpellCheckerService: AndroidSpellCheckerService.initialize():82 initialize...
+12-25 09:28:52.469  1478  1478 I ShortcutsDataManager: ShortcutsDataManager.onContentChanged():70 onContentChanged()
+12-25 09:28:52.469  1478  1478 I ContactsDataManager: ContactsDataManager.onContentChanged():156 onContentChanged()
+12-25 09:28:52.469  1478  1478 W AndroidSpellCheckerService: AndroidSpellCheckerService.initialize():94 initialize...done
+12-25 09:28:52.501  4850  4850 I ImeTracker: hu.miki.fokusz:797583d4: onShown
+12-25 09:28:52.502  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null}, true)
+12-25 09:28:52.502  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:28:52.503  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:52.503  1478  1478 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-25 09:28:52.503  1478  1478 W SessionManager: SessionManager.endSession():96 Child session [INPUT_VIEW_SESSION] is not ended while ending session [{INPUT_SESSION=1798190932212, INPUT_VIEW_SESSION=1798190932411, TRAINING_CACHE_SESSION=1798190932413, IME_SESSION=1798190932413}], ending it now.
+12-25 09:28:52.503  1478  1478 W SessionManager: SessionManager.endSession():96 Child session [IME_SESSION] is not ended while ending session [{INPUT_SESSION=1798190932212, INPUT_VIEW_SESSION=1798190932411, TRAINING_CACHE_SESSION=1798190932413, IME_SESSION=1798190932413}], ending it now.
+12-25 09:28:52.504  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null}, true)
+12-25 09:28:52.506  1478  1562 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.507  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:52.507  1478  1478 W ModuleManager: ModuleManager.loadModule():450 Module erj is not available
+12-25 09:28:52.508  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-25 09:28:52.508  1478  1478 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-25 09:28:52.509  1478  1478 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-25 09:28:52.509  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-25 09:28:52.509  1478  1478 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-25 09:28:52.509  1478  1478 W SessionManager: SessionManager.endSession():88 Try to end a not begun session [IME_SESSION].
+12-25 09:28:52.509  1478  1562 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+12-25 09:28:52.510  1478  1478 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null, IncognitoMode = false, DeviceLocked = false
+12-25 09:28:52.510  1478  1562 I NebulaeTrainingCacheMetricsProcessor: NebulaeTrainingCacheMetricsProcessor.processEndSession():447 No input action collection in this session, skip logging.
+12-25 09:28:52.510  1478  1478 I Delight5Facilitator: Delight5Facilitator.initializeForIme():777 initializeForIme() : Locale = [en_US], layout = qwerty
+12-25 09:28:52.510  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():55 cancelShutdown()
+12-25 09:28:52.511  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():67 syncLanguagePacks()
+12-25 09:28:52.511  1478  1478 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1003 inline flag updated to:false
+12-25 09:28:52.512  1478  6559 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():205 maybeScheduleAutoPackDownloadForFallback()
+12-25 09:28:52.512  1478  6559 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():195 maybeScheduleAutoPackDownload() for language tag en-US
+12-25 09:28:52.520  1478  1478 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-25 09:28:52.524  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 352 height for app when screen height:1920, header height:141 and isFullscreenMode:false, so the max keyboard body height is:1427
+12-25 09:28:52.525  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.525  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_OPTIONAL
+12-25 09:28:52.525  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-25 09:28:52.526  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = BODY, shownType = SHOW_MANDATORY
+12-25 09:28:52.526  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-25 09:28:52.526  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = FLOATING_CANDIDATES, shownType = HIDE
+12-25 09:28:52.526  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = false
+12-25 09:28:52.526  1478  1478 I KeyboardViewUtil: KeyboardViewUtil.calculateMaxKeyboardBodyHeight():40 leave 352 height for app when screen height:1920, header height:141 and isFullscreenMode:false, so the max keyboard body height is:1427
+12-25 09:28:52.527  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.528  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.528  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.528  1478  1478 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-25 09:28:52.528  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:52.528  1478  1478 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 0
+12-25 09:28:52.528  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:52.530  1478  1478 I AndroidIME: KeyboardViewManager.updateKeyboardBodyViewHolderPaddingBottom():604 Set finalPaddingBottom = 0 while keyboardBottomGapFromScreen = 0; navigationHeight = 0
+12-25 09:28:52.530  1478  1478 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=tablet_device_size=large_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-25 09:28:52.532  1478  1478 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomatically():383 No private IME option set to start voice input.
+12-25 09:28:52.533  1478  1478 I ShortcutsDataManager: AbstractContentDataManager.startImportContentTask():234 startImportContentTask()
+12-25 09:28:52.547  5397  5397 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.547  5397  5397 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.549  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.560  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.561  1478  1478 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode tablet_large by ui mode:1 and smallestScreenWidthDp:384
+12-25 09:28:52.561  1478  1478 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-25 09:28:52.562  1478  2620 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():457 setKeyboardLayout()
+12-25 09:28:52.572  5397  5397 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.572  5397  5397 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.573  1478  1891 I ShortcutsDataManager: AbstractContentDataManager$ImportContentTask.doInBackground():248 doInBackground()
+12-25 09:28:52.574  1478  1891 I PersonalDictionaryDataHandler: PersonalDictionaryDataHandler.beginProcess():111 LanguageTags = [en-US]
+12-25 09:28:52.580  5397  5397 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-25 09:28:52.588  1478  1891 I ShortcutsDataManager: AbstractContentDataManager.importRecords():338 importRecords() : Success : Count = 0
+12-25 09:28:52.589  1478  1891 I ShortcutsDataManager: AbstractContentDataManager.importContentData():288 importContentData() : Ending import process
+12-25 09:28:52.589  1478  2620 I Delight5Decoder: Delight5DecoderWrapper.unloadLanguageModel():857 unloadLanguageModel() : 4, version [n/a]
+12-25 09:28:52.593  1478  1891 I PersonalLanguageModelUpdater: PersonalLanguageModelUpdater$UpdateOperation.performInternal():162 run() : Added 0 words and 0 shortcuts
+12-25 09:28:52.594  1478  1891 I DynamicLanguageModelOperation: DynamicLanguageModelOperation.perform():41 perform() : 4 : cje : Completed
+12-25 09:28:52.594  1478  2620 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 4, version [n/a]
+12-25 09:28:52.595  1478  2620 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 4.en
+12-25 09:28:52.595  1478  1478 I ShortcutsDataManager: AbstractContentDataManager$ImportContentTask.onPostExecute():259 onPostExecute() : Result = [2,0]
+12-25 09:28:52.595  1478  1478 I ShortcutsDataManager: ShortcutsDataManager.onImportFinished():80 onImportFinished() : Result = 2 : Count = 0
+12-25 09:28:52.669   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:28:52.669   397   593 D audioserver: -129
+12-25 09:28:52.671  4850  4850 I ImeTracker: hu.miki.fokusz:7e480b06: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-25 09:28:52.672  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241
+12-25 09:28:52.673  1478  1478 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-25 09:28:52.674  1478  1478 I InputBundle: InputBundle.consumeEvent():923 Skip consuming an event as keyboard status is 0
+12-25 09:28:52.675  1478  1478 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-25 09:28:52.675  1478  1478 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-25 09:28:52.676  1478  1562 W ModuleManager: ModuleManager.loadModule():450 Module jjj is not available
+12-25 09:28:52.676  1478  1478 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-25 09:28:52.684  1953  6725 W ContentResolver: Failed to get type for: content://com.android.calendar (Unknown URL content://com.android.calendar)
+12-25 09:28:52.685  4850  4850 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@265424846 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@a34f88c
+12-25 09:28:52.695  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x20001(Normal) imeOptions=0x40000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x3000 hintText=non-empty label=null packageName=hu.miki.fokusz fieldId=-1 fieldName=null extras=null}, true)
+12-25 09:28:52.695  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:28:52.698  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:28:52.698  1478  1478 W SessionManager: SessionManager.beginSession():53 Try to begin an already begun session [INPUT_SESSION], end it first
+12-25 09:28:52.709  4850  4850 I ImeTracker: hu.miki.fokusz:3454166a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-25 09:28:52.709   521  2355 I ImeTracker: hu.miki.fokusz:3454166a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:28:52.709  4850  4850 I ImeTracker: hu.miki.fokusz:7e480b06: onHidden
+12-25 09:28:52.724   521  2355 D AccountManagerService: no credentials permission for usage of Account {name=xxxxx@xxxxxxx.xxx, type=com.google}, null by uid 10192 but ignoring since device is in test harness.
+12-25 09:28:52.913   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:28:52.913   397   506 D audioserver: -129
+12-25 09:28:53.107  4850  4873 D EGL_emulation: app_time_stats: avg=57.01ms min=7.79ms max=214.27ms count=17
+12-25 09:28:54.155  4850  4873 D EGL_emulation: app_time_stats: avg=45.41ms min=32.90ms max=53.37ms count=23
+12-25 09:28:54.440  4850  4868 I TestRunner: finished: k_iris_hogy_ment(hu.miki.fokusz.WorkoutUiTest)

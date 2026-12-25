@@ -1,0 +1,90 @@
+12-25 09:25:55.784  4850  4868 I TestRunner: started: d_magatol_is_vegiger(hu.miki.fokusz.WorkoutUiTest)
+12-25 09:25:55.793   831   913 D SplashScreenView: Build android.window.SplashScreenView{dbb9bdc V.E...... ......ID 0,0-0,0}
+12-25 09:25:55.793   831   913 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-25 09:25:55.793   831   913 D SplashScreenView: Branding: view: android.view.View{a8694e5 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-25 09:25:55.807   521   751 I ImeTracker: com.android.settings:c67bfd56: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-25 09:25:55.807   521   751 I ImeTracker: com.android.settings:c67bfd56: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:25:55.808  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:25:55.812   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-25 09:25:55.817  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:25:55.817  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-25 09:25:55.817  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:25:55.819  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:25:55.834  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:25:55.835  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:25:55.835  1036  1036 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-25 09:25:55.859  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@9bf51aa in: PRE_ON_CREATE
+12-25 09:25:55.875  4850  4850 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-25 09:25:55.908   397  4320 D AF::TrackHandle: OpPlayAudio: track:68 usage:1 not muted
+12-25 09:25:55.911   397  4320 D AF::TrackHandle: OpPlayAudio: track:69 usage:1 not muted
+12-25 09:25:55.915   397  4320 D AF::TrackHandle: OpPlayAudio: track:70 usage:1 not muted
+12-25 09:25:55.917   397  4320 D AF::TrackHandle: OpPlayAudio: track:71 usage:1 not muted
+12-25 09:25:55.919  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@9bf51aa in: CREATED
+12-25 09:25:55.919  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@9bf51aa in: STARTED
+12-25 09:25:55.924  4850  4850 D LifecycleMonitor: Lifecycle status change: hu.miki.fokusz.MainActivity@9bf51aa in: RESUMED
+12-25 09:25:55.935  4850  4850 D AutofillManager: view not autofillable - has multiline input type
+12-25 09:25:55.968   521   538 I ActivityTaskManager: Displayed hu.miki.fokusz/.MainActivity for user 0: +174ms
+12-25 09:25:55.985   521   592 I ImeTracker: hu.miki.fokusz:ba743155: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_STATE_HIDDEN_FORWARD_NAV
+12-25 09:25:55.985   521   592 I ImeTracker: hu.miki.fokusz:ba743155: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-25 09:25:55.985   831   912 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@cca286c
+12-25 09:25:55.985   521  2080 W InputManager-JNI: Input channel object 'f3b28c2 Splash Screen hu.miki.fokusz (client)' was disposed without first being removed with the input manager!
+12-25 09:25:55.986  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227
+12-25 09:25:55.987  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-25 09:25:55.987  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=hu.miki.fokusz fieldId=0 fieldName=null extras=null}, false)
+12-25 09:25:55.987  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-25 09:25:55.987  1478  1478 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-25 09:25:56.008  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:25:56.009  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode 1
+12-25 09:25:56.009  1020  1308 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-25 09:25:56.011  1036  1036 D DashboardFragment: unregister observer: @63af3dc, uri: content://com.google.android.apps.wellbeing.api/digitalWellbeingSummary
+12-25 09:25:56.967   334   375 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.07ms>
+12-25 09:25:56.967   334   375 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-25 09:25:56.968   334   375 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.05ms>
+12-25 09:25:56.968   334   375 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-25 09:25:57.752  4850  4873 D EGL_emulation: app_time_stats: avg=358.62ms min=14.80ms max=885.96ms count=5
+12-25 09:25:57.780   831   831 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-25 09:25:58.428   340  5076 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1507968
+12-25 09:25:58.868  4850  4873 D EGL_emulation: app_time_stats: avg=372.02ms min=14.72ms max=1001.51ms count=3
+12-25 09:25:59.881   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:25:59.882   397   415 D audioserver: -129
+12-25 09:25:59.901  4850  4873 D EGL_emulation: app_time_stats: avg=516.71ms min=14.92ms max=1018.51ms count=2
+12-25 09:26:00.036   831   914 D EGL_emulation: app_time_stats: avg=1064.71ms min=4.15ms max=4086.37ms count=4
+12-25 09:26:00.036  1573  1954 I AiAiEcho: Predicting[0]:
+12-25 09:26:00.036  1573  1954 I AiAiEcho: EchoTargets:
+12-25 09:26:00.036  1573  1954 I AiAiEcho: Filtered by AiAi flag check:
+12-25 09:26:00.037  1573  1954 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:
+12-25 09:26:00.037  1573  1954 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-25 09:26:00.042   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:26:00.042   397   506 D audioserver: -129
+12-25 09:26:00.048   831   831 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-25 09:26:00.464   831   831 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-25 09:26:00.799   397  5964 D audioserver: FGS Logger Transaction failed
+12-25 09:26:00.799   397  5964 D audioserver: -129
+12-25 09:26:00.835   397   506 D AudioFlinger: mixer(0x7ae36d698930) throttle end: throttle time(35)
+12-25 09:26:01.040   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:26:01.040   397   506 D audioserver: -129
+12-25 09:26:01.831   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:26:01.831   397   415 D audioserver: -129
+12-25 09:26:01.851  4850  4873 D EGL_emulation: app_time_stats: avg=389.90ms min=15.04ms max=1017.88ms count=5
+12-25 09:26:02.059   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:26:02.060   397   506 D audioserver: -129
+12-25 09:26:02.864   397  5964 D audioserver: FGS Logger Transaction failed
+12-25 09:26:02.864   397  5964 D audioserver: -129
+12-25 09:26:02.885  4850  4873 D EGL_emulation: app_time_stats: avg=516.77ms min=15.29ms max=1018.26ms count=2
+12-25 09:26:03.463   831   831 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-25 09:26:03.896   397   506 D audioserver: FGS Logger Transaction failed
+12-25 09:26:03.896   397   506 D audioserver: -129
+12-25 09:26:04.368   397  4320 D audioserver: FGS Logger Transaction failed
+12-25 09:26:04.368   397   593 D audioserver: FGS Logger Transaction failed
+12-25 09:26:04.368   397   593 D audioserver: -129
+12-25 09:26:04.369   397   415 D audioserver: FGS Logger Transaction failed
+12-25 09:26:04.369   397  1781 D audioserver: FGS Logger Transaction failed
+12-25 09:26:04.369   397  1781 D audioserver: -129
+12-25 09:26:04.369   397   415 D audioserver: -129
+12-25 09:26:04.369   397  4320 D audioserver: -129
+12-25 09:26:05.067  4850  4873 D EGL_emulation: app_time_stats: avg=2181.88ms min=2181.88ms max=2181.88ms count=1
+12-25 09:26:06.034  5343  5343 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-25 09:26:06.056  5343  5343 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-25 09:26:06.480   831   831 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-25 09:26:06.763   340  5076 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1840896
+12-25 09:26:07.330  4850  4868 I TestRunner: finished: d_magatol_is_vegiger(hu.miki.fokusz.WorkoutUiTest)
