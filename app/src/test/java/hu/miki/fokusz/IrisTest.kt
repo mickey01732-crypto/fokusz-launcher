@@ -78,4 +78,45 @@ class IrisTest {
         assertEquals(120, JSONObject(call("n, " + "t".repeat(200)).json("a", 1)).getString("tema").length)
         assertEquals(699, IrisDraft.cut("a".repeat(699) + "😀", 700).length)
     }
+
+    // ---------- kártya ----------
+
+    private val ki = """{"v":1,"frissitve":1799150000000,"hivasok":[{"id":"h1","nev":"Nagy Éva","tema":"ajánlat","esedekes":"2027-01-04","ora":"14:00","proba":1},
+        {"id":"h2","nev":"Kiss Béla","esedekes":"2027-01-03"},{"id":"h3","nev":"Holnapi","esedekes":"2027-01-05"},{"id":"h4","nev":"Tóth Pál","esedekes":"2027-01-04","ora":null},{"nev":"hibás"}],"teendo":4,"honfoglalo":"1. hét · 22K 4/6 beküldve"}"""
+
+    @Test fun allapot_olvasasa() {
+        val s = IrisState.parse(ki)!!
+        assertEquals(4, s.calls.size); assertEquals("4 teendő · 1. hét · 22K 4/6 beküldve", IrisState.footer(s.todos, s.game))
+        assertEquals(listOf("h2", "h1", "h4"), IrisState.due(s.calls, emptyList(), emptyMap(), today).map { it.id })
+        assertEquals(listOf("tegnap", "14:00", "ma"), IrisState.due(s.calls, emptyList(), emptyMap(), today).map { IrisState.whenText(it, today) })
+        assertEquals(4, IrisState.parse("<p>" + ki.replace("\"", "&quot;") + "<br></p>")!!.calls.size)
+        assertNull(IrisState.parse("valami")); assertNull(IrisState.parse(null)); assertNull(IrisState.parse("{}"))
+    }
+
+    @Test fun lezart_es_atutemezett_hivas() {
+        val c = IrisCall("h1", "Nagy Éva", "", today, "14:00", 0)
+        val done = mapOf("h1" to c.stamp)
+        assertEquals(0, IrisState.due(listOf(c), emptyList(), done, today).size)
+        assertEquals("új próbánál visszajön", 1, IrisState.due(listOf(c.copy(tries = 1)), emptyList(), done, today).size)
+    }
+
+    @Test fun sajat_hivas_nem_duplazodik() {
+        val l = listOf(IrisCall("u1", "Kovács úr", "", today, null), IrisCall("u2", "Új Név", "", today, null))
+        val i = listOf(IrisCall("h9", "kovács úr", "ajánlat", today, null))
+        assertEquals(listOf("h9", "u2"), IrisState.due(i, l, emptyMap(), today).map { it.id })
+    }
+
+    @Test fun kor_es_eredmeny() {
+        val n = 1799150000000
+        assertNull(IrisState.age(n, n + 86_399_999)); assertEquals("Régi · 2 napja", IrisState.age(n, n + 2 * 86_400_000L + 5))
+        val o = JSONObject(IrisCard.resultJson("x", "h1", "nem_vette_fel", n))
+        assertEquals(listOf("eredmeny", "h1", "nem_vette_fel"), listOf("tipus", "cel", "eredmeny").map { o.getString(it) })
+    }
+
+    @Test fun nevjegy_kereses() {
+        val all = listOf("Kovács István", "Dr. Nagy Éva", "Nagy Évike", "Kovácsné Tóth Anna", "Éva Nagy NN")
+        assertEquals(listOf("Kovács István"), IrisState.match(all, "Kovács úr") { it })
+        assertEquals(listOf("Dr. Nagy Éva", "Éva Nagy NN"), IrisState.match(all, "nagy eva") { it })
+        assertEquals(0, IrisState.match(all, "Szabó") { it }.size); assertEquals(0, IrisState.match(all, "úr") { it }.size)
+    }
 }

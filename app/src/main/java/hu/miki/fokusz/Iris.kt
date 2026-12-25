@@ -58,8 +58,7 @@ class IrisDraft(
             }
         }
         // a naptár HTML-ként is kezelheti a leírást
-        return o.put("letrehozva", created).toString()
-            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        return safe(o.put("letrehozva", created))
     }
 
     val tooLong: Boolean get() = text.length > MAX_TEXT || name.length > MAX_NAME || topic.length > MAX_TOPIC
@@ -96,6 +95,10 @@ class IrisDraft(
             }
         }
 
+        /** Egysoros JSON, amiben nincs HTML-ként félreérthető jel. */
+        fun safe(o: JSONObject): String = o.toString()
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
         fun dayText(d: LocalDate, today: LocalDate): String = when (ChronoUnit.DAYS.between(today, d)) {
             0L -> "ma"
             1L -> "holnap"
@@ -118,6 +121,7 @@ class IrisDraft(
 object Iris {
     const val CALENDAR = "IRIS"
     const val TITLE = "IRIS be"
+    const val TITLE_OUT = "IRIS ki"
     private const val OUT = "iris_out"
 
     enum class Result(val problem: String?) {
@@ -212,14 +216,59 @@ object Iris {
             }
             remove(ctx, id)
         }
-        if (q.isNotEmpty()) try {
-            ContentResolver.requestSync(Account(cal.account, "com.google"), CalendarContract.AUTHORITY, Bundle().apply {
-                putBoolean(ContentResolver.SYNC_EXTRAS_MANUAL, true)
-                putBoolean(ContentResolver.SYNC_EXTRAS_EXPEDITED, true)
-            })
-        } catch (_: Exception) {}
+        if (q.isNotEmpty()) sync(cal.account)
         return Result.SENT
     }
+
+    private fun sync(account: String) = try {
+        ContentResolver.requestSync(Account(account, "com.google"), CalendarContract.AUTHORITY, Bundle().apply {
+            putBoolean(ContentResolver.SYNC_EXTRAS_MANUAL, true)
+            putBoolean(ContentResolver.SYNC_EXTRAS_EXPEDITED, true)
+        })
+    } catch (_: Exception) {}
+
+    private var askedSync = 0L
+
+    /** Az IRIS állapota, a gond szövege (ha van), és a már feltöltött saját elemek azonosítói. */
+    fun read(ctx: Context, done: (IrisState?, String?, Set<String>) -> Unit) {
+        val app = ctx.applicationContext
+        worker.execute {
+            try {
+                val cal = if (canRead(app)) find(app) else null
+                val problem = when {
+                    !canRead(app) -> Result.NO_PERMISSION.problem
+                    cal == null -> Result.NO_CALENDAR.problem
+                    !cal.synced -> Result.NOT_SYNCED.problem
+                    else -> null
+                }
+                if (cal == null) { done(null, problem, emptySet()); return@execute }
+                var state: IrisState? = null
+                val up = HashSet<String>()
+                val waiting = queue(app).map { it.first }.toSet()
+                val seen = HashSet<String>()
+                app.contentResolver.query(CalendarContract.Events.CONTENT_URI,
+                    arrayOf(CalendarContract.Events.TITLE, CalendarContract.Events.DESCRIPTION, CalendarContract.Events._SYNC_ID),
+                    "${CalendarContract.Events.CALENDAR_ID} = ? AND ${CalendarContract.Events.DELETED} = 0", arrayOf("${cal.id}"), null)?.use { c ->
+                    while (c.moveToNext()) when (c.getString(0)?.trim()) {
+                        TITLE_OUT -> IrisState.parse(c.getString(1))?.let { if (it.updated > (state?.updated ?: -1L)) state = it }
+                        TITLE -> ID.find(c.getString(1) ?: "")?.let {
+                            seen += it.groupValues[1]
+                            if (c.getString(2) != null) up += it.groupValues[1]
+                        }
+                    }
+                }
+                // ami már nincs a naptárban és a sorban sem, azt az IRIS átvette és törölte
+                IrisLocal(prefs(app)).calls().forEach { if (it.id !in seen && it.id !in waiting) up += it.id }
+                val now = System.currentTimeMillis()
+                if (now - (state?.updated ?: 0L) > 15 * 60_000L && now - askedSync > 15 * 60_000L) { askedSync = now; sync(cal.account) }
+                done(state, problem, up)
+            } catch (_: Exception) { done(null, Result.ERROR.problem?.let { "A naptár most nem olvasható." }, emptySet()) }
+        }
+    }
+
+    private fun canRead(ctx: Context) =
+        ctx.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED
+    private val ID = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"")
 
     private fun present(ctx: Context, cal: Long, id: String): Boolean =
         ctx.contentResolver.query(CalendarContract.Events.CONTENT_URI, arrayOf(CalendarContract.Events._ID),

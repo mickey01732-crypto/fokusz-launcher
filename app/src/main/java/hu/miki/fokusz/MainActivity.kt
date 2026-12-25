@@ -550,6 +550,7 @@ class MainActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (crashMode) return
         refreshEvent()
+        if (requestCode == 6) irisPending?.let { callBack(it) }
         if (requestCode == 5) flushIris(tell = true)
         if (requestCode == 3 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) pickCar()
         if (requestCode == 4 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) showFavorites()
@@ -1184,6 +1185,12 @@ class MainActivity : Activity() {
             }
         }
 
+        // IRIS: mai visszahívások, a widget-hely alatt
+        irisCard = IrisCard(this, prefs, fMed, fSemi, fItal, { callBack(it) }, { flushIris(tell = true) })
+        body.addView(irisCard.view, lp(MATCH_PARENT))
+        irisDivider = View(this).apply { setBackgroundColor(DIVIDER) }
+        body.addView(irisDivider, LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { topMargin = dp(20); bottomMargin = dp(24) })
+
         // reggeli edzés: a hírek és a piac között
         body.addView(workout.card, lp(MATCH_PARENT))
         workoutDivider = View(this).apply { setBackgroundColor(DIVIDER) }
@@ -1234,6 +1241,41 @@ class MainActivity : Activity() {
         }
         actions.addView(bookAll, lp())
         panel.addView(actions, lp(MATCH_PARENT))
+    }
+
+    private lateinit var irisCard: IrisCard
+    private lateinit var irisDivider: View
+    private var irisPending: IrisCall? = null
+
+    /** Névjegy név szerint: egy találatnál hívás, többnél választó, különben a tárcsázó. */
+    private fun callBack(c: IrisCall) {
+        if (checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED && irisPending?.id != c.id) {
+            irisPending = c
+            requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.CALL_PHONE), 6)
+            return
+        }
+        irisPending = null
+        data class Hit(val contact: Long, val name: String, val number: String, val primary: Boolean)
+        val all = ArrayList<Hit>()
+        try {
+            contentResolver.query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI, arrayOf(
+                ContactsContract.CommonDataKinds.Phone.CONTACT_ID, ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                ContactsContract.CommonDataKinds.Phone.NUMBER, ContactsContract.CommonDataKinds.Phone.IS_SUPER_PRIMARY), null, null,
+                "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} ASC")?.use {
+                while (it.moveToNext()) if (!it.getString(2).isNullOrBlank()) all += Hit(it.getLong(0), it.getString(1) ?: "", it.getString(2), it.getInt(3) == 1)
+            }
+        } catch (_: Exception) {}
+        val hits = IrisState.match(all, c.name) { it.name }.groupBy { it.contact }.values.flatMap { l ->
+            l.firstOrNull { it.primary }?.let { listOf(it) } ?: l.distinctBy { it.number.filter { ch -> ch.isDigit() }.takeLast(9) }
+        }.distinctBy { fold(it.name) + it.number.filter { ch -> ch.isDigit() }.takeLast(9) }
+        when (hits.size) {
+            0 -> { toast("Nincs ilyen névjegy: ${c.name}"); irisCard.ask(c); safeStart(Intent(Intent.ACTION_DIAL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            1 -> { irisCard.ask(c); call(hits[0].number) }
+            else -> AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Melyik ${c.name}?")
+                .setItems(hits.map { "${it.name} · ${it.number}" }.toTypedArray()) { _, i -> irisCard.ask(c); call(hits[i].number) }
+                .setNegativeButton("Mégse", null).show()
+        }
     }
 
     private lateinit var workout: WorkoutUi
@@ -1379,6 +1421,11 @@ class MainActivity : Activity() {
         workout.card.visibility = w
         workoutDivider.visibility = w
         workout.refresh()
+        val iv = if (shown("iris")) View.VISIBLE else View.GONE
+        irisCard.view.visibility = iv
+        irisDivider.visibility = iv
+        irisCard.collapse()
+        safe("irisCard") { irisCard.refresh() }
         renderMarket()
         renderBook()
         Market.refresh(this, force = false) { runOnUiThread { renderMarket() } }
@@ -1737,7 +1784,10 @@ class MainActivity : Activity() {
         val id = Iris.newId()
         val now = System.currentTimeMillis()
         // előbb a telefonra, csak utána a naptárba
-        Iris.enqueue(this, id, d.json(id, now, e?.rawTitle, e?.let { Iris.day(it.begin) }), now)
+        val json = d.json(id, now, e?.rawTitle, e?.let { Iris.day(it.begin) })
+        Iris.enqueue(this, id, json, now)
+        // a kártyán addig is látszódjon, amíg az IRIS nem vette át
+        if (d.type == IrisDraft.Type.CALL) IrisLocal(prefs).add(id, json)
         storeNotes(listOf(e?.let { "${it.title}: $raw" } ?: raw) + localNotes())
         if (d.tooLong) toast("Hosszú volt, az IRIS a rövidített szöveget kapja. A teljes itt megmarad.")
         noteSaved()
@@ -1758,6 +1808,7 @@ class MainActivity : Activity() {
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 irisResult = r
+                if (panel.visibility == View.VISIBLE) irisCard.refresh()
                 renderIrisStatus()
                 if (!tell) return@runOnUiThread
                 toast(if (r == Iris.Result.SENT) "Mentve az IRIS-be" else "Megőriztem, később küldöm")
@@ -1878,6 +1929,7 @@ class MainActivity : Activity() {
         safe("theme") { if (prefs.getString("theme", "dark") == "auto" && homeIdle()) switchThemeIfNeeded() }
         safe("updateCsend") { updateCsend() }
         safe("updateCar") { updateCar() }
+        safe("irisCard") { if (panel.visibility == View.VISIBLE && shown("iris")) irisCard.refresh() }
     }
 
     // ---------- mi látszódjon ----------
@@ -1900,6 +1952,7 @@ class MainActivity : Activity() {
         "sun" to "A nap íve",
         "charge" to "Töltés: arany varrat",
         "after" to "„Hogy ment?” esemény után",
+        "iris" to "IRIS a panelen",
         "workout" to "Reggeli edzés a panelen",
     )
 
