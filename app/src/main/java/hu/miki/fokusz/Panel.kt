@@ -267,7 +267,40 @@ object NoteTime {
         "szombat" to Calendar.SATURDAY, "vasárnap" to Calendar.SUNDAY,
     )
     private val TIME = Regex("""\b([01]?\d|2[0-3])[:.]([0-5]\d)\b""")
-    private val HOUR_ONLY = Regex("""\b([01]?\d|2[0-3])\s?(?:óra|órakor|-kor|-kor|kor)\b""")
+    private val HOUR_ONLY = Regex("""\b([01]?\d|2[0-3])\s?(?:óra|órakor|órára|órától|-kor|kor)(?!\p{L})""")
+    // a teljes nap- és napszakszavak, hogy ki is lehessen venni őket a szövegből
+    private val WORD = Regex("""(?<!\p{L})(?:holnapután(?:ra)?|holnap(?:ra)?|ma(?:i|ra)?|délután|délelőtt|este|reggel|""" +
+        """(?:hétf[őé]|kedd|szerd[aá]|csütörtök|péntek|szombat|vasárnap)\p{L}*)(?!\p{L})""", RegexOption.IGNORE_CASE)
+    private val PM = Regex("""(?<!\p{L})(?:délután|este)(?!\p{L})""")
+
+    class Parts(val tokens: String, val rest: String)
+
+    /** Szétválasztja a napra és órára utaló szavakat a többitől. [adjectives]: a „keddi” is nap-e. */
+    fun split(text: String, adjectives: Boolean): Parts {
+        val hits = (TIME.findAll(text) + HOUR_ONLY.findAll(text) + WORD.findAll(text).filter {
+            val w = it.value.lowercase()
+            !w.startsWith("szombathely") && (adjectives || !w.endsWith("i"))
+        }).sortedBy { it.range.first }.toList()
+        // napszak önmagában („reggel”) nem időpont, a szövegben marad
+        val found = hits.map { it.value }
+        if (moment(found.joinToString(" ")) == null) return Parts("", tidy(text))
+        val sb = StringBuilder(text)
+        hits.reversed().forEach { if (it.range.last < sb.length) sb.replace(it.range.first, it.range.last + 1, " ") }
+        return Parts(found.joinToString(" "), tidy(sb.toString()))
+    }
+
+    private fun tidy(s: String) = s.replace(Regex("[ \t]+"), " ").replace(Regex(" ([,.;!?])"), "$1")
+        .replace(Regex(",(?:\\s*,)+"), ",").trim { it.isWhitespace() || it in ",;-–·" }
+
+    /** A nap, és az óra, ha Miki mondott órát (különben null, nem 9:00). */
+    fun moment(text: String, now: Calendar = Calendar.getInstance()): Pair<java.time.LocalDate, String?>? {
+        val ms = parse(text, now) ?: return null
+        val c = (now.clone() as Calendar).apply { timeInMillis = ms }
+        val day = java.time.LocalDate.of(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH))
+        return day to if (hasTime(text)) "%02d:%02d".format(java.util.Locale.US, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE)) else null
+    }
+
+    fun hasTime(text: String): Boolean = text.lowercase().let { TIME.containsMatchIn(it) || HOUR_ONLY.containsMatchIn(it) }
 
     /** Ha a szövegben nap és/vagy időpont van, visszaadja a kezdést (ms), különben null. */
     fun parse(text: String, now: Calendar = Calendar.getInstance()): Long? {
@@ -277,12 +310,14 @@ object NoteTime {
         var minute = 0
         TIME.find(t)?.let { hour = it.groupValues[1].toInt(); minute = it.groupValues[2].toInt() }
         if (hour < 0) HOUR_ONLY.find(t)?.let { hour = it.groupValues[1].toInt() }
+        // „délután 2-kor” az 14:00
+        if (hour in 1..11 && PM.containsMatchIn(t)) hour += 12
 
         var dayOffset: Int? = null
         when {
             "holnapután" in t -> dayOffset = 2
             "holnap" in t -> dayOffset = 1
-            Regex("""\bma\b""").containsMatchIn(t) -> dayOffset = 0
+            Regex("""(?<!\p{L})ma(?:i|ra)?(?!\p{L})""").containsMatchIn(t) -> dayOffset = 0
         }
         if (dayOffset == null) {
             DAYS.firstOrNull { (w, _) -> w in t }?.let { (_, dow) ->

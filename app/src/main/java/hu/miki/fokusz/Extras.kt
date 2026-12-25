@@ -350,9 +350,14 @@ object Weather {
 
 // ---------- következő naptáresemény ----------
 
-data class NextEvent(val id: Long, val begin: Long, val end: Long, val title: String, val location: String?)
+data class NextEvent(val id: Long, val begin: Long, val end: Long, val title: String, val location: String?,
+    /** A naptárbeli cím változtatás nélkül. */ val rawTitle: String? = null)
 
 object Agenda {
+    /** Az IRIS postaláda-naptár sosem jelenhet meg találkozóként, akkor sem, ha láthatóvá válik. */
+    private fun notIris(ctx: Context): String = Iris.calendarIds(ctx).takeIf { it.isNotEmpty() }
+        ?.joinToString(",", " AND ${CalendarContract.Instances.CALENDAR_ID} NOT IN (", ")") ?: ""
+
     /** Az utoljára véget ért (nem egész napos) esemény az elmúlt [window] ms-ban. */
     fun recentlyEnded(ctx: Context, window: Long): NextEvent? {
         val now = System.currentTimeMillis()
@@ -366,7 +371,7 @@ object Agenda {
         val sel = "${CalendarContract.Instances.ALL_DAY} = 0 AND " +
             "${CalendarContract.Instances.VISIBLE} = 1 AND " +
             "${CalendarContract.Instances.END} > ? AND ${CalendarContract.Instances.END} <= ? AND " +
-            "${CalendarContract.Instances.SELF_ATTENDEE_STATUS} != ${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}"
+            "${CalendarContract.Instances.SELF_ATTENDEE_STATUS} != ${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}" + notIris(ctx)
         return try {
             ctx.contentResolver.query(
                 b.build(), proj, sel, arrayOf((now - window).toString(), now.toString()),
@@ -377,6 +382,7 @@ object Agenda {
                     c.getLong(0), c.getLong(1), c.getLong(2),
                     c.getString(3)?.trim().orEmpty().ifEmpty { "Találkozó" },
                     c.getString(4)?.trim()?.takeIf { it.isNotEmpty() },
+                    c.getString(3),
                 )
             }
         } catch (_: Exception) { null }
@@ -391,7 +397,7 @@ object Agenda {
             "${CalendarContract.Instances.VISIBLE} = 1 AND " +
             "${CalendarContract.Instances.BEGIN} >= ? AND " +
             "${CalendarContract.Instances.BEGIN} < ? AND " +
-            "${CalendarContract.Instances.SELF_ATTENDEE_STATUS} != ${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}"
+            "${CalendarContract.Instances.SELF_ATTENDEE_STATUS} != ${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}" + notIris(ctx)
         val out = mutableListOf<Long>()
         try {
             ctx.contentResolver.query(
@@ -423,7 +429,7 @@ object Agenda {
             "${CalendarContract.Instances.VISIBLE} = 1 AND " +
             "${CalendarContract.Instances.END} > ? AND " +
             "${CalendarContract.Instances.BEGIN} < ? AND " +
-            "${CalendarContract.Instances.SELF_ATTENDEE_STATUS} != ${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}"
+            "${CalendarContract.Instances.SELF_ATTENDEE_STATUS} != ${CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED}" + notIris(ctx)
         val args = arrayOf(from.toString(), to.toString())
         return try {
             ctx.contentResolver.query(
@@ -434,6 +440,7 @@ object Agenda {
                     c.getLong(0), c.getLong(1), c.getLong(2),
                     c.getString(3)?.trim().orEmpty().ifEmpty { "Esemény" },
                     c.getString(4)?.trim()?.takeIf { it.isNotEmpty() },
+                    c.getString(3),
                 )
             }
         } catch (_: Exception) {

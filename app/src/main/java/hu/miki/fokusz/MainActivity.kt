@@ -338,6 +338,8 @@ class MainActivity : Activity() {
         if (drawerOpen) renderDrawer()
         Weather.refreshIfStale(this) { runOnUiThread { refreshTime() } }
         checkUpdateDaily()
+        // ami korábban nem ment ki az IRIS-be, most újra próbálja
+        safe("irisFlush") { if (Iris.queue(this).isNotEmpty()) flushIris(tell = false) }
         askCalendarOnce()
         handler.removeCallbacks(focusTick)
         handler.post(focusTick)
@@ -543,6 +545,7 @@ class MainActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (crashMode) return
         refreshEvent()
+        if (requestCode == 5) flushIris(tell = true)
         if (requestCode == 3 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) pickCar()
         if (requestCode == 4 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) showFavorites()
     }
@@ -661,7 +664,7 @@ class MainActivity : Activity() {
             minHeight = dp(28)
             gravity = Gravity.CENTER_VERTICAL
             visibility = View.GONE
-            setOnClickListener { afterEvent?.let { e -> openNote("${e.title}: "); markAfterDone(e) } }
+            setOnClickListener { afterEvent?.let { e -> openNote(e) } }
             setOnLongClickListener { afterEvent?.let { markAfterDone(it) }; refreshAfter(); true }
         }
         home.addView(afterText, lp(MATCH_PARENT))
@@ -1583,11 +1586,51 @@ class MainActivity : Activity() {
             maxLines = 5
             isVerticalScrollBarEnabled = true
         }
+        noteEventText = label("", 18f, fMed, MUTED).apply {
+            isSingleLine = true; ellipsize = TextUtils.TruncateAt.END; visibility = View.GONE
+        }
+        note.addView(noteEventText, lp(MATCH_PARENT).apply { topMargin = dp(4) })
         note.addView(noteInput, lp(MATCH_PARENT))
+        noteInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) = renderNoteType()
+        })
         note.addView(View(this).apply { setBackgroundColor(LINE) },
-            LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { bottomMargin = dp(16) })
+            LinearLayout.LayoutParams(MATCH_PARENT, dp(1)).apply { bottomMargin = dp(4) })
+        val types = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        IrisDraft.Type.values().forEachIndexed { i, t ->
+            if (i > 0) types.addView(label("·", 18f, fMed, MUTED2), lp().apply { marginStart = dp(10); marginEnd = dp(10) })
+            val v = label(t.label, 18f, fMed, MUTED).apply {
+                minHeight = dp(48)
+                gravity = Gravity.CENTER_VERTICAL
+                setOnClickListener { noteType = t; noteDay = null; noteNoDay = false; renderNoteType() }
+            }
+            noteTypes[t] = v
+            types.addView(v, lp())
+        }
+        note.addView(types, lp(MATCH_PARENT))
+        noteParsed = label("", 18f, fItal, INK).apply {
+            minHeight = dp(44)
+            maxLines = 2
+            ellipsize = TextUtils.TruncateAt.END
+            gravity = Gravity.CENTER_VERTICAL
+            setOnClickListener { pickNoteDay() }
+        }
+        note.addView(noteParsed, lp(MATCH_PARENT).apply { bottomMargin = dp(4) })
         // a mentés közvetlenül a szöveg alatt van, hogy a billentyűzet ne takarja
-        note.addView(outlineButton("Mentés a Keepbe").apply { setOnClickListener { saveNote() } }, lp())
+        val save = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        save.addView(outlineButton("Mentés az IRIS-be").apply { setOnClickListener { saveToIris() } }, lp())
+        save.addView(label("Keep", 18f, fMed, MUTED2).apply {
+            minHeight = dp(48)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(20), 0, dp(12), 0)
+            contentDescription = "Mentés a Keepbe"
+            setOnClickListener { saveNote() }
+        }, lp())
+        note.addView(save, lp(MATCH_PARENT).apply { topMargin = dp(6) })
+        irisStatus = label("", 16f, fItal, ROSE).apply { visibility = View.GONE; setLineSpacing(0f, 1.1f) }
+        note.addView(irisStatus, lp(MATCH_PARENT).apply { topMargin = dp(10) })
 
         note.addView(label("LEGUTÓBBI", 13f, fSemi, MUTED2).apply { letterSpacing = 0.23f },
             lp().apply { topMargin = dp(28); bottomMargin = dp(6) })
@@ -1635,8 +1678,110 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun openNote(prefill: String = "") {
-        if (prefill.isNotEmpty()) { noteInput.setText(prefill); noteInput.setSelection(prefill.length) }
+    // ---------- küldés az IRIS-be ----------
+
+    private val noteTypes = HashMap<IrisDraft.Type, TextView>()
+    private lateinit var noteParsed: TextView
+    private lateinit var noteEventText: TextView
+    private lateinit var irisStatus: TextView
+    private var noteType = IrisDraft.Type.NOTE
+    private var noteDay: java.time.LocalDate? = null
+    private var noteNoDay = false
+    private var noteEvent: NextEvent? = null
+    private var irisResult = Iris.Result.SENT
+
+    /** Félbehagyott szövegek: a találkozóhoz kezdett jegyzet nem keveredik a sima jegyzettel. */
+    private val noteDrafts = HashMap<String, String>()
+    private fun noteKey() = noteEvent?.let { "${it.id}:${it.end}" } ?: ""
+
+    private fun draft() = IrisDraft.of(noteType, noteInput.text.toString(), noteDay, noteNoDay)
+
+    private fun renderNoteType() {
+        if (!::noteParsed.isInitialized) return
+        noteTypes.forEach { (t, v) -> v.setTextColor(if (t == noteType) GOLD else MUTED); v.isSelected = t == noteType }
+        noteInput.hint = when (noteType) {
+            IrisDraft.Type.NOTE -> if (noteEvent != null) "Hogy ment?" else "Mit ne felejts el?"
+            IrisDraft.Type.CALL -> "Név, téma, nap és óra"
+            IrisDraft.Type.TODO -> "Mit, és mikorra?"
+        }
+        noteParsed.visibility = if (noteType == IrisDraft.Type.NOTE) View.GONE else View.VISIBLE
+        if (noteType != IrisDraft.Type.NOTE) noteParsed.text = draft().summary(java.time.LocalDate.now())
+    }
+
+    private fun pickNoteDay() {
+        val d = draft().due ?: java.time.LocalDate.now()
+        android.app.DatePickerDialog(this, android.R.style.Theme_DeviceDefault_Dialog_Alert,
+            { _, y, m, day -> noteDay = java.time.LocalDate.of(y, m + 1, day); noteNoDay = false; renderNoteType() },
+            d.year, d.monthValue - 1, d.dayOfMonth).apply {
+            datePicker.minDate = System.currentTimeMillis() - 1000
+            datePicker.firstDayOfWeek = Calendar.MONDAY
+            if (noteType == IrisDraft.Type.TODO) setButton(android.app.Dialog.BUTTON_NEUTRAL, "Nincs határidő") { _, _ ->
+                noteDay = null; noteNoDay = true; renderNoteType()
+            }
+        }.show()
+    }
+
+    private fun saveToIris() {
+        val raw = noteInput.text.toString().trim()
+        if (raw.isEmpty()) { hideNote(); return }
+        val d = draft()
+        if (d.empty) { toast(if (noteType == IrisDraft.Type.CALL) "Írd be, kit hívj vissza" else "Írd be, mi a teendő"); return }
+        val e = noteEvent
+        val id = Iris.newId()
+        val now = System.currentTimeMillis()
+        // előbb a telefonra, csak utána a naptárba
+        Iris.enqueue(this, id, d.json(id, now, e?.rawTitle, e?.let { Iris.day(it.begin) }), now)
+        storeNotes(listOf(e?.let { "${it.title}: $raw" } ?: raw) + localNotes())
+        if (d.tooLong) toast("Hosszú volt, az IRIS a rövidített szöveget kapja. A teljes itt megmarad.")
+        noteSaved()
+        if (Iris.canWrite(this)) flushIris(tell = true)
+        else requestPermissions(arrayOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR), 5)
+    }
+
+    /** Sikeres mentés: a piszkozat törölhető, és a „Hogy ment?” sor is csak most tűnik el. */
+    private fun noteSaved() {
+        noteEvent?.let { markAfterDone(it); refreshAfter() }
+        noteDrafts.remove(noteKey())
+        noteInput.setText("")
+        hideNote()
+    }
+
+    private fun flushIris(tell: Boolean) {
+        Iris.flush(this) { r ->
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                irisResult = r
+                renderIrisStatus()
+                if (!tell) return@runOnUiThread
+                toast(if (r == Iris.Result.SENT) "Mentve az IRIS-be" else "Megőriztem, később küldöm")
+                // a tennivalót egyszer külön is kiírja, utána a jegyzet képernyőn marad ott
+                if (r.problem != null && r != Iris.Result.ERROR && prefs.getString("iris_warned", null) != r.name) {
+                    AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setTitle("Megőriztem, később küldöm").setMessage(r.problem).setPositiveButton("Rendben", null).show()
+                }
+                prefs.edit().apply { if (r == Iris.Result.SENT) remove("iris_warned") else putString("iris_warned", r.name) }.apply()
+            }
+        }
+    }
+
+    private fun renderIrisStatus() {
+        val n = Iris.queue(this).size
+        irisStatus.visibility = if (n > 0) View.VISIBLE else View.GONE
+        irisStatus.text = "$n elem vár küldésre. ${irisResult.problem ?: ""}".trim()
+    }
+
+    private fun openNote(e: NextEvent? = null) {
+        noteDrafts[noteKey()] = noteInput.text.toString()
+        noteEvent = e
+        noteType = IrisDraft.Type.NOTE
+        noteDay = null
+        noteNoDay = false
+        noteInput.setText(noteDrafts[noteKey()] ?: "")
+        noteInput.setSelection(noteInput.text.length)
+        noteEventText.text = if (e != null) afterText.text else ""
+        noteEventText.visibility = if (e != null) View.VISIBLE else View.GONE
+        renderNoteType()
+        renderIrisStatus()
         note.alpha = 0f
         note.translationX = dp(32).toFloat()
         note.visibility = View.VISIBLE
@@ -1657,18 +1802,18 @@ class MainActivity : Activity() {
     }
 
     private fun saveNote() {
-        val text = noteInput.text.toString().trim()
-        if (text.isEmpty()) { hideNote(); return }
+        val typed = noteInput.text.toString().trim()
+        if (typed.isEmpty()) { hideNote(); return }
+        val text = noteEvent?.let { "${it.title}: $typed" } ?: typed
         // 1) helyben is megmarad, így semmi nem vész el
         storeNotes(listOf(text) + localNotes())
         // 2) vágólapra is
         try {
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Jegyzet", text))
         } catch (_: Exception) {}
-        noteInput.setText("")
-        hideNote()
+        noteSaved()
         // 3) ha van benne nap/időpont: naptárba is?
-        val at = NoteTime.parse(text)
+        val at = NoteTime.parse(typed)
         if (at == null) { sendToKeep(text); return }
         val whenText = SimpleDateFormat("EEEE H:mm", Locale("hu")).format(Date(at))
         AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)

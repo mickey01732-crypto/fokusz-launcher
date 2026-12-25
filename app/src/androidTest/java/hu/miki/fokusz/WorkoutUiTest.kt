@@ -37,7 +37,7 @@ class WorkoutUiTest {
     private fun sh(c: String) = ins.uiAutomation.executeShellCommand(c).let { android.os.ParcelFileDescriptor.AutoCloseInputStream(it).readBytes().decodeToString() }
 
     @Before fun clean() {
-        listOf("READ_CALENDAR", "POST_NOTIFICATIONS", "BLUETOOTH_CONNECT").forEach { ins.uiAutomation.grantRuntimePermission(ctx.packageName, "android.permission.$it") }
+        listOf("READ_CALENDAR", "WRITE_CALENDAR", "POST_NOTIFICATIONS", "BLUETOOTH_CONNECT").forEach { ins.uiAutomation.grantRuntimePermission(ctx.packageName, "android.permission.$it") }
         prefs.edit().clear().putBoolean("csend_on", false).putBoolean("cal_asked", true)
             .putString("greet_morning", "$today").putString("greet_evening", "$today").commit()
     }
@@ -173,5 +173,78 @@ class WorkoutUiTest {
     @Test fun h_vilagos_tema() {
         prefs.edit().putString("theme", "light").commit()
         launch(mapOf(today.minusDays(1) to "f")); panel(); shot("21-vilagos-kartya"); tap("Indítás"); repeat(4) { tap("Következő") }; shot("22-vilagos-ora")
+    }
+
+    // ---------- IRIS ----------
+
+    private val sync get() = android.provider.CalendarContract.Calendars.CONTENT_URI.asSync()
+    private fun android.net.Uri.asSync() = buildUpon().appendQueryParameter("caller_is_syncadapter", "true")
+        .appendQueryParameter("account_name", "proba@example.com").appendQueryParameter("account_type", "com.google").build()
+
+    private fun calendar(name: String, visible: Int, synced: Int): Long = android.content.ContentUris.parseId(ctx.contentResolver.insert(sync, android.content.ContentValues().apply {
+        put("account_name", "proba@example.com"); put("account_type", "com.google"); put("name", name); put("calendar_displayName", name)
+        put("calendar_access_level", 700); put("ownerAccount", "proba@example.com"); put("visible", visible); put("sync_events", synced)
+    })!!)
+    private fun dropCalendars() { ctx.contentResolver.delete(sync, null, null) }
+    private fun events(cal: Long): List<Map<String, String?>> {
+        val f = arrayOf("title", "description", "availability", "dtstart", "dtend", "hasAlarm")
+        return ctx.contentResolver.query(android.provider.CalendarContract.Events.CONTENT_URI, f, "calendar_id=?", arrayOf("$cal"), "_id")!!.use { c ->
+            generateSequence { if (c.moveToNext()) f.indices.associate { f[it] to c.getString(it) } else null }.toList() }
+    }
+    private fun meeting(cal: Long, title: String, endedMinAgo: Int) { val n = System.currentTimeMillis(); ctx.contentResolver.insert(android.provider.CalendarContract.Events.CONTENT_URI, android.content.ContentValues().apply {
+        put("calendar_id", cal); put("title", title); put("dtstart", n - (endedMinAgo + 30) * 60_000L); put("dtend", n - endedMinAgo * 60_000L); put("eventTimezone", "UTC") }) }
+    private fun type(s: String) { ui { ui_field<EditText>("noteInput").setText(s) }; Thread.sleep(200) }
+    private fun swipeNote() { ui { MainActivity::class.java.declaredMethods.first { it.name == "openNote" && it.parameterCount == 1 }.apply { isAccessible = true }.invoke(act, null) }; Thread.sleep(700) }
+    private fun data(e: Map<String, String?>) = org.json.JSONObject(e["description"]!!)
+
+    @Test fun i_iris_kuldes() {
+        dropCalendars(); val iris = calendar("IRIS", 0, 1)
+        launch(); swipeNote(); has("Jegyzet", "Visszahívás", "Teendő", "Mentés az IRIS-be", "Keep"); shot("23-jegyzet")
+        val t = "Próba a Fókuszból: őű \"idéz\" <b> & jel\nmásodik sor"
+        type(t); tap("Mentés az IRIS-be"); Thread.sleep(1500)
+        var e = events(iris); assertEquals(1, e.size)
+        assertEquals("IRIS be", e[0]["title"]); assertEquals("1", e[0]["availability"]); assertEquals("0", e[0]["hasAlarm"])
+        assertEquals(300_000L, e[0]["dtend"]!!.toLong() - e[0]["dtstart"]!!.toLong())
+        assertEquals(t, data(e[0]).getString("szoveg")); assertFalse(e[0]["description"]!!.contains(Regex("[<>&\\n]")))
+        assertTrue(Iris.queue(ctx).isEmpty())
+        swipeNote(); tap("Visszahívás"); type("Kovács úr, ajánlat, csütörtök 14:00"); has("Kovács úr · ajánlat · "); has("14:00"); shot("24-visszahivas"); fits()
+        tap("Mentés az IRIS-be"); Thread.sleep(1200)
+        swipeNote(); tap("Teendő"); type("Ajánlat kiküldése"); has("Ajánlat kiküldése · nincs határidő"); shot("25-teendo"); tap("Mentés az IRIS-be"); Thread.sleep(1200)
+        e = events(iris); assertEquals(listOf("jegyzet", "visszahivas", "teendo"), e.map { data(it).getString("tipus") })
+        assertEquals("Kovács úr", data(e[1]).getString("nev")); assertEquals("14:00", data(e[1]).getString("ora"))
+        // ha az IRIS törli, nem írja be újra
+        ctx.contentResolver.delete(android.provider.CalendarContract.Events.CONTENT_URI.asSync(), "calendar_id=$iris", null)
+        launch(); Thread.sleep(1000); assertEquals(0, events(iris).size)
+    }
+
+    @Test fun j_iris_varakozas() {
+        dropCalendars(); launch(); swipeNote(); type("Naptár nélkül is megmarad"); tap("Mentés az IRIS-be"); Thread.sleep(1500); shot("26-nincs-naptar")
+        assertEquals(1, Iris.queue(ctx).size)
+        val iris = calendar("IRIS", 0, 0)
+        launch(); Thread.sleep(1000); assertEquals(1, Iris.queue(ctx).size); assertEquals(0, events(iris).size)
+        swipeNote(); has("1 elem vár küldésre. Kapcsold be az IRIS naptár szinkronját a Google Naptár beállításaiban."); shot("27-nincs-szinkron"); fits()
+        ctx.contentResolver.update(android.content.ContentUris.withAppendedId(android.provider.CalendarContract.Calendars.CONTENT_URI, iris).asSync(), android.content.ContentValues().apply { put("sync_events", 1) }, null, null)
+        val q = prefs.getString("iris_out", null)
+        launch(); Thread.sleep(1200); assertEquals(0, Iris.queue(ctx).size); assertEquals(1, events(iris).size)
+        // megszakadt sorból törlés: ugyanaz az elem nem kerül be kétszer
+        launch { it.putString("iris_out", q) }; Thread.sleep(1200); assertEquals(0, Iris.queue(ctx).size); assertEquals(1, events(iris).size)
+    }
+
+    @Test fun k_iris_hogy_ment() {
+        dropCalendars(); val iris = calendar("IRIS", 1, 1); val mine = calendar("Saját", 1, 1)
+        meeting(iris, "IRIS be", 5); launch(); Thread.sleep(800)
+        assertFalse("IRIS-esemény látszik", texts().any { it.contains("IRIS be") })
+        assertNull(Agenda.recentlyEnded(ctx, 90 * 60_000L)); val n = System.currentTimeMillis()
+        assertEquals(0, Agenda.begins(ctx, n - 86_400_000, n).size); assertNull(Agenda.between(ctx, n - 7_200_000, n))
+        meeting(mine, "Kovács úr & Tsa", 10); launch(); Thread.sleep(800); has("Hogy ment? · Kovács úr & Tsa")
+        tap("Hogy ment? · Kovács úr & Tsa"); Thread.sleep(600); shot("28-hogy-ment"); tap("Mégse"); Thread.sleep(300); has("Hogy ment? · Kovács úr & Tsa")
+        tap("Hogy ment? · Kovács úr & Tsa"); type("Érdekli a nyugdíj"); tap("Mentés az IRIS-be"); Thread.sleep(1500)
+        assertFalse(texts().any { it.contains("Hogy ment?") })
+        val d = data(events(iris).last()); assertEquals("Érdekli a nyugdíj", d.getString("szoveg")); assertEquals("Kovács úr & Tsa", d.getString("esemeny")); assertEquals(Iris.day(n - 40 * 60_000L).toString(), d.getString("nap"))
+        dropCalendars()
+    }
+
+    @Test fun l_iris_vilagos() {
+        prefs.edit().putString("theme", "light").commit(); launch(); swipeNote(); tap("Visszahívás"); type("Kovács úr, ajánlat, csütörtök 14:00"); shot("29-vilagos-visszahivas")
     }
 }
